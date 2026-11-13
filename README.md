@@ -63,13 +63,25 @@ La lista final de funciones, los escenarios de aceptación y la aprobación form
 ```mermaid
 flowchart LR
     MOBILE["OviMobile · Flutter + Dart"] <--> LOCAL["SQLite · datos locales y capturas pendientes"]
-    MOBILE <-->|REST / HTTPS · sincronización| API["OviAPI · Python + Django REST Framework<br/>Autenticación centralizada · RBAC + permisos por rancho"]
-    WEB["OviWeb · React + TypeScript + Vite"] <-->|REST / HTTPS| API
-    API <--> DB["AWS · PostgreSQL<br/>RDS o EC2 por elegir"]
-    API <--> FILES["Amazon S3 · fotos y evidencias"]
+    WEB["OviWeb · React + TypeScript + Vite"]
+    subgraph AWS["AWS Cloud"]
+        subgraph EC2["Amazon EC2 · Linux"]
+            subgraph COMPOSE["Docker Compose"]
+                API["Contenedor API<br/>Django REST Framework + Gunicorn<br/>Autenticación · RBAC · permisos por rancho"]
+                DB["Contenedor DB<br/>PostgreSQL · conexión interna privada"]
+                VOL[("Volumen persistente")]
+                API <--> DB
+                DB <--> VOL
+            end
+        end
+        FILES["Amazon S3 · fotos y evidencias"]
+        API <--> FILES
+    end
+    MOBILE <-->|REST / HTTPS · sincronización| API
+    WEB <-->|REST / HTTPS| API
 ```
 
-El stack está definido en la [guía del proyecto](proyecto/GUIA_OVIAPP.md): dos clientes, una API REST y almacenamiento central en PostgreSQL y Amazon S3. RDS o EC2 para PostgreSQL, el alojamiento de API y portal, las versiones y los costos siguen pendientes. El diagrama describe el diseño previsto.
+El diseño está definido en la [guía del proyecto](proyecto/GUIA_OVIAPP.md): una única API y PostgreSQL comparten una EC2 Linux en contenedores separados, gestionados con Docker Compose. PostgreSQL no se expone públicamente y utiliza un volumen persistente; Amazon S3 conserva fotos y evidencias. Siguen pendientes el alojamiento del portal, las versiones, la configuración HTTPS/TLS, el dimensionamiento, los respaldos y los costos. El diagrama describe el diseño previsto.
 
 ## Cómo mantener la documentación
 

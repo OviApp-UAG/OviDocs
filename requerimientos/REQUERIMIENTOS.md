@@ -1,8 +1,8 @@
 # Especificación de requisitos de OviApp
 
-Versión 0.5 · 2026-11-12 · Reglas de negocio de F-07 y arquitectura y stack de F-08. RF-01–20 y RNF-01–04 originales conservados; RF-21 es candidato de evolución. La aprobación formal del SRS continúa pendiente. Los criterios de aceptación son propuestas de verificación, no pruebas ejecutadas.
+Versión 0.6 · 2026-11-13 · Reglas de negocio de F-07, stack de F-08 y alojamiento de F-09. RF-01–20 y RNF-01–04 originales conservados; RF-21 es candidato de evolución. La aprobación formal del SRS continúa pendiente. Los criterios de aceptación son propuestas de verificación, no pruebas ejecutadas.
 
-La [GUIA_OVIAPP.md](../proyecto/GUIA_OVIAPP.md) conserva contexto, reglas, fuentes F-01–08 y preguntas P-01–25. Sus secciones 2–4 contienen las respuestas integradas; aquí se especifica el comportamiento y cómo revisarlo. F-07 corresponde a las ediciones del usuario y su solicitud de actualización del 2026-11-12; no implica validación profesional ni acta de aprobación de productores.
+La [GUIA_OVIAPP.md](../proyecto/GUIA_OVIAPP.md) conserva contexto, reglas, fuentes F-01–09 y preguntas P-01–25. Sus secciones 2–4 contienen las respuestas integradas; aquí se especifica el comportamiento y cómo revisarlo. F-07 corresponde a las ediciones del usuario y su solicitud de actualización del 2026-11-12; no implica validación profesional ni acta de aprobación de productores.
 
 ## Propósito y contexto
 
@@ -86,7 +86,9 @@ No hay valores cuantitativos autorizados para RNF-05/06. Las definiciones del us
 
 La autenticación se centraliza en la API. La autorización combina RBAC con permisos y ámbito por rancho y afiliación; tener un rol no concede acceso transversal. Falta concretar el mecanismo de sesión o tokens y su ciclo de vida (P-08), así como la matriz por operación (P-01/02/08/22).
 
-RDS y EC2 son alternativas para alojar PostgreSQL; ninguna está elegida todavía. Siguen pendientes las versiones, los servicios para alojar la API y el portal, la región, la configuración de S3, el respaldo, la recuperación y los costos de AWS (P-19/20/22). La intención de utilizar recursos gratuitos no garantiza costo cero. El comportamiento PWA/offline del portal requiere concretar mecanismos y operaciones (P-06/19).
+**Alojamiento definido (F-09):** API y PostgreSQL se alojarán en una misma instancia Amazon EC2 con Linux, en contenedores separados gestionados mediante Docker Compose. El contenedor de API utilizará Django REST Framework y Gunicorn; el de PostgreSQL tendrá un volumen persistente y solo conexión interna privada con la API, sin acceso público. Amazon S3 permanecerá separado de EC2 para fotos y evidencias. Los clientes consumirán únicamente la API sobre HTTPS.
+
+Siguen pendientes las versiones, el dimensionamiento de la EC2 y sus volúmenes, la configuración de red y entrada HTTPS/TLS, el alojamiento del portal, la región, la configuración de S3, el respaldo, la recuperación y los costos de AWS (P-19/20/22). La persistencia del volumen no sustituye la política de respaldo. La intención de utilizar recursos gratuitos no garantiza costo cero. El comportamiento PWA/offline del portal requiere concretar mecanismos y operaciones (P-06/19).
 
 XLSX: importación y exportación son subalcances distintos, con plantilla y política pendientes. Fotografías: una por registro de solicitud de cambio, nacimiento y campeonato, máximo 5 MB, con solicitud de nueva foto si falla la sincronización. Quedan formatos, retención y tratamiento de envío parcial por definir. QR: sin contenido ni servicio externo definido. Notificación: canal no elegido.
 
@@ -96,7 +98,7 @@ Estas definiciones y los pendientes específicos sustituyen las notas anteriores
 
 ## Validación y línea base
 
-Revisar necesidad, claridad, consistencia, viabilidad y verificabilidad de cada RF. Las reglas de F-07 y la arquitectura de F-08 están definidas por el usuario para trabajar la documentación; los criterios son propuestas y los pendientes específicos siguen abiertos. La propia respuesta del usuario mantiene «sin aprobación formal» para la entrega.
+Revisar necesidad, claridad, consistencia, viabilidad y verificabilidad de cada RF. Las reglas de F-07, el stack de F-08 y el alojamiento de F-09 están definidos por el usuario para trabajar la documentación; los criterios son propuestas y los pendientes específicos siguen abiertos. La propia respuesta del usuario mantiene «sin aprobación formal» para la entrega.
 
 Para aprobar el SRS, registrar persona/función autorizada, fecha, versión, evidencia, alcance aceptado y pendientes admitidos. No declarar aprobado un subconjunto solo por estar relacionado con un flujo de demo. No hay pruebas de software ejecutadas.
 
