@@ -393,19 +393,6 @@ Mantener formularios móviles claros, etiquetas además de color y mensajes que 
 
 No se cotejó F-06 con grabación ni XLSX originales. La actualización integra respuestas del usuario; no afirma nuevas entrevistas, validación profesional, aprobación formal del SRS, contratación de servicios ni software probado. Las fuentes PDF y el respaldo histórico se conservan.
 
-## 8. Acuerdos y cambios
+## 8. Siguientes pasos
 
-| Fecha | Cambio o acuerdo | Estado |
-|---|---|---|
-| 2026-11-11 | Base documental inicial, sin programación | Borrador |
-| 2026-11-12 | Incorporación del resumen de reunión y sus aclaraciones; preguntas de corte/Excel y candidato comercial | Reportado, sin aprobación del SRS |
-| 2026-11-12 | Usuario pide simplificar a una guía de consulta y requerimientos aparte | Organización aplicada; documentos anteriores respaldados fuera de docs |
-| 2026-11-12 | Consulta del usuario sobre cómo completar la sección 4 (F-05); el asistente incorpora plantilla de decisiones, subconjunto candidato y escenario de aceptación, sin asignar responsables ni fechas de entrega | Propuesto por el asistente; sin validación ni aprobación de alcance |
-| 2026-11-12 | Usuario consulta cómo dibujar cajas de arquitectura e incluirlas en Markdown, con imagen de referencia (F-05); el asistente incorpora ejemplo Mermaid y explicación en la sección 4, con referencias oficiales | Ejemplo documental ilustrativo; sin decisión de arquitectura ni cambios de requisitos |
-| 2026-11-12 | Usuario solicita revisión de su boceto móvil/web–API–AWS (imagen de este chat, F-05); el asistente registra ajustes de conexiones, permisos, offline y límites de alojamiento, con fuentes oficiales | Análisis propuesto; sin aprobación de arquitectura, proveedor ni costo cero |
-| 2026-11-12 | El usuario pide sustituir su boceto por la vista lógica propuesta por el asistente (F-05: «cambia mi boceto por eso q hiciste tu»); se reemplaza el diagrama de la sección 4 y se ajustan sus notas | Sustitución documental autorizada por el usuario; sin aprobación formal de SRS, proveedor ni despliegue |
-| 2026-11-12 | El usuario confirma que completó respuestas en la guía y solicita sustituir suposiciones por definiciones actuales (F-07); se integran roles, reglas, entrega y tecnologías, se retiran dudas respondidas y se sincroniza el SRS conservando sus IDs | Definiciones documentales confirmadas por el usuario; pendientes específicos en sección 5, sin aprobación formal del SRS |
-| 2026-11-12 | El usuario solicita los README de OviDocs, OviAPI, OviWeb y OviMobile y propone retirar la carpeta docs porque OviDocs se dedica a documentación (F-05). Se trasladan la guía, los requerimientos y los dos PDF a la raíz de OviDocs, se ajustan las referencias y se redactan los cuatro README a partir de las definiciones vigentes | Organización documental autorizada; sin cambios de requisitos ni aprobación adicional del alcance. Los README distinguen responsabilidades previstas de implementación existente |
-| 2026-11-12 | El usuario solicita organizar OviDocs en carpetas por tipo de documento y agregar gitignore en los cuatro repositorios (F-05). Confirma que AGENTS.md debe ignorarse y permanecer local. Se organiza la guía en proyecto/, la especificación en requerimientos/ y los PDF en fuentes/; se actualizan el índice y las referencias | Organización y exclusiones autorizadas; fuentes conservadas, sin cambios de requisitos. AGENTS.md no se publica |
-
-**Siguiente paso:** cerrar el listado de RF/subfunciones de la demo y la fecha de calendario; completar KPIs, datos nutricionales y reglas temporales de sincronización. La guía 0.10 y los requerimientos 0.4 reflejan las respuestas incorporadas, con sus pendientes. El README de OviDocs es el índice de proyecto/, requerimientos/ y fuentes/; los README orientan al equipo entre los cuatro repositorios. Esta reorganización no modifica requisitos ni acredita software implementado, probado o desplegado.
+Cerrar el listado de RF y subfunciones de la demostración y su fecha de calendario; completar los KPIs, los datos nutricionales y las reglas temporales de sincronización. Los pendientes específicos se mantienen en la sección 5.
