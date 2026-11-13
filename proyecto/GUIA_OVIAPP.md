@@ -1,8 +1,8 @@
 # OviApp — Guía del proyecto para el equipo
 
-Versión 0.9 · Actualizada el 12 de noviembre de 2026.
+Versión 0.10 · Actualizada el 12 de noviembre de 2026.
 
-Esta es la referencia común para entender OviApp, también llamado AgroTech, y consultar las reglas del trabajo del rancho. La especificación formal y sus criterios de aceptación están en [REQUERIMIENTOS.md](REQUERIMIENTOS.md).
+Esta es la referencia común para entender OviApp, también llamado AgroTech, y consultar las reglas del trabajo del rancho. La especificación formal y sus criterios de aceptación están en [REQUERIMIENTOS.md](../requerimientos/REQUERIMIENTOS.md).
 
 **Estado del proyecto:** se prepara un prototipo académico con datos de prueba para la asociación ganadera y profesores de la UAG. Las respuestas incorporadas por el usuario son las definiciones vigentes del proyecto y se integran directamente en las secciones 2–4. Su fuente es F-07: ediciones del usuario y solicitud de actualización del 12 de noviembre de 2026. Esto confirma su uso documental; la aprobación formal del alcance y del SRS sigue pendiente, como indica la propia respuesta del usuario. Las dudas concretas se concentran en la sección 5.
 
@@ -355,7 +355,7 @@ Referentes de las fuentes: Dr. Uriel y productores/asociación; MVZ Álvaro Ram�
 
 ## 6. Cómo mantener los requerimientos
 
-Esta guía es dueña del contexto, reglas y preguntas. [REQUERIMIENTOS.md](REQUERIMIENTOS.md) conserva comportamiento y aceptación, con RF-01–20 y RNF-01–04 originales; RF-21 es el candidato comercial posterior. No renumerar por reorganizar archivos.
+Esta guía es dueña del contexto, reglas y preguntas. [REQUERIMIENTOS.md](../requerimientos/REQUERIMIENTOS.md) conserva comportamiento y aceptación, con RF-01–20 y RNF-01–04 originales; RF-21 es el candidato comercial posterior. No renumerar por reorganizar archivos.
 
 Cada requisito debe especificar ID, actor, comportamiento, condiciones, resultado verificable, fuente, prioridad, estado y pendientes. Las definiciones del usuario se escriben directamente y se atribuyen a F-07; los criterios elaborados por el asistente siguen siendo propuestas de verificación. No se confunde una regla documental con software implementado o probado.
 
@@ -370,11 +370,11 @@ Mantener formularios móviles claros, etiquetas además de color y mensajes que 
 | Fuente | Uso |
 |---|---|
 | F-01: AgroTech Resumen.docx, versión 2026-11-10 | Consolidado leído en sesión anterior; archivo ya no presente. No era acta de aprobación |
-| F-02: [AgroTech Resumen.pdf](AgroTech%20Resumen.pdf) | Consolidado disponible; no se cotejó equivalencia exacta con DOCX |
+| F-02: [AgroTech Resumen.pdf](../fuentes/AgroTech%20Resumen.pdf) | Consolidado disponible; no se cotejó equivalencia exacta con DOCX |
 | F-03: chat «Opinión del proyecto», ID 6aeeabda-65fc-83e8-8cc8-151644c8d7a1 | Contexto de SRS y demo; leído el 2026-11-11. Sugerencias no aprobadas |
 | F-04: [OviApp-UAG/OviApp](https://github.com/OviApp-UAG/OviApp) | Repositorio; consulta del árbol remoto 2026-11-11, no estado remoto actualizado |
 | F-05: instrucciones de este chat | Ingeniería sin programación; consolidación solicitada por el usuario el 2026-11-12 |
-| F-06: [Resumen Reunion.pdf](Resumen%20Reunion.pdf) | Sesión 2026-11-10, 20 páginas revisadas. Roles/offline pp. 3,14,16; nacimientos p. 4; módulos pp. 5–7; certificados/Excel pp. 8–13; alcance pp. 2,14,20 |
+| F-06: [Resumen Reunion.pdf](../fuentes/Resumen%20Reunion.pdf) | Sesión 2026-11-10, 20 páginas revisadas. Roles/offline pp. 3,14,16; nacimientos p. 4; módulos pp. 5–7; certificados/Excel pp. 8–13; alcance pp. 2,14,20 |
 | F-07: respuestas editadas por el usuario en esta guía y mensaje de actualización del 2026-11-12 | Tabla de roles, apartados «Resultados/Respuestas obtenidas», tabla de primera entrega y boceto. El usuario solicita tratarlas como definiciones actuales. Responsable: usuario de este chat; fecha de integración: 2026-11-12. No se atribuyen a una entrevista, especialista o acta no aportados |
 
 ### Trazabilidad de las respuestas integradas de F-07
@@ -406,5 +406,6 @@ No se cotejó F-06 con grabación ni XLSX originales. La actualización integra 
 | 2026-11-12 | El usuario pide sustituir su boceto por la vista lógica propuesta por el asistente (F-05: «cambia mi boceto por eso q hiciste tu»); se reemplaza el diagrama de la sección 4 y se ajustan sus notas | Sustitución documental autorizada por el usuario; sin aprobación formal de SRS, proveedor ni despliegue |
 | 2026-11-12 | El usuario confirma que completó respuestas en la guía y solicita sustituir suposiciones por definiciones actuales (F-07); se integran roles, reglas, entrega y tecnologías, se retiran dudas respondidas y se sincroniza el SRS conservando sus IDs | Definiciones documentales confirmadas por el usuario; pendientes específicos en sección 5, sin aprobación formal del SRS |
 | 2026-11-12 | El usuario solicita los README de OviDocs, OviAPI, OviWeb y OviMobile y propone retirar la carpeta docs porque OviDocs se dedica a documentación (F-05). Se trasladan la guía, los requerimientos y los dos PDF a la raíz de OviDocs, se ajustan las referencias y se redactan los cuatro README a partir de las definiciones vigentes | Organización documental autorizada; sin cambios de requisitos ni aprobación adicional del alcance. Los README distinguen responsabilidades previstas de implementación existente |
+| 2026-11-12 | El usuario solicita organizar OviDocs en carpetas por tipo de documento y agregar gitignore en los cuatro repositorios (F-05). Confirma que AGENTS.md debe ignorarse y permanecer local. Se organiza la guía en proyecto/, la especificación en requerimientos/ y los PDF en fuentes/; se actualizan el índice y las referencias | Organización y exclusiones autorizadas; fuentes conservadas, sin cambios de requisitos. AGENTS.md no se publica |
 
-**Siguiente paso:** cerrar el listado de RF/subfunciones de la demo y la fecha de calendario; completar KPIs, datos nutricionales y reglas temporales de sincronización. La guía 0.9 y los requerimientos 0.4 reflejan las respuestas incorporadas, con sus pendientes. La documentación de OviDocs se mantiene directamente en la raíz y los README orientan al equipo entre los cuatro repositorios. Esta reorganización no modifica requisitos ni acredita software implementado, probado o desplegado.
+**Siguiente paso:** cerrar el listado de RF/subfunciones de la demo y la fecha de calendario; completar KPIs, datos nutricionales y reglas temporales de sincronización. La guía 0.10 y los requerimientos 0.4 reflejan las respuestas incorporadas, con sus pendientes. El README de OviDocs es el índice de proyecto/, requerimientos/ y fuentes/; los README orientan al equipo entre los cuatro repositorios. Esta reorganización no modifica requisitos ni acredita software implementado, probado o desplegado.

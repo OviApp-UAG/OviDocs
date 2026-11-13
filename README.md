@@ -6,16 +6,35 @@ OviApp busca reunir la información que hoy se registra en libretas, pizarrones 
 
 ## Por dónde empezar
 
-La documentación se encuentra directamente en la raíz de este repositorio.
+La documentación se organiza por propósito; este README funciona como índice.
 
 | Documento | Contenido |
 | --- | --- |
-| [GUIA_OVIAPP.md](GUIA_OVIAPP.md) | Referencia común del equipo: contexto, roles, reglas del rancho, alcance, arquitectura, fuentes, acuerdos y preguntas pendientes |
-| [REQUERIMIENTOS.md](REQUERIMIENTOS.md) | Especificación de requisitos funcionales y no funcionales, con criterios de aceptación y trazabilidad |
-| [AgroTech Resumen.pdf](AgroTech%20Resumen.pdf) | Fuente documental del levantamiento |
-| [Resumen Reunion.pdf](Resumen%20Reunion.pdf) | Resumen de la reunión de levantamiento del 10 de noviembre de 2026 |
+| [Guía de OviApp](proyecto/GUIA_OVIAPP.md) | Referencia común del equipo: contexto, roles, reglas del rancho, alcance, arquitectura, fuentes, acuerdos y preguntas pendientes |
+| [Requerimientos](requerimientos/REQUERIMIENTOS.md) | Especificación de requisitos funcionales y no funcionales, con criterios de aceptación y trazabilidad |
+| [AgroTech Resumen.pdf](fuentes/AgroTech%20Resumen.pdf) | Fuente documental del levantamiento |
+| [Resumen Reunion.pdf](fuentes/Resumen%20Reunion.pdf) | Resumen de la reunión de levantamiento del 10 de noviembre de 2026 |
 
 Para incorporarte al proyecto, lee primero la guía y después los requisitos relacionados con tu trabajo. Los PDF se conservan como evidencia de origen; la guía y los requerimientos son los dos documentos de trabajo vigentes.
+
+## Organización
+
+```text
+OviDocs/
+├── README.md
+├── .gitignore
+├── .github/
+│   └── CODEOWNERS
+├── proyecto/
+│   └── GUIA_OVIAPP.md
+├── requerimientos/
+│   └── REQUERIMIENTOS.md
+└── fuentes/
+    ├── AgroTech Resumen.pdf
+    └── Resumen Reunion.pdf
+```
+
+`proyecto/` reúne el contexto y las decisiones; `requerimientos/`, la especificación verificable; `fuentes/`, los documentos originales. Integra las actualizaciones en los documentos vigentes antes de crear archivos nuevos.
 
 ## Estado y primera entrega
 
@@ -61,3 +80,5 @@ AWS es la nube indicada para evaluar el alojamiento. El motor de base de datos, 
 5. Revisa coherencia, enlaces y trazabilidad antes de proponer el cambio mediante un pull request.
 
 Mantén las fuentes originales y utiliza datos ficticios o anonimizados en ejemplos. Integra las notas en los documentos existentes para evitar versiones paralelas de la misma información.
+
+Los archivos `AGENTS.md` se mantienen solo en cada equipo y se excluyen de Git mediante `.gitignore`, junto con variables de entorno y archivos temporales.

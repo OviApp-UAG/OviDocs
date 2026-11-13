@@ -2,7 +2,7 @@
 
 Versión 0.4 · 2026-11-12 · Actualizada con las definiciones del usuario (F-07). RF-01–20 y RNF-01–04 originales conservados; RF-21 es candidato de evolución. La aprobación formal del SRS continúa pendiente. Los criterios de aceptación son propuestas de verificación, no pruebas ejecutadas.
 
-La [GUIA_OVIAPP.md](GUIA_OVIAPP.md) conserva contexto, reglas, fuentes F-01–07 y preguntas P-01–25. Sus secciones 2–4 contienen las respuestas integradas; aquí se especifica el comportamiento y cómo revisarlo. F-07 corresponde a las ediciones del usuario y su solicitud de actualización del 2026-11-12; no implica validación profesional ni acta de aprobación de productores.
+La [GUIA_OVIAPP.md](../proyecto/GUIA_OVIAPP.md) conserva contexto, reglas, fuentes F-01–07 y preguntas P-01–25. Sus secciones 2–4 contienen las respuestas integradas; aquí se especifica el comportamiento y cómo revisarlo. F-07 corresponde a las ediciones del usuario y su solicitud de actualización del 2026-11-12; no implica validación profesional ni acta de aprobación de productores.
 
 ## Propósito y contexto
 
