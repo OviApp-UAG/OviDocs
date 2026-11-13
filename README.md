@@ -54,22 +54,22 @@ La lista final de funciones, los escenarios de aceptación y la aprobación form
 | Repositorio | Responsabilidad | Tecnología indicada |
 | --- | --- | --- |
 | [OviDocs](https://github.com/OviApp-UAG/OviDocs) | Contexto, requisitos, modelos y decisiones del proyecto | Markdown y fuentes documentales |
-| [OviAPI](https://github.com/OviApp-UAG/OviAPI) | Reglas de negocio, permisos y acceso compartido a los datos | Por definir |
-| [OviWeb](https://github.com/OviApp-UAG/OviWeb) | Interfaz web de la asociación ganadera | Django, con comportamiento de PWA previsto |
-| [OviMobile](https://github.com/OviApp-UAG/OviMobile) | Captura y consulta desde el dispositivo del productor o encargado | Flutter |
+| [OviAPI](https://github.com/OviApp-UAG/OviAPI) | Reglas de negocio, permisos y acceso compartido a los datos | Python + Django REST Framework |
+| [OviWeb](https://github.com/OviApp-UAG/OviWeb) | Interfaz web de la asociación ganadera | React + TypeScript + Vite |
+| [OviMobile](https://github.com/OviApp-UAG/OviMobile) | Captura y consulta desde el dispositivo del productor o encargado | Flutter + Dart; SQLite local |
 
 ## Arquitectura prevista
 
 ```mermaid
 flowchart LR
-    MOBILE["OviMobile · Flutter"] <--> LOCAL["Datos locales y capturas pendientes"]
-    MOBILE <-->|HTTPS / sincronización| API["OviAPI · reglas y permisos"]
-    WEB["OviWeb · Django / PWA"] <-->|HTTPS| API
-    API <--> DB["Base de datos"]
-    API <--> FILES["Almacenamiento de imágenes"]
+    MOBILE["OviMobile · Flutter + Dart"] <--> LOCAL["SQLite · datos locales y capturas pendientes"]
+    MOBILE <-->|REST / HTTPS · sincronización| API["OviAPI · Python + Django REST Framework<br/>Autenticación centralizada · RBAC + permisos por rancho"]
+    WEB["OviWeb · React + TypeScript + Vite"] <-->|REST / HTTPS| API
+    API <--> DB["AWS · PostgreSQL<br/>RDS o EC2 por elegir"]
+    API <--> FILES["Amazon S3 · fotos y evidencias"]
 ```
 
-AWS es la nube indicada para evaluar el alojamiento. El motor de base de datos, la tecnología de la API, los servicios concretos y sus costos siguen pendientes. El diagrama describe responsabilidades y comunicación previstas.
+El stack está definido en la [guía del proyecto](proyecto/GUIA_OVIAPP.md): dos clientes, una API REST y almacenamiento central en PostgreSQL y Amazon S3. RDS o EC2 para PostgreSQL, el alojamiento de API y portal, las versiones y los costos siguen pendientes. El diagrama describe el diseño previsto.
 
 ## Cómo mantener la documentación
 

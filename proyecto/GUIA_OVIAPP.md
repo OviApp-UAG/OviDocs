@@ -1,10 +1,10 @@
 # OviApp — Guía del proyecto para el equipo
 
-Versión 0.10 · Actualizada el 12 de noviembre de 2026.
+Versión 0.11 · Actualizada el 12 de noviembre de 2026.
 
 Esta es la referencia común para entender OviApp, también llamado AgroTech, y consultar las reglas del trabajo del rancho. La especificación formal y sus criterios de aceptación están en [REQUERIMIENTOS.md](../requerimientos/REQUERIMIENTOS.md).
 
-**Estado del proyecto:** se prepara un prototipo académico con datos de prueba para la asociación ganadera y profesores de la UAG. Las respuestas incorporadas por el usuario son las definiciones vigentes del proyecto y se integran directamente en las secciones 2–4. Su fuente es F-07: ediciones del usuario y solicitud de actualización del 12 de noviembre de 2026. Esto confirma su uso documental; la aprobación formal del alcance y del SRS sigue pendiente, como indica la propia respuesta del usuario. Las dudas concretas se concentran en la sección 5.
+**Estado del proyecto:** se prepara un prototipo académico con datos de prueba para la asociación ganadera y profesores de la UAG. Las respuestas incorporadas por el usuario son las definiciones vigentes del proyecto y se integran directamente en las secciones 2–4. Las reglas de negocio proceden de F-07; la arquitectura y el stack vigentes, de F-08. Esto confirma su uso documental; la aprobación formal del alcance y del SRS sigue pendiente, como indica la propia respuesta del usuario. Las dudas concretas se concentran en la sección 5.
 
 ## 1. Qué problema resolvemos
 
@@ -274,48 +274,75 @@ La recomendación inicial de la reunión era comenzar con ficha, pesajes e indic
 
 El objetivo académico está definido. La preparación para uso real requerirá soporte, respaldo, recuperación y seguridad comprobados. El trabajo autorizado en este chat continúa siendo ingeniería sin programación.
 
-### Tecnologías y recursos indicados por el usuario
+### Arquitectura general y stack tecnológico
 
-| Elemento | Elección indicada | Detalle aún no definido |
+Dos clientes —la aplicación móvil y el portal de la asociación— consumen una **API REST centralizada sobre HTTPS**. La API concentra autenticación, autorización y reglas de negocio; accede a **PostgreSQL** como base de datos relacional central y a **Amazon S3** para imágenes y evidencias. El móvil utiliza **SQLite** para persistencia local y capturas pendientes de sincronización.
+
+Las elecciones vigentes proceden de F-08. React sustituye a Django como tecnología del portal; Python y Django REST Framework corresponden al backend.
+
+| Componente | Tecnología o definición | Detalles pendientes |
 |---|---|---|
-| Aplicación móvil | Flutter | Versiones y dispositivos objetivo |
-| Web de la asociación | Django, con comportamiento de PWA | Mecanismos concretos de instalación, caché, actualización y operaciones offline de la web |
-| Nube | AWS, buscando operar con recursos gratuitos | Cuenta/plan disponible, servicios, región, límites, vigencia y comprobación del costo |
-| API compartida | Reglas y permisos comunes para móvil y web, según el boceto adoptado por el usuario | Tecnología de la API y ubicación de alojamiento; no se deducen automáticamente de la elección de Django para la web |
-| Datos e imágenes | Base de datos y almacenamiento de imágenes separados en el boceto | Motor, servicios concretos, respaldo y recuperación |
+| Aplicación móvil | Flutter + Dart | Versiones y dispositivos objetivo |
+| Persistencia móvil | SQLite | Estructura local, migraciones, protección y límites de almacenamiento |
+| Portal de la asociación | React + TypeScript + Vite | Versiones, navegadores y alcance PWA/offline |
+| Backend | Python + Django REST Framework | Versiones, contratos de endpoints y alojamiento |
+| Base de datos central | PostgreSQL | Versión, dimensionamiento, respaldo y recuperación; RDS o EC2 por elegir |
+| Infraestructura cloud | AWS | Cuenta/plan, región, alojamiento de API y portal, límites y costos |
+| Almacenamiento de imágenes | Amazon S3 | Buckets, permisos, acceso a objetos, retención y recuperación |
+| Autenticación | Centralizada en la API | Mecanismo de sesión o tokens, expiración, renovación y recuperación de acceso |
+| Autorización | RBAC + permisos por rancho | Matriz por operación y ámbito de afiliación de la asociación |
+| Comunicación | REST API sobre HTTPS | Contratos, errores, reintentos y sincronización |
+| Control de versiones | GitHub | Organización del trabajo del equipo |
 
-Flutter, Django y AWS ya son elecciones indicadas por el usuario para el prototipo, no simples ejemplos del asistente. Esto no acredita una comparación técnica, contratación ni viabilidad dentro de los recursos disponibles. Las menciones anteriores de Python, SQL Server y otras alternativas no constituyen elecciones adicionales de componentes.
+La intención previa de aprovechar recursos gratuitos de AWS sigue sujeta a las condiciones de la cuenta y al consumo real. Las elecciones tecnológicas no acreditan contratación, costo cero ni infraestructura desplegada.
 
-La expectativa de usar recursos gratuitos de AWS no equivale a un presupuesto ni a una garantía de costo cero. Deben comprobarse las condiciones aplicables a la cuenta antes de comprometer servicios. Referencia consultada en la revisión anterior del 2026-11-12: [AWS Free Tier](https://aws.amazon.com/free/).
-
-### Boceto lógico de arquitectura
-
-Se usa la vista que el usuario pidió incorporar a esta guía. Describe responsabilidades y comunicación; no fija la ubicación física de los componentes dentro de AWS ni acredita un despliegue existente.
+### Vista lógica de arquitectura
 
 ```mermaid
-flowchart LR
-    subgraph TELEFONO["Dispositivo del productor / encargado"]
-        MOVIL["App móvil: Flutter"]
-        LOCAL["Datos locales y capturas pendientes"]
-        MOVIL <--> LOCAL
+flowchart TB
+    subgraph CLIENTES["Clientes"]
+        subgraph MOVIL["OviMobile · dueños, trabajadores y veterinarios"]
+            APP["Flutter + Dart"]
+            LOCAL["SQLite · datos locales y capturas pendientes"]
+            APP <--> LOCAL
+        end
+        WEB["OviWeb · React + TypeScript + Vite<br/>Portal de asociación · dashboard y reportes"]
     end
 
-    WEB["Web de la asociación: Django / PWA"]
-    API["API compartida: reglas y permisos"]
-    BD["Base de datos"]
-    OBJ["Almacenamiento de imágenes"]
+    subgraph BACKEND["OviAPI · Python + Django REST Framework"]
+        AUTH["Autenticación centralizada<br/>Autorización RBAC + permisos por rancho"]
+        USUARIOS["Usuarios"]
+        ASOCIACIONES["Asociaciones"]
+        RANCHOS["Ranchos"]
+        OVINOS["Ovinos"]
+        REPRO["Reproducción"]
+        SANIDAD["Sanidad"]
+        NUTRICION["Nutrición"]
+        FINANZAS["Finanzas"]
+        REPORTES["Reportes"]
+        SERVICIOS["Sincronización · auditoría · acceso a almacenamiento"]
+        AUTH --> USUARIOS & ASOCIACIONES & RANCHOS & OVINOS & REPRO & SANIDAD & NUTRICION & FINANZAS & REPORTES
+        USUARIOS & ASOCIACIONES & RANCHOS & OVINOS & REPRO & SANIDAD & NUTRICION & FINANZAS & REPORTES --> SERVICIOS
+    end
 
-    MOVIL <-->|HTTPS / sincronización| API
-    WEB <-->|HTTPS| API
-    API <--> BD
-    API <--> OBJ
+    APP <-->|REST / HTTPS · sincronización| AUTH
+    WEB <-->|REST / HTTPS| AUTH
+
+    subgraph AWS["AWS"]
+        BD["PostgreSQL<br/>RDS o EC2: pendiente de elección"]
+        OBJ["Amazon S3<br/>Fotos y evidencias"]
+    end
+    SERVICIOS <--> BD
+    SERVICIOS <--> OBJ
 ```
 
-La API aplica el ámbito de usuario, rancho y afiliación antes de consultar o modificar datos. La base y los objetos tienen conexiones separadas con la API; la base conserva la referencia al archivo y sus metadatos. El móvil conserva sus capturas pendientes hasta sincronizar. El diagrama no resuelve por sí mismo el orden de conflictos, los bloqueos offline ni el éxito parcial entre un registro y su imagen.
+Los módulos del diagrama agrupan responsabilidades del sistema. Su presencia no incorpora automáticamente todas sus funciones a la demostración; la lista comprometida continúa pendiente en P-10.
 
-La web está identificada para la asociación; el acceso del productor desde computadora sigue siendo una necesidad y debe concretarse su interfaz. No se crean permisos exclusivos por el nombre de una caja.
+La API aplica el rol, el ámbito de rancho y la afiliación antes de consultar o modificar información. Autenticación identifica a la persona; autorización determina qué operaciones y datos puede utilizar. Incluir veterinarios en el cliente móvil no les concede acceso transversal a todos los ranchos.
 
-S3 y RDS siguen siendo servicios por evaluar, no elecciones concretas: [acceso temporal a objetos en S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) y [seguridad de RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.html), referencias consultadas en la revisión anterior del 2026-11-12. No se ha contratado ni desplegado infraestructura en este chat.
+PostgreSQL conserva los datos del dominio y las referencias y metadatos de imágenes; S3 conserva los objetos. SQLite mantiene los datos locales y las capturas pendientes del móvil. Esta separación no resuelve por sí misma el orden de conflictos, los bloqueos offline, la revocación de acceso ni el envío parcial de registros e imágenes.
+
+El portal está orientado a la asociación. La consulta del productor desde computadora y los mecanismos concretos de PWA/offline de la web continúan por precisar. Tampoco se ha elegido entre RDS y EC2 para PostgreSQL, ni el alojamiento de la API y del portal. La vista es lógica y no representa un despliegue existente.
 
 ## 5. Dudas que siguen pendientes
 
@@ -330,7 +357,7 @@ Se conservan P-01–25 para mantener la trazabilidad. Cada fila contiene el deta
 | P-05 | Campos obligatorios, formatos, reemplazo de aretes y folio en transferencias; el folio vitalicio por rancho y el alta posterior de SINIIGA ya están definidos |
 | P-06 | Lista exacta de operaciones offline de móvil/web, límites de almacenamiento y envío parcial de fotos; conservar pendientes hasta reconexión ya está definido |
 | P-07 | Marca temporal y desempate del «último registro»; conflictos con eventos bloqueados, reserva de nacimientos y dispositivos desconectados |
-| P-08 | Alta/revocación de cuentas, afiliaciones y varias asociaciones; efecto operativo de revocación offline. El trabajador participa en un solo rancho |
+| P-08 | Alta/revocación de cuentas, afiliaciones y varias asociaciones; mecanismo de sesión o tokens de la API centralizada, expiración, renovación y recuperación de acceso; efecto operativo de revocación offline. El trabajador participa en un solo rancho |
 | P-09 | Alcance económico de la entrega, categorías de costos/ingresos, periodo, asignación y cálculo de costos sin registro de dieta suministrada |
 | P-10 | Fecha exacta de Teco Week y origen de «3 semanas», RF/subfunciones exigidos, aceptante y recursos gratuitos comprobados; propósito y ausencia de rúbrica adicional ya indicados |
 | P-11 | KPIs de la demo, fórmulas cotejadas, cohortes, excepciones, denominador cero, datos faltantes y redondeos |
@@ -342,7 +369,7 @@ Se conservan P-01–25 para mantener la trazabilidad. Cada fila contiene el deta
 | P-17 | Umbrales y excepciones del modelo de estados, ingreso de adultos, nacimiento histórico y lactancia si fallecen todas las crías |
 | P-18 | Datos/pruebas y flujo de corrección de muerte, otras categorías de baja y ejecución de transferencias; causa pendiente y efecto desde la muerte reportada ya definidos |
 | P-19 | Dispositivos/navegadores, consulta del productor desde computadora y metas de tiempo/errores de captura |
-| P-20 | Capacidad, concurrencia, volumen de fotos/datos, pérdida tolerable y recuperación; servicios concretos y alojamiento de API/web en AWS |
+| P-20 | Capacidad, concurrencia, volumen de fotos/datos, pérdida tolerable y recuperación; RDS o EC2 para PostgreSQL; alojamiento de API y portal, región y costos de AWS; configuración, permisos y retención de S3 |
 | P-21 | Catálogos, unidades, porcentajes y datos nutricionales del MVZ, reglas de sustitución y ejemplos validados; versiones de fórmulas/precios sin historial de dieta suministrada |
 | P-22 | Unidades y excepciones de la cartilla, validación profesional del modelo sanitario; formatos/retención de fotos y protección local. Datos de prueba para demo ya definidos |
 | P-23 | Hora/zona del corte mensual, fecha de recepción frente a nacimiento/captura offline, reserva y liberación de registros y fotos pendientes al cerrar mes |
@@ -376,6 +403,7 @@ Mantener formularios móviles claros, etiquetas además de color y mensajes que 
 | F-05: instrucciones de este chat | Ingeniería sin programación; consolidación solicitada por el usuario el 2026-11-12 |
 | F-06: [Resumen Reunion.pdf](../fuentes/Resumen%20Reunion.pdf) | Sesión 2026-11-10, 20 páginas revisadas. Roles/offline pp. 3,14,16; nacimientos p. 4; módulos pp. 5–7; certificados/Excel pp. 8–13; alcance pp. 2,14,20 |
 | F-07: respuestas editadas por el usuario en esta guía y mensaje de actualización del 2026-11-12 | Tabla de roles, apartados «Resultados/Respuestas obtenidas», tabla de primera entrega y boceto. El usuario solicita tratarlas como definiciones actuales. Responsable: usuario de este chat; fecha de integración: 2026-11-12. No se atribuyen a una entrevista, especialista o acta no aportados |
+| F-08: arquitectura general, tabla de stack y diagrama aportados el 2026-11-12 | Definición tecnológica del proyecto: Flutter/Dart, SQLite, React/TypeScript/Vite, Python/Django REST Framework, PostgreSQL, AWS y S3; autenticación centralizada, RBAC por rancho, REST/HTTPS y GitHub. RDS o EC2 son alternativas de alojamiento de PostgreSQL. Responsable de la definición: usuario. No acredita implementación, validación profesional ni despliegue |
 
 ### Trazabilidad de las respuestas integradas de F-07
 
@@ -389,7 +417,9 @@ Mantener formularios móviles claros, etiquetas además de color y mensajes que 
 | Dietas por estado, sustituciones con datos del MVZ, costo por kg y sin registro de dieta suministrada | RF-09/10/18 | P-09/11/21 |
 | Muerte: causa pendiente, corrección por asociación, fecha efectiva e historia comprador/vendedor | RF-05/10/16/17/20 | P-04/18 |
 | Offline: conservar pendientes, fotos de 5 MB, último registro y revocación | RF-04/06/07/14/19; RNF-02/07 | P-06/07/08/22/23 |
-| Prototipo para asociación/UAG, datos de prueba, Teco Week «3 semanas», Flutter/Django/AWS y boceto adoptado | Alcance; RF-06/09/10 y estados; RNF-01/03/04 | P-10/11/19/20/21 |
+| Prototipo para asociación/UAG, datos de prueba y Teco Week «3 semanas» | Alcance; RF-06/09/10 y estados; RNF-01/03/04 | P-10/11/19/20/21 |
+
+La arquitectura de F-08 complementa las reglas de F-07 y define las responsabilidades técnicas de los cuatro repositorios. No modifica por sí misma los permisos de negocio ni cierra los pendientes de sincronización, capacidad o aceptación.
 
 No se cotejó F-06 con grabación ni XLSX originales. La actualización integra respuestas del usuario; no afirma nuevas entrevistas, validación profesional, aprobación formal del SRS, contratación de servicios ni software probado. Las fuentes PDF y el respaldo histórico se conservan.
 

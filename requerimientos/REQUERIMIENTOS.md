@@ -1,8 +1,8 @@
 # Especificación de requisitos de OviApp
 
-Versión 0.4 · 2026-11-12 · Actualizada con las definiciones del usuario (F-07). RF-01–20 y RNF-01–04 originales conservados; RF-21 es candidato de evolución. La aprobación formal del SRS continúa pendiente. Los criterios de aceptación son propuestas de verificación, no pruebas ejecutadas.
+Versión 0.5 · 2026-11-12 · Reglas de negocio de F-07 y arquitectura y stack de F-08. RF-01–20 y RNF-01–04 originales conservados; RF-21 es candidato de evolución. La aprobación formal del SRS continúa pendiente. Los criterios de aceptación son propuestas de verificación, no pruebas ejecutadas.
 
-La [GUIA_OVIAPP.md](../proyecto/GUIA_OVIAPP.md) conserva contexto, reglas, fuentes F-01–07 y preguntas P-01–25. Sus secciones 2–4 contienen las respuestas integradas; aquí se especifica el comportamiento y cómo revisarlo. F-07 corresponde a las ediciones del usuario y su solicitud de actualización del 2026-11-12; no implica validación profesional ni acta de aprobación de productores.
+La [GUIA_OVIAPP.md](../proyecto/GUIA_OVIAPP.md) conserva contexto, reglas, fuentes F-01–08 y preguntas P-01–25. Sus secciones 2–4 contienen las respuestas integradas; aquí se especifica el comportamiento y cómo revisarlo. F-07 corresponde a las ediciones del usuario y su solicitud de actualización del 2026-11-12; no implica validación profesional ni acta de aprobación de productores.
 
 ## Propósito y contexto
 
@@ -10,7 +10,7 @@ OviApp administra información productiva, reproductiva, sanitaria y económica 
 
 La demostración comprende nacimientos, fórmulas de dietas, estados de las borregas y KPIs; esto identifica flujos, no todos los subalcances de sus RF. Faltan escenarios y resultados esperados concretos (P-10/11/21). Se mantienen los demás RF para completar el análisis y decidir su inclusión.
 
-El móvil y la web comparten una API con reglas y permisos; el móvil conserva datos locales pendientes de sincronización. No hay integración oficial con SINIIGA confirmada. QR no concede autorización automática. El trabajo autorizado sigue siendo ingeniería sin programación.
+El móvil Flutter/Dart y el portal React/TypeScript/Vite consumen una API REST en Python y Django REST Framework sobre HTTPS. La API centraliza autenticación y autorización RBAC con permisos por rancho, y accede a PostgreSQL y Amazon S3. El móvil conserva en SQLite datos locales pendientes de sincronización. No hay integración oficial con SINIIGA confirmada. QR no concede autorización automática. El trabajo autorizado sigue siendo ingeniería sin programación.
 
 ## Requisitos funcionales
 
@@ -82,7 +82,11 @@ No hay valores cuantitativos autorizados para RNF-05/06. Las definiciones del us
 
 ## Interfaces, restricciones y dependencias
 
-**Elecciones indicadas por el usuario (F-07):** Flutter para móvil, Django para la web de la asociación con comportamiento PWA, AWS para nube con intención de utilizar recursos gratuitos. Se usa el boceto de API compartida, datos locales y almacenamiento central separado de imágenes. No se han definido motor de base de datos, tecnología de API, servicios concretos, región ni alojamiento de web/API. S3 y RDS son alternativas por evaluar. La expectativa gratuita no acredita costo cero ni presupuesto autorizado; evaluar alcance y RNF frente a recursos reales.
+**Stack vigente (F-08):** Flutter + Dart para el móvil, SQLite para persistencia móvil, React + TypeScript + Vite para el portal de la asociación y Python + Django REST Framework para la API REST compartida sobre HTTPS. PostgreSQL es la base relacional central y Amazon S3 almacena fotos y evidencias; la infraestructura cloud es AWS y el control de versiones se mantiene en GitHub. Esta definición sustituye la asignación anterior de Django al frontend y las notas que dejaban sin elegir la tecnología de API, la persistencia móvil, el motor central o el almacenamiento de imágenes.
+
+La autenticación se centraliza en la API. La autorización combina RBAC con permisos y ámbito por rancho y afiliación; tener un rol no concede acceso transversal. Falta concretar el mecanismo de sesión o tokens y su ciclo de vida (P-08), así como la matriz por operación (P-01/02/08/22).
+
+RDS y EC2 son alternativas para alojar PostgreSQL; ninguna está elegida todavía. Siguen pendientes las versiones, los servicios para alojar la API y el portal, la región, la configuración de S3, el respaldo, la recuperación y los costos de AWS (P-19/20/22). La intención de utilizar recursos gratuitos no garantiza costo cero. El comportamiento PWA/offline del portal requiere concretar mecanismos y operaciones (P-06/19).
 
 XLSX: importación y exportación son subalcances distintos, con plantilla y política pendientes. Fotografías: una por registro de solicitud de cambio, nacimiento y campeonato, máximo 5 MB, con solicitud de nueva foto si falla la sincronización. Quedan formatos, retención y tratamiento de envío parcial por definir. QR: sin contenido ni servicio externo definido. Notificación: canal no elegido.
 
@@ -92,7 +96,7 @@ Estas definiciones y los pendientes específicos sustituyen las notas anteriores
 
 ## Validación y línea base
 
-Revisar necesidad, claridad, consistencia, viabilidad y verificabilidad de cada RF. Las reglas de F-07 están definidas por el usuario para trabajar la documentación; los criterios son propuestas y los pendientes específicos siguen abiertos. La propia respuesta del usuario mantiene «sin aprobación formal» para la entrega.
+Revisar necesidad, claridad, consistencia, viabilidad y verificabilidad de cada RF. Las reglas de F-07 y la arquitectura de F-08 están definidas por el usuario para trabajar la documentación; los criterios son propuestas y los pendientes específicos siguen abiertos. La propia respuesta del usuario mantiene «sin aprobación formal» para la entrega.
 
 Para aprobar el SRS, registrar persona/función autorizada, fecha, versión, evidencia, alcance aceptado y pendientes admitidos. No declarar aprobado un subconjunto solo por estar relacionado con un flujo de demo. No hay pruebas de software ejecutadas.
 
