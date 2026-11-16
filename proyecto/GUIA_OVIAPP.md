@@ -1,303 +1,123 @@
-# OviApp — Guía del proyecto para el equipo
+# OviApp — Guía del proyecto
 
-Versión 0.13 · Actualizada el 13 de noviembre de 2026.
+**Versión:** 1.0 · **Actualizada:** 15 de noviembre de 2026.
 
-Esta es la referencia común para entender OviApp, también llamado AgroTech, y consultar las reglas del trabajo del rancho. La especificación formal y sus criterios de aceptación están en [REQUERIMIENTOS.md](../requerimientos/REQUERIMIENTOS.md).
+Esta guía explica el contexto, alcance y organización de OviApp, también denominado AgroTech en el levantamiento. La especificación normativa completa está en el [SRS](../requerimientos/REQUERIMIENTOS.md); sus fichas RF, datos, reglas, objetivos RNF y criterios de aceptación determinan el comportamiento requerido.
 
-**Estado del proyecto:** se prepara un prototipo académico con datos de prueba para la asociación ganadera y profesores de la UAG. Las secciones 2–4 describen roles, reglas de negocio, alcance y arquitectura. La aprobación formal del alcance y del SRS sigue pendiente. Las dudas concretas se concentran en la sección 5.
+**Estado:** definición documental completa para revisión y aprobación; no acredita software implementado, pruebas ejecutadas, validación clínica o autorización de producción. La documentación diferencia el hito académico de la operación institucional.
 
-## 1. Qué problema resolvemos
+## 1. Qué problema resuelve OviApp
 
-OviApp ayuda a productores ovinos a registrar información desde el celular y convertirla en datos útiles para administrar su rancho: animales, nacimientos, crecimiento, alimentación, gastos y resultados del productor. La consulta también debe poder hacerse desde computadora.
+Productores y asociaciones necesitan reunir la información que hoy distribuyen entre libretas, pizarrones y Excel: animales, partos, filiación, crecimiento, sanidad, alimentación, movimientos y resultados del rancho. La captura debe ser comprensible para trabajo de campo y tolerar conectividad limitada; la consulta institucional debe separar ranchos y responsabilidades.
 
-Hoy se apoyan en libretas, pizarrones y Excel. A veces el trabajador anota lo sucedido y el dueño lo captura; en otros ranchos el encargado registra directamente.
-
-La reunión menciona ranchos desde 10–20 hasta 1,000 animales y uso diario o semanal. Son referencias del levantamiento, no límites de capacidad acordados. La visión es comenzar en Jalisco y crecer después; la primera entrega es el prototipo de la sección 4.
+La versión definida incluye cuentas, ranchos independientes y afiliación, invitaciones/permisos, ficha e inventario, nacimientos/correcciones, sanidad y destete, nutrición, indicadores, finanzas, Excel, bajas, ventas, transferencias y publicación básica de ofertas. Se conservan RF-01 a RF-20 y el adicional RF-21. QR queda fuera de esta versión; pagos electrónicos, subastas, emisión fiscal, certificación gubernamental e integración directa con SINIIGA no se incluyen.
 
-## 2. Quién usa la aplicación
-
-Las facultades de cada rol se describen a continuación. El ámbito de acceso es independiente de la posibilidad de modificar un registro bloqueado.
-
-| Persona | Facultades y ámbito definidos | Detalle pendiente |
-|---|---|---|
-| Productor o dueño | Consulta toda la información de su rancho. Captura información y concede permisos a trabajadores. Solicita cambios de nacimientos; no puede modificarlos directamente después de registrarlos | Altas de cuenta, propiedad de varios ranchos y permisos detallados por operación |
-| Encargado o trabajador | Participa en un único rancho y consulta o captura las secciones que el dueño le autoriza. Puede registrar sanidad y validar aislamiento por cuarentena o tratamiento dentro de su ámbito | Matriz de acciones, correcciones y exportaciones permitidas por sección |
-| Asociación | Consulta toda la información de sus ranchos afiliados, incluidos costos y fórmulas. Los cambios se realizan a partir de solicitudes; no edita información libremente. Autoriza correcciones de nacimientos y valida correcciones de muerte con pruebas | Protocolo de solicitudes, facultades para otros cambios y alta/revocación de afiliaciones |
-| Técnico evaluador | F-06 le atribuye consulta de afiliados y corrección de nacimientos con evidencia | Definir si es rol independiente o facultad de la asociación y quién le asigna ranchos |
-| Veterinario | Registra, valida y corrige información sanitaria; valida aislamiento por cuarentena o tratamiento | Quién le concede acceso, a qué ranchos y si tiene otras facultades; no se define acceso transversal automático |
-
-Un productor no consulta ranchos ajenos. La asociación accede a sus afiliados; el técnico requiere un ámbito asignado que aún debe precisarse. Las cuentas de trabajadores son individuales y vinculadas al rancho; no implican compartir contraseñas. Las restricciones también se aplican a fotos, reportes, exportaciones y QR.
-
-## 3. Cómo funciona el trabajo del rancho
-
-### Ficha e inventario de animales
-
-Cada ovino tiene ficha e historial. El inventario contempla Hembras, Sementales y Crías. La ficha reúne:
-
-- Identificación interna/arete, chip o SINIIGA y folio de registro genealógico cuando corresponda; son identificadores distintos.
-- Rancho, raza, color, sexo, nacimiento, edad, motivo de ingreso y fotografía según el evento correspondiente.
-- Criador y propietario actual: una venta cambia al propietario, no quién lo crió.
-- Madre, padre y crías, con navegación entre fichas y antecedentes reproductivos.
-- Pesos y eventos de su vida: destete, sanidad, alimentación, traslados, venta y fallecimiento.
-- Circunferencia testicular en machos cuando proceda; campeonatos con fecha y foto si se incluyen en la entrega.
-
-**Identificación de los animales:** el folio interno se conserva de por vida y es único dentro del rancho; puede repetirse entre ranchos. No se establece como clave única global del sistema. El SINIIGA es único a nivel nacional y puede agregarse después del nacimiento; no es obligatorio disponer de él para dar de alta una cría. Falta precisar formatos, obligatoriedad de los demás campos, reemplazo de aretes y tratamiento del folio al transferir un animal (P-05).
-
-Los padres externos o desconocidos se muestran con la etiqueta «Borrego externo». Queda pendiente cómo conservar la identidad de un progenitor externo conocido y distinguirla de la ausencia de información (P-15); la etiqueta por sí sola no identifica a un mismo progenitor.
-
-Sexo, etapa de vida, situación reproductiva, ubicación y estado sanitario son dimensiones diferentes. Una hembra puede estar en lactancia y además en tratamiento.
-
-#### Modelo de estados de los ovinos
-
-El modelo separa el estado general y los estados internos del animal. El destete de la madre ocurre cuando todas sus crías han sido destetadas. Los umbrales de edad, excepciones y reglas sanitarias/nutricionales que requieren al especialista permanecen en P-17, P-21 y P-22; el modelo no acredita validación profesional de esas reglas.
-
-##### Estado general
-
-```mermaid
-stateDiagram-v2
-direction LR
-[*] --> Activo : Nacimiento o compra
-Activo --> Vendido : Venta (bloqueada si hay retiro vigente)
-Activo --> Sacrificado : Sacrificio (bloqueado si hay retiro vigente)
-Activo --> Muerto : Muerte
-Activo --> Extraviado : Perdida
-
-Vendido --> [*]
-Sacrificado --> [*]
-Muerto --> [*]
-Extraviado --> [*]
-```
-
-##### Estados internos de Activo
-
-```mermaid
-stateDiagram-v2
-direction LR
-state Activo {
-	direction RL
-	%% ========== SEXO ==========
-	state "Sexo" as SEXO {
-		[*] --> Hembra : nace hembra
-		[*] --> Macho : nace macho
-	}
-	--
-
-	%% ========== ETAPA DE VIDA ==========
-	state "Etapa de vida" as ETAPA {
-		[*] --> CorderoLactante
-		CorderoLactante --> Recria : destete
-		Recria --> Joven : edad
-		Joven --> Adulto : edad o primer servicio
-		Adulto --> Viejo : edad o desgaste
-	}
-	--
-
-	%% ========== UBICACION ==========
-	state "Ubicacion" as UBI {
-		[*] --> SinAsignar
-		SinAsignar --> Corral : asignar corral
-		Corral --> SinAsignar : retirar asignacion
-		Corral --> Separada : separar por enfermedad o parto
-		Separada --> Corral : reintegracion
-	}
-	--
-
-	%% ========== APTITUD REPRODUCTIVA (ambos sexos) ==========
-	state "Aptitud reproductiva" as APT {
-		[*] --> NoApto
-		NoApto --> Apto : madurez sexual
-		Apto --> Descanso : descanso programado
-		Descanso --> Apto : fin del descanso
-		Apto --> DesechoRepro : desecho reproductivo
-		Descanso --> DesechoRepro : desecho reproductivo
-	}
-	--
-
-	%% ========== CICLO GESTACIONAL (solo hembra) ==========
-	state "Ciclo gestacional (hembra)" as GEST {
-		[*] --> Vacia
-		Vacia --> Servida : monta o inseminacion
-		Servida --> Gestante : diagnostico positivo
-		Servida --> Vacia : diagnostico negativo
-		Gestante --> Vacia : parto
-		Gestante --> Vacia : aborto
-	}
-	--
+El 27 de noviembre de 2026 es el hito de demostración académica para la UAG, con asociación inventada y datos de prueba. No es una afirmación de que la versión completa estará implementada o liberada ese día. La fecha operativa se fija con estimación y aceptación reales. La preparación para uso institucional requiere las evidencias de la sección 5.
 
-	%% ========== LACTANCIA (solo hembra) ==========
-	state "Lactancia (hembra)" as LACT {
-		[*] --> NoLactando
-		NoLactando --> Lactando : parto
-		Lactando --> Seca : destete de todas las crias
-		Seca --> Lactando : parto
-		Seca --> NoLactando : fin de ciclo
-	}
-	--
+## 2. Personas, cuentas y ámbitos
 
-	%% ========== CONDICION DEL MACHO ==========
-	state "Condicion del macho" as COND {
-		[*] --> Entero
-		Entero --> Castrado : castracion (irreversible)
-	}
-	--
+Una persona conserva su cuenta al colaborar en distintos ranchos; su teléfono verificado sirve para invitarla y su identidad interna permanece estable. Se distingue dueño oficial/custodio, codueños, trabajadores y miembros institucionales. Cada vínculo mantiene sus permisos; cambiar de rancho no traslada facultades.
 
-	%% ========== ESTADO SANITARIO ==========
-	state "Estado sanitario" as SAN {
-		[*] --> Sano
-		Sano --> Observacion : sintoma o aborto
-		Observacion --> Sano : descartado
-		Observacion --> Enfermo : diagnostico
-		Enfermo --> EnTratamiento : inicio de tratamiento
-		EnTratamiento --> PeriodoRetiro : fin de dosis
-		PeriodoRetiro --> Sano : fin del retiro
-		Enfermo --> Cronico : diagnostico cronico
-		Cronico --> EnTratamiento : recaida
-	}
-}
+| Perfil | Función y límite esencial |
+|---|---|
+| Dueño | Administra su rancho, invita, autoriza usuarios y operaciones dentro de sus facultades. Solo un dueño invita a otro dueño; solo el oficial retira codueños |
+| Trabajador | Consulta y captura operativa predeterminadas. Edición, aislamiento, reintegración, bajas o captura financiera requieren permisos específicos; no obtiene aprobación clínica o institucional |
+| Veterinario particular | Consulta clínica, sanidad, aptitud, productos y nutrición dentro de competencia y permisos. Necesita invitación individual del dueño |
+| Administrador de asociación | Administra miembros, afiliaciones, ámbitos y resoluciones institucionales; no obtiene propiedad ni acceso irrestricto a finanzas privadas |
+| Técnico evaluador | Revisa ranchos y trámites asignados. No reemplaza al veterinario ni suspende cuentas globales |
+| Veterinario de asociación | Funciones veterinarias con perfil institucional; el administrador lo incorpora y cada dueño debe invitarlo. Afiliación no concede acceso automático |
 
-note right of Activo
-	REGLAS ENTRE REGIONES
-		- Macho: sin Gestante ni Lactando
-		- Cordero lactante: NoApto
-		- Gestante: fuera de lote de monta
-		- Lactando: requiere cria activa vinculada
-		- PeriodoRetiro bloquea venta, sacrificio y leche
-		- Enfermo contagioso: Cuarentena obligatoria
-		- Castrado: no puede ser reproductor
-		- Salir de Activo congela todas las regiones
-end note
-```
+Los permisos efectivos combinan perfil vigente, concesión individual, vínculo activo y regla del evento. Nadie se eleva privilegios. Un límite restrictivo de perfil no deja facultades antiguas activas; una ampliación no las concede por defecto. Un trabajador puede tener vínculos explícitos separados sin duplicar su cuenta.
 
+Crear un rancho no requiere asociación. Se permite una afiliación institucional activa por rancho en esta versión. La afiliación comparte un expediente definido, sin abrir datos de todos los productores entre sí. Clínica y finanzas adicionales requieren finalidad y concesión expresas. La baja no elimina el rancho ni permite consulta viva de hechos posteriores; el archivo institucional queda acotado.
 
-### Nacimientos y correcciones
+Primer acceso y recuperación requieren internet. Después existe autorización offline de hasta 7 días; al vencer se bloquea el negocio, conservando pendientes. Cerrar sesión no los borra ni permite a otra cuenta verlos. Una persona que adquiere un número reciclado no hereda accesos.
 
-El control de nacimientos impide aumentar libremente después la cantidad de crías declaradas. El flujo consiste en localizar a la madre, capturar fecha y número de crías, registrar cada cría y adjuntar foto de madre/crías. La regla de partida exige madre gestante; los registros históricos sin gestación previa necesitan una excepción todavía por definir (P-17).
+Consulta y edición son permisos distintos. El historial se ve con permiso de consulta de la ficha y sus campos, sin revelar otros ámbitos. Las matrices y detalles están en [SRS §2](../requerimientos/REQUERIMIENTOS.md#permisos) y [SRS §4](../requerimientos/REQUERIMIENTOS.md#offline).
 
-El registro de nacimientos sigue estas reglas:
+## 3. Trabajo del rancho
 
-- **Corte por mes calendario:** el alta directa corresponde al mismo mes en que nació el animal. Si nace el último día del mes, ese día es el único disponible para el alta directa.
-- **Bloqueo de edición:** desde que el productor registra el nacimiento, pierde la posibilidad de modificarlo directamente. Cualquier corrección se solicita a la asociación con evidencia fotográfica.
-- **Reserva durante la captura:** al iniciar el registro, se bloquea para evitar capturas simultáneas. Si no se completa, vuelve a habilitarse para que otra persona lo termine. Falta definir qué se reserva, cuándo se libera y cómo funciona entre dispositivos sin conexión (P-07/P-23).
-- **Fuera de periodo:** las altas y modificaciones extemporáneas pasan por la asociación, que autoriza los cambios con evidencia.
-- **Captura offline:** el envío toma como referencia el momento de subida y solo se admite dentro del periodo válido. Falta distinguir si esa fecha se usa únicamente para validar el plazo o si afecta a algún dato del evento; la fecha real de nacimiento debe distinguirse de la de recepción (P-23).
+### Ficha e identificación
 
-Como criterio de integridad del análisis, un parto y sus crías deben conservarse completos y sin duplicarse por reintentos. La trazabilidad propuesta conserva original, cambios, motivo, evidencia, solicitante, resolutor y fechas. Sus campos exactos y el protocolo de resolución siguen pendientes en P-03.
+Cada animal conserva identidad interna permanente y folios de manejo por rancho/estancia. El folio lo captura la persona, admite hasta 20 caracteres y se compara normalizado para evitar duplicados dentro del rancho. Se conserva la historia al transferir.
 
-### Pesos, lactancia y destete
+Arete, SINIIGA, chip y registro genealógico son identificadores distintos. Arete y SINIIGA pueden agregarse después del nacimiento. La reposición o rectificación se realiza por trámite con historial, sin sobrescribir libremente una identidad oficial. OviApp no expide identificadores o certificados gubernamentales.
 
-Se registran pesos al nacimiento, 60 días cuando aplique, destete, 120 días, 150 días y evaluación/evento. Cada medición tiene fecha y unidad. El peso de destete no sustituye automáticamente otro hito; la edad se obtiene de nacimiento y fecha de consulta.
+Una ficha completa de cría exige los datos definidos en el SRS. La falta de peso, evidencia o certeza de filiación permite un registro provisional marcado, sin inventar datos. Comprados admiten edad aproximada en años/meses y padres desconocidos; sexo, raza, color, peso actual y foto son necesarios para completar el alta.
 
-La fecha prevista de destete es nacimiento más duración configurada por el productor. **El valor inicial es 75 días y la configuración aplica a todo el rancho.** Las referencias de 60 y 90 días son alternativas mencionadas en la reunión, no otros valores iniciales.
+Raza y color se eligen de catálogos centrales versionados. Pesos en kg con hasta dos decimales. La genealogía muestra padres, abuelos y bisabuelos, diferencia desconocido de externo conocido y no certifica por sí misma genética o pureza.
 
-El aviso no cambia el estado por sí solo. Al confirmar el destete se registra el peso y destino de las crías. En un destete parcial, la madre permanece en lactancia hasta que todas sus crías hayan sido destetadas; entonces pasa a mantenimiento y recibe la dieta correspondiente. Si falta una dieta, el sistema acepta el cambio y muestra una advertencia de animal sin dieta asignada.
+### Partos y correcciones
 
-P-12 conserva únicamente los detalles no respondidos: quién puede cambiar la configuración además del productor y cómo afecta a fechas previstas ya existentes. El tratamiento de una madre cuyas crías fallecen antes del destete está en P-17.
+Se selecciona la madre, fecha del parto y número de crías; después se completan las fichas generadas. Cancelar una ficha antes del alta reduce el total. El parto y sus fichas se confirman como unidad y los reintentos no crean animales nuevos.
 
-### Sanidad, corrales y alimentación
+El padre sugerido corresponde a la gestación que originó el parto, con grado de certeza; no al último semental hoy asignado. Se permiten regularizaciones justificadas y filiación desconocida/presunta cuando no existe evidencia suficiente.
 
-#### Sanidad y ubicación
+En afiliados, el corte es por mes calendario en America/Mexico_City. La captura contrastable oportuna puede llegar después sin volverse extemporánea por recepción; un reloj editable no acredita el plazo. Los nacimientos anteriores a la afiliación conservan edición directa; los registrados durante ella requieren la ruta institucional mientras siga activa. Al salir se recupera edición directa con historial, sin borrar la versión institucional ni atribuirle certificación.
 
-La cartilla sanitaria se registra por animal o por lote y cubre vacunas, vitaminas, selenio y desparasitación. Los campos obligatorios definidos son **fecha, producto, dosis, responsable y próxima aplicación**. Registran dueño, veterinario y trabajador; validan o corrigen dueño y veterinario, dentro de su ámbito de acceso.
+Estados de solicitudes: Pendiente, Aprobada, Rechazada y Cancelada. Solo Pendiente se cancela. Administrador/técnico con ámbito revisa y aplica sobre la versión comprobada; el veterinario no obtiene ese poder por su perfil. Una resolución no se borra ni se reabre: una reversión se compensa con otra corrección autorizada.
 
-En una aplicación por lote se pueden excluir animales. El registro conserva la lista de los que realmente recibieron la aplicación y permite consultar ese evento desde la cartilla individual de cada uno.
+Una cría real que fallece conserva nacimiento y muerte. Una ficha ya guardada por error se anula o consolida por resolución, conservando rastro y vínculos. No existe eliminación general de fichas de animales.
 
-Se guarda el corral asignado actualmente al animal; no se lleva historial de fechas y movimientos entre corrales. La cuarentena y el tratamiento implican aislarlo y son validados por veterinario o trabajador. Las unidades de dosis, reglas profesionales y casos sin próxima aplicación todavía deben precisarse (P-22).
+### Conectividad y duplicados
 
-#### Alimentación
+La reserva de una madre en línea vence a los 30 segundos desde el último latido y se renueva cada 10 segundos mientras se captura. Salir intenta liberarla de inmediato. Tras reiniciar se ofrece continuar o descartar el borrador sin abrirlo automáticamente ni mantener una reserva vencida.
 
-Las dietas se asignan automáticamente según la etapa o estado del animal y se pueden modificar individualmente. Se consideran lactancia, crecimiento, desarrollo, engorda y mantenimiento. El MVZ proporciona fórmulas, proteínas, energía y datos de referencia. Los ingredientes tienen costo por kilogramo.
+Offline solo hay protección local: dos teléfonos sin red no pueden comprobar sus reservas entre sí. Se conserva el primer parto recibido y un segundo posible duplicado queda en revisión sin más crías en inventario. Revisan asociación en afiliados y dueños en independientes.
 
-El usuario puede sustituir ingredientes. La aplicación comprueba el resultado usando los porcentajes adecuados y aportes nutricionales que estén registrados; no se inventan valores ni reglas profesionales. Faltan el catálogo completo, unidades, rangos y ejemplos validados para especificar esa comprobación (P-21).
+El móvil conserva capturas y ofrece sincronización/reintento con estados y acuses. La PWA solo consulta información descargada elegida por el usuario. Permisos, invitaciones, solicitudes, resoluciones, publicación y movimientos definitivos requieren red. La regla general de “último envío gana” se sustituye por versiones y conflicto visible cuando corresponde.
 
-**No se mantiene un registro de la dieta suministrada.** Esto no responde todavía si se conservan versiones de fórmulas y precios para explicar costos pasados; esa relación queda en P-09/P-21. Sin registro de consumo no debe presentarse un costo calculado con cantidades previstas como gasto observado de alimentación.
+Al conocer un retiro de acceso se oculta la copia. Las capturas anteriores válidas se reciben por un mecanismo restringido sin devolver información del rancho; después del acuse durable se eliminan las copias locales. Las posteriores se rechazan y las inciertas van a revisión. No se promete borrado remoto inmediato en un teléfono desconectado.
 
-### Mortalidad, venta e historia
+Si falla una foto, la ficha queda Pendiente de evidencia con alerta; se completa la misma, sin repetir el alta. Si de diez registros hay ocho acuses, solo se reintentan dos. Cola y descargas están separadas por cuenta y protegidas.
 
-Todos los roles pueden registrar muertes dentro de su ámbito de acceso. La causa puede quedar pendiente. El animal fallecido sale del inventario vivo a la fecha de muerte reportada; los indicadores se actualizan con esa fecha y se conservan ficha, parentesco y eventos. Las correcciones de muerte se envían a la asociación con pruebas para su validación.
+### Sanidad, alimentación y destete
 
-Otros tipos de baja se registran con su opción correspondiente; falta detallar sus datos y flujos. En una transferencia, el comprador accede al historial completo del animal y el vendedor conserva la información hasta la fecha de venta, sin recibir actualizaciones posteriores.
+Sanidad exige fecha, producto, cantidad/unidad de dosis, vía, motivo y responsables según el SRS. Próxima aplicación es opcional cuando no corresponde. Los lotes conservan miembros realmente incluidos y exclusiones.
 
-La información se mantiene hasta que el dueño decide desecharla y la asociación conserva acceso incluso después de la baja. **P-04 debe precisar qué significa desechar:** retirar de la vista del dueño, archivar o eliminar físicamente. No se afirma que un borrado físico permita a la vez acceso permanente de la asociación.
+El veterinario agrega productos que puede usar en los ranchos a los que tenga acceso, sin compartir sus tratamientos privados. La valoración profesional no se concede al trabajador. Dueño, veterinario y trabajador con permiso específico pueden aislar/reintegrar con fecha, motivo y responsable obligatorios, sin foto; ello no concede edición general de cartilla.
 
-Para evaluar a una madre se conservan sus crías nacidas, cuáles sobrevivieron y cuáles fallecieron, con causa cuando esté disponible. Esa evaluación es manual; no se define una decisión automática de tratamiento o descarte. La supervivencia de crías vinculada a una madre no equivale a mortalidad de la propia madre.
+El retiro sanitario se registra por veterinario con alertas por destino y tratamiento. El sistema no inventa un periodo ni certifica inocuidad. Registrar un hecho de venta/sacrificio no es una autorización sanitaria.
 
-### Sin conexión y sincronización
+Nutrición conserva ingredientes, análisis, bases, precios y fórmulas versionadas. Sin datos o perfil profesional suficiente se muestra No evaluable. Los ejemplos aritméticos del SRS son sintéticos y no son raciones validadas para animales. Presupuesto de alimento no equivale a consumo observado.
 
-La captura sin cobertura guarda la información en el dispositivo hasta recuperar conexión y después sincroniza automáticamente. Se distingue «guardado en este dispositivo» de «confirmado para el rancho».
+El destete previsto inicia en 75 días y se configura por rancho. Una notificación no cambia etapas. El destete real puede ser parcial y actualiza solo las crías seleccionadas; la pérdida de todas requiere revisión del ciclo de la madre, sin fingir un cambio fisiológico automático.
 
-- **Cobertura:** el objetivo es que la mayor parte del programa funcione offline. Aún falta una lista verificable de operaciones incluidas; no se presenta esa intención como cobertura total ya especificada (P-06).
-- **Persistencia:** las capturas pendientes se mantienen hasta recuperar conexión. Los límites de almacenamiento y el comportamiento si se llena o pierde el dispositivo siguen por definir (P-06/P-20).
-- **Fotografías:** se exige una foto por registro en solicitudes de cambio, nacimientos y campeonatos; el tamaño máximo indicado es 5 MB. Si la foto falla al sincronizar, se solicita una nueva. Formatos y tratamiento de un envío parcial siguen pendientes (P-06/P-22/P-23).
-- **Conflictos:** la regla indicada es conservar los datos del último registro realizado. Falta determinar qué marca temporal fija ese orden, qué pasa con empates y cómo se aplica a campos bloqueados o eventos incompatibles (P-07). No se adopta silenciosamente el orden de llegada al servidor.
-- **Revocación:** se rechazan las solicitudes pendientes del usuario revocado y se bloquea su acceso a los datos. El mecanismo para hacerlo efectivo en un dispositivo desconectado sigue pendiente (P-08/P-22).
-- **Nacimientos:** aplican la reserva temporal, bloqueo definitivo para el productor, cierre mensual y ruta de autorización de la asociación descritos en su sección. La regla del último registro no autoriza por sí misma modificar un nacimiento bloqueado.
+### Inventario, finanzas y movimientos
 
-### Excel, indicadores y economía
+Inventario y resultados usan fechas efectivas, separan provisionales/duplicados y reconcilian cada total con su lista. Etapa, reproducción, lactancia, sanidad y corral son dimensiones diferentes. Edad o medida no validan automáticamente aptitud reproductiva.
 
-El productor quiere capturar en la aplicación y generar la **Sábana XLSX** para enviarla a asociación/técnico. También se ha solicitado importación, pero sus reglas de errores y duplicados siguen abiertas. El resumen describe A–X: folio, ADN, chip, fechas, edades, pesos, circunferencia, progenitores/folios, raza, parto, concepción, color, sexo y fecha de corte. Faltan los archivos originales para comprobar tipos y columnas; en particular, no confundir «tipo de destete» y «tipo de parto».
+Muerte exige fecha y responsable, con causa pendiente admitida y sin foto. Mantiene historia y parentesco. Corrección/anulación: asociación en afiliados; dueño o trabajador corrector habilitado en independientes. Una anulación por error restaura una vez el estado válido y recalcula vistas, con trazabilidad.
 
-Los indicadores muestran rancho, periodo, población y datos faltantes. La demostración contempla KPIs con definiciones verificables; la lista final y las fórmulas cotejadas siguen pendientes. El resumen describe:
+Las transferencias requieren confirmación de origen y aceptación de destino; una pendiente no saca al animal ni cambia propiedad. Se conserva identidad global e historia y se asigna folio disponible en destino. El vendedor no ve hechos privados posteriores y el comprador no recibe las finanzas ajenas. Movimiento registrado no sustituye documentación oficial.
 
-| Indicador              | Base reportada; pendiente de cotejo con Excel                                                      |
-| ---------------------- | -------------------------------------------------------------------------------------------------- |
-| Preñez                 | Hembras preñadas / expuestas al empadre                                                            |
-| Partos entre preñadas  | Hembras paridas / preñadas                                                                         |
-| Partos entre expuestas | Partos / hembras expuestas; confirmar eventos frente a hembras únicas                              |
-| Prolificidad           | Crías nacidas / ovejas paridas                                                                     |
-| Duración del ciclo     | Empadre + gestación + lactancia + descanso                                                         |
-| Días de engorda        | (Peso final − peso de destete) / ganancia diaria de peso en engorda                                |
-| Costo de alimento      | Convertir materia seca a alimento tal como se ofrece y aplicar precio de la unidad correspondiente |
+Finanzas iniciales usan caja administrativa en MXN, distinguen compromisos de pagos y corrigen periodos con ajustes/versiones. Un saldo no se presenta como utilidad neta. La oferta comercial no procesa dinero, adjudica propiedad por reserva o revela el expediente completo.
 
-Las razones se multiplican por 100 cuando se muestran como porcentaje. Los dos indicadores de partos tienen denominadores distintos. No mezclar proyecciones de un modelo con datos observados; definir denominador cero, faltantes, periodos y redondeos con especialistas. El resumen tiene cifras y descripciones que requieren cotejo, no corrección automática: enumera cinco hojas tras decir cuatro y muestra un costo de engorda que no coincide exactamente al multiplicar las cifras redondeadas visibles.
+El detalle verificable está en [SRS](../requerimientos/REQUERIMIENTOS.md), incluyendo fórmulas, tipos de dato, límites, plantillas XLSX y casos de aceptación.
 
-Conocer gastos, ventas y resultado económico es una necesidad central. Ingresos menos alimento no equivale necesariamente a utilidad neta: faltan categorías como medicamentos, mano de obra, transporte, compra de animales e infraestructura, así como periodo y forma de asignarlas. La entrega todavía no tiene un alcance económico concreto (P-09).
+<a id="arquitectura"></a>
 
-### Funciones sin decisión de inclusión en la entrega
-
-QR para ficha comercial/técnica y exposiciones, campeonatos, nutrición avanzada, marketplace y subastas aparecen en el levantamiento. No hay lista concreta de funciones diferidas. La comprobación de sustituciones descrita en alimentación es una función prevista; no debe confundirse con otras funciones de nutrición avanzada aún sin detalle. QR no implica acceso público a todos los datos; ventas/subastas no implican pagos o pujas ya definidos.
-
-## 4. Primera entrega y arquitectura
-
-### Entrega académica
-
-| Aspecto | Definición vigente | Precisión que falta |
-|---|---|---|
-| Propósito | Entregar un prototipo funcional a la asociación ganadera y profesores de la UAG; lo presentan los miembros del equipo con datos de prueba | Personas/funciones que aceptarán formalmente la entrega |
-| Presentación | Teco Week Invierno | Fecha de calendario pendiente de confirmar |
-| Evaluación | Entregar el prototipo y cumplir los requisitos; no se dispone de una rúbrica adicional | Identificar qué requisitos y subfunciones se exigirán para aceptar la entrega |
-| Flujos de demostración | Registro completo de nacimientos, fórmulas de dietas, estados de las borregas y KPIs bien definidos | Datos y resultados esperados de cada escenario; lista y fórmulas de los KPIs |
-| Amplitud | Incluir la mayor cantidad posible de funciones manteniendo el flujo adecuado | Lista finita de RF/subfunciones comprometidos; «las mayores posibles» no permite verificar completitud |
-| Diferimientos | Omitir funciones que no aporten valor y puedan retirarse sin romper el flujo | Nombres concretos y efecto de cada exclusión; sanidad y economía no tienen decisión expresa de entrega |
-| Aprobación formal | Pendiente | Aceptante, versión, fecha y evidencia del alcance aceptado |
-
-El resumen de reunión plantea comenzar con ficha, pesajes e indicadores. Los flujos de la demostración se describen en la tabla anterior. Nacimientos se relaciona con RF-05/06/07/19; dietas con RF-09; estados con RF-05/08/11/17; KPIs con RF-10 y sus datos de entrada. Esa relación no compromete automáticamente todos los subflujos de esos RF.
-
-El objetivo académico está definido. La preparación para uso real requerirá soporte, respaldo, recuperación y seguridad comprobados.
+## 4. Arquitectura y organización de la API
 
 ### Arquitectura general y stack tecnológico
 
-Dos clientes —la aplicación móvil y el portal de la asociación— consumen una **API REST centralizada sobre HTTPS**. La API concentra autenticación, autorización y reglas de negocio; accede a **PostgreSQL** como base de datos relacional central y a **Amazon S3** para imágenes y evidencias. El móvil utiliza **SQLite** para persistencia local y capturas pendientes de sincronización.
+Dos clientes consumen una API REST centralizada sobre HTTPS. El móvil utiliza Flutter/Dart y SQLite; el portal de asociación utiliza React/TypeScript/Vite y funciona como PWA offline de consulta. La API centraliza autenticación, permisos y reglas de negocio.
 
-El diseño contempla **una instancia Amazon EC2 con Linux**, con la API y PostgreSQL en **contenedores distintos**, gestionados mediante **Docker Compose**. El contenedor de API utiliza Django REST Framework y Gunicorn; el contenedor de PostgreSQL utiliza un volumen persistente. Ambos se comunican por una red interna privada y PostgreSQL no se expone públicamente. Amazon S3 permanece como servicio separado dentro de AWS.
+API y PostgreSQL comparten una instancia Amazon EC2 Linux en contenedores separados con Docker Compose. La API utiliza Django REST Framework y Gunicorn; PostgreSQL tiene red interna privada, volumen persistente y no se expone públicamente. Amazon S3 permanece separado para imágenes y evidencias. Los clientes no acceden directamente a PostgreSQL.
 
-| Componente | Tecnología o definición | Detalles pendientes |
-|---|---|---|
-| Aplicación móvil | Flutter + Dart | Versiones y dispositivos objetivo |
-| Persistencia móvil | SQLite | Estructura local, migraciones, protección y límites de almacenamiento |
-| Portal de la asociación | React + TypeScript + Vite | Versiones, navegadores y alcance PWA/offline |
-| Backend | Python + Django REST Framework + Gunicorn, en un contenedor de la instancia EC2 | Versiones, contratos de endpoints y configuración de entrada HTTPS |
-| Base de datos central | PostgreSQL en otro contenedor de la misma EC2, con volumen persistente | Versión, dimensionamiento, respaldo y recuperación |
-| Infraestructura cloud | AWS; Amazon EC2 con Linux para API y DB | Cuenta/plan, región, tamaño de instancia, alojamiento del portal, límites y costos |
-| Contenedores | Docker Compose; API y DB en contenedores separados con conexión interna privada | Versiones, configuración de red, volúmenes y operación |
-| Almacenamiento de imágenes | Amazon S3 | Buckets, permisos, acceso a objetos, retención y recuperación |
-| Autenticación | Centralizada en la API | Mecanismo de sesión o tokens, expiración, renovación y recuperación de acceso |
-| Autorización | RBAC + permisos por rancho | Matriz por operación y ámbito de afiliación de la asociación |
-| Comunicación | REST API sobre HTTPS | Contratos, errores, reintentos y sincronización |
-| Control de versiones | GitHub | Organización del trabajo del equipo |
+| Componente | Definición conservada |
+|---|---|
+| OviMobile | Flutter + Dart; persistencia móvil SQLite |
+| OviWeb | React + TypeScript + Vite; portal/PWA |
+| OviAPI | Python + Django REST Framework + Gunicorn; API REST única |
+| Datos centrales | PostgreSQL en contenedor distinto de API sobre la misma EC2 |
+| Alojamiento | AWS, EC2 Linux y Docker Compose |
+| Evidencias | Amazon S3 separado, privado y autorizado por la API |
+| Acceso | Autenticación centralizada; RBAC y ámbito por rancho/asociación |
+| Comunicación | REST sobre HTTPS |
+| Control de versiones | GitHub, cuatro repositorios |
 
-La intención de aprovechar recursos gratuitos de AWS está sujeta a las condiciones de la cuenta y al consumo real. Las elecciones tecnológicas no acreditan contratación, costo cero ni infraestructura desplegada.
-
-### Diseño de arquitectura y alojamiento
+### Diagrama de arquitectura y alojamiento
 
 ```mermaid
 flowchart TB
@@ -326,91 +146,86 @@ flowchart TB
     WEB <-->|REST / HTTPS| API
 ```
 
-La API conserva las responsabilidades de usuarios, asociaciones, ranchos, ovinos, reproducción, sanidad, nutrición, finanzas y reportes, además de sincronización, auditoría y acceso al almacenamiento. Esta distribución no incorpora automáticamente todas sus funciones a la demostración; la lista comprometida continúa pendiente en P-10.
+El diagrama describe diseño previsto, no infraestructura desplegada. API y DB comparten recursos y disponibilidad de EC2; no se promete alta disponibilidad automática. El volumen persistente no sustituye respaldo.
 
-La API aplica el rol, el ámbito de rancho y la afiliación antes de consultar o modificar información. Autenticación identifica a la persona; autorización determina qué operaciones y datos puede utilizar. Incluir veterinarios en el cliente móvil no les concede acceso transversal a todos los ranchos.
+### Operación de los componentes
 
-PostgreSQL conserva los datos del dominio y las referencias y metadatos de imágenes; S3 conserva los objetos. SQLite mantiene los datos locales y las capturas pendientes del móvil. Esta separación no resuelve por sí misma el orden de conflictos, los bloqueos offline, la revocación de acceso ni el envío parcial de registros e imágenes.
+PostgreSQL conserva hechos, relaciones, versiones y referencias de evidencia; S3 conserva objetos; SQLite mantiene descargas y colas móviles. La PWA no incorpora escritura offline. Las políticas de reserva, duplicados, permisos históricos, tiempos y reintentos son requisitos del SRS, no consecuencias automáticas de usar estas tecnologías.
 
-API y DB comparten la misma instancia EC2, pero se ejecutan en contenedores separados. Los clientes acceden a la API por HTTPS y no se conectan directamente a PostgreSQL. El volumen conserva la persistencia de la base; la política de respaldo y recuperación se define por separado. Ambos servicios comparten los recursos y la disponibilidad de la instancia.
+La región, tamaño de instancia, versiones concretas y alojamiento/entrada HTTPS del portal se registrarán en la documentación de despliegue. No son decisiones arquitectónicas nuevas de esta integración ni condiciones ya implementadas. Deben cumplir capacidad, continuidad, privacidad y respaldo del SRS. No se presupone gratuidad de AWS o autorización de gasto.
 
-La entrada HTTPS del diagrama representa el acceso a la API; la terminación TLS y su configuración siguen pendientes. El portal está orientado a la asociación, pero su alojamiento, la consulta del productor desde computadora y los mecanismos concretos de PWA/offline continúan por precisar. La instancia, los volúmenes, la red, la operación y los costos requieren definición en P-20. Esta vista describe el diseño previsto, no un despliegue existente.
+### Estructura conceptual de la API
 
-## 5. Dudas que siguen pendientes
+La organización por módulos expresa responsabilidades del dominio. Es una estructura de referencia, no un inventario de código ya implementado.
 
-Los pendientes P-01–25 identifican los detalles aún no resueltos del proyecto.
+```text
+OviAPI/
+├── config/
+├── apps/
+│   ├── accounts/
+│   ├── associations/
+│   ├── ranches/
+│   ├── animals/
+│   ├── reproduction/
+│   ├── health/
+│   ├── nutrition/
+│   ├── finances/
+│   ├── reports/
+│   ├── synchronization/
+│   ├── auditing/
+│   └── storage/
+└── manage.py
+```
 
-| ID | Pendiente actual |
+Usuarios, asociaciones, ranchos, animales, reproducción, sanidad, nutrición, finanzas, reportes, sincronización, auditoría y acceso al almacenamiento pertenecen a la misma API. La separación modular no implica nuevos servicios o bases de datos.
+
+## 5. Estado de definición y condiciones de producción
+
+El SRS integra las definiciones correspondientes a P-01 a P-25. La [matriz de cierre](../requerimientos/REQUERIMIENTOS.md#cierre) distingue funciones definidas, exclusiones y evidencias externas; no mantiene esas preguntas como decisiones de producto vacías.
+
+| Condición | Evidencia que falta obtener en la ejecución real |
 |---|---|
-| P-01 | Protocolo de solicitudes de cambios de la asociación para datos distintos de nacimientos y muerte; permisos detallados de exportación |
-| P-02 | Separar técnico evaluador de asociación y veterinario; quién concede el ámbito del técnico/veterinario y qué ranchos abarca |
-| P-03 | Campos y evidencias exactos de una corrección de nacimiento, autorización/rechazo, trazabilidad y reversión; el bloqueo del productor al registrar ya está definido |
-| P-04 | Qué significa desechar información por decisión del dueño y cómo se conserva el acceso de la asociación después de una baja; distinguir vista, archivo y eliminación |
-| P-05 | Campos obligatorios, formatos, reemplazo de aretes y folio en transferencias; el folio vitalicio por rancho y el alta posterior de SINIIGA ya están definidos |
-| P-06 | Lista exacta de operaciones offline de móvil/web, límites de almacenamiento y envío parcial de fotos; conservar pendientes hasta reconexión ya está definido |
-| P-07 | Marca temporal y desempate del «último registro»; conflictos con eventos bloqueados, reserva de nacimientos y dispositivos desconectados |
-| P-08 | Alta/revocación de cuentas, afiliaciones y varias asociaciones; mecanismo de sesión o tokens de la API centralizada, expiración, renovación y recuperación de acceso; efecto operativo de revocación offline. El trabajador participa en un solo rancho |
-| P-09 | Alcance económico de la entrega, categorías de costos/ingresos, periodo, asignación y cálculo de costos sin registro de dieta suministrada |
-| P-10 | Fecha exacta de Teco Week, RF/subfunciones exigidos, aceptante y recursos gratuitos comprobados |
-| P-11 | KPIs de la demo, fórmulas cotejadas, cohortes, excepciones, denominador cero, datos faltantes y redondeos |
-| P-12 | Facultades para cambiar duración del destete y efecto sobre fechas previstas existentes; valor inicial de 75 días, alcance por rancho y destete parcial ya definidos |
-| P-13 | Plantilla XLSX, duplicados, actualizaciones y aceptación total/parcial de importación |
-| P-14 | Inclusión de QR, contenido/permisos y acceso público, autenticado u offline |
-| P-15 | Profundidad genealógica, referencia «4 ovejas» e identidad de progenitores externos conocidos frente a desconocidos; etiqueta «Borrego externo» definida |
-| P-16 | Mediciones obligatorias, unidades y tolerancias a hitos de 120/150 días |
-| P-17 | Umbrales y excepciones del modelo de estados, ingreso de adultos, nacimiento histórico y lactancia si fallecen todas las crías |
-| P-18 | Datos/pruebas y flujo de corrección de muerte, otras categorías de baja y ejecución de transferencias; causa pendiente y efecto desde la muerte reportada ya definidos |
-| P-19 | Dispositivos/navegadores, consulta del productor desde computadora y metas de tiempo/errores de captura |
-| P-20 | Capacidad, concurrencia y dimensionamiento de la EC2 compartida por API y DB; versiones y configuración de Linux, Docker Compose y Gunicorn; red privada, entrada HTTPS/TLS y volúmenes persistentes; respaldo, pérdida tolerable y recuperación; alojamiento del portal, región y costos de AWS; configuración, permisos y retención de S3 |
-| P-21 | Catálogos, unidades, porcentajes y datos nutricionales del MVZ, reglas de sustitución y ejemplos validados; versiones de fórmulas/precios sin historial de dieta suministrada |
-| P-22 | Unidades y excepciones de la cartilla, validación profesional del modelo sanitario; formatos/retención de fotos y protección local. Datos de prueba para demo ya definidos |
-| P-23 | Hora/zona del corte mensual, fecha de recepción frente a nacimiento/captura offline, reserva y liberación de registros y fotos pendientes al cerrar mes |
-| P-24 | Recibir y cotejar XLSX originales de Proyección y Sábana anonimizados |
-| P-25 | Inclusión futura y reglas de publicación comercial, negociación, subastas y posibles pagos |
+| G-01 Producto y operación | Aprobación de versión, responsables reales, calendario viable y presupuesto autorizado |
+| G-02 Profesional | Perfiles nutricionales, protocolos y criterios clínicos aprobados por MVZ/asesor competente |
+| G-03 Privacidad | Entidad operadora, responsables, avisos, finalidades, compartición y conservación revisadas |
+| G-04 Pruebas | Implementación y resultados de usuarios, seguridad, carga, restauración y aceptación |
 
-**Siguiente prioridad:** concretar P-10 y P-11 para la demostración; resolver P-23/P-07 para nacimientos offline y P-21 para dietas. Cotejar P-24 si Excel o los cálculos dependen de sus archivos. Resolver el resto según las funciones comprometidas, sin declarar cerrada una entrega cuyo listado sigue abierto.
+El SRS contiene 21 identificadores RF, con RF-12 excluido de esta versión, 10 RNF y 30 escenarios A-01 a A-30. Especificar un objetivo no acredita haberlo alcanzado. Los responsables, firmas o resultados se incorporan cuando exista evidencia; no se simulan.
 
-Referentes de las fuentes: Dr. Uriel y productores/asociación; MVZ Álvaro Ramírez Leal; Mtro. Manuel Alejandro Meléndez Aldana; docentes para alcance académico. Se mencionan seis asesores de Agropecuaria sin lista nominal. Los datos nutricionales dependen del MVZ; las asignaciones y fechas de respuesta siguen por concretar.
+## 6. Lectura y mantenimiento de los documentos
 
-## 6. Cómo mantener los requerimientos
+La guía conserva contexto y arquitectura; el SRS conserva obligaciones, datos, límites y aceptación. Las fuentes en la sección 7 conservan el origen documental. Las reglas detalladas se actualizan en el SRS y después se revisan sus resúmenes, vínculos y trazabilidad de la guía.
 
-Esta guía es dueña del contexto, reglas y preguntas. [REQUERIMIENTOS.md](../requerimientos/REQUERIMIENTOS.md) conserva comportamiento y aceptación, con RF-01–20 y RNF-01–04 originales; RF-21 es el candidato comercial posterior. No renumerar por reorganizar archivos.
+No se renumeran RF-01 a RF-20 o RNF-01 a RNF-04. Los adicionales mantienen su origen, y un requisito excluido conserva identificador sin convertirse en una obligación de implementar. Se distingue definición, aprobación formal, implementación y comprobación.
 
-Cada requisito debe especificar ID, actor, comportamiento, condiciones, resultado verificable, fuente documental cuando exista, prioridad, estado y pendientes. Los criterios de aceptación son propuestas de verificación hasta su validación. Una definición de diseño no acredita software implementado o probado.
+Cambios posteriores registran versión, impacto y aprobación responsable en los documentos correspondientes. Las evidencias se vinculan a su requisito y versión. Los ejemplos son ficticios o anonimizados; no contienen credenciales o datos reales de productores.
 
-Distinguir requisitos reportados, propuestas, definiciones de diseño, validaciones con los interesados y aprobaciones formales. Registrar la fuente documental y la evidencia disponible sin atribuir a un documento decisiones que no contiene.
+## 7. Fuentes documentales del proyecto
 
-Antes de cerrar una versión, revisar escenarios de acceso a rancho ajeno; parto con reintento; alta el último día de mes y reconexión posterior; corrección con foto; destete parcial; muerte sin pérdida de historia; conflicto offline; Excel con errores y cálculos con faltantes. No hay pruebas de software ejecutadas.
-
-Mantener formularios móviles claros, etiquetas además de color y mensajes que no pierdan la captura. Para uso real, definir quién mantiene el sistema, atiende problemas, respalda/recupera datos y permite exportarlos. Las elecciones técnicas necesitan contrastarse con alcance y RNF; no equivalen a una validación de capacidad o costo.
-
-## 7. Fuentes documentales
-
-| Fuente | Contenido de referencia |
+| Fuente | Documento disponible y contenido |
 |---|---|
-| F-02: [AgroTech Resumen.pdf](../fuentes/AgroTech%20Resumen.pdf) | Consolidado documental del levantamiento de AgroTech |
-| F-06: [Resumen Reunion.pdf](../fuentes/Resumen%20Reunion.pdf) | Reunión del 10 de noviembre de 2026. Roles y operación offline: pp. 3, 14 y 16; nacimientos: p. 4; módulos: pp. 5–7; certificados y Excel: pp. 8–13; alcance: pp. 2, 14 y 20 |
+| F-02 | [AgroTech Resumen.pdf](../fuentes/AgroTech%20Resumen.pdf): levantamiento documental original |
+| F-06 | [Resumen Reunion.pdf](../fuentes/Resumen%20Reunion.pdf): reunión de levantamiento del 10 de noviembre de 2026 |
+| F-10 | [Definición de producto de OviApp, corte 2026-11-15](../fuentes/DEFINICION_PRODUCTO_2026-11-15.md): definición de alcance, reglas, objetivos y ejemplos integrada en el SRS |
 
-Estas fuentes documentan el levantamiento. Su inclusión no implica aprobación formal del SRS ni validación del diseño técnico. Se conservan sus identificadores para mantener las referencias existentes.
+F-02 y F-06 documentan el levantamiento; F-10 documenta la definición posterior de producto. No se atribuyen a los PDF reglas o cálculos que no contienen. Ninguna fuente constituye por sí sola una aprobación formal, validación clínica, certificación o evidencia de software funcionando.
 
-### Trazabilidad por tema
+Las fuentes externas de ingeniería, privacidad y dominio se documentan en las referencias del SRS y de F-10; no se confunden con documentos de levantamiento de la asociación.
 
-| Tema del proyecto | Requisitos relacionados | Pendientes relacionados |
-|---|---|---|
-| Roles: trabajador en un rancho, asociación cambia por solicitudes y facultades sanitarias | RF-03/04/08/19; RNF-02 | P-01/02/08 |
-| Folio vitalicio por rancho, SINIIGA posterior y etiqueta «Borrego externo» | RF-05/15/20 | P-05/15 |
-| Corte por mes, bloqueo al registrar y autorización de asociación | RF-06/07/19 | P-03/07/23 |
-| Destete: 75 días iniciales, configuración por rancho, parcial y aviso sin dieta | RF-08/09/11 | P-12/17/21 |
-| Cartilla obligatoria, animales incluidos y corral actual sin movimientos | RF-08 | P-22 |
-| Dietas por estado, sustituciones con datos del MVZ, costo por kg y sin registro de dieta suministrada | RF-09/10/18 | P-09/11/21 |
-| Muerte: causa pendiente, corrección por asociación, fecha efectiva e historia comprador/vendedor | RF-05/10/16/17/20 | P-04/18 |
-| Offline: conservar pendientes, fotos de 5 MB, último registro y revocación | RF-04/06/07/14/19; RNF-02/07 | P-06/07/08/22/23 |
-| Prototipo para asociación/UAG, datos de prueba y presentación en Teco Week | Alcance; RF-06/09/10 y estados; RNF-01/03/04 | P-10/11/19/20/21 |
+## 8. Rutas de consulta por tema
 
-El diseño técnico de la sección 4 complementa las reglas de negocio y distribuye las responsabilidades entre los cuatro repositorios. Los permisos de negocio y los pendientes de sincronización, capacidad y aceptación se mantienen independientes de la elección tecnológica.
-
-El cotejo con los XLSX originales sigue pendiente. Los documentos fuente se conservan en `fuentes/`.
-
-## 8. Siguientes pasos
-
-Cerrar el listado de RF y subfunciones de la demostración y su fecha de calendario; completar los KPIs, los datos nutricionales y las reglas temporales de sincronización. Los pendientes específicos se mantienen en la sección 5.
+| Necesidad | Especificación |
+|---|---|
+| Alcance y exclusiones | [SRS §1](../requerimientos/REQUERIMIENTOS.md#alcance) |
+| Cuentas, roles, afiliación y permisos | [SRS §2](../requerimientos/REQUERIMIENTOS.md#permisos) |
+| Partos, correcciones y corte | [SRS §3](../requerimientos/REQUERIMIENTOS.md#nacimientos) |
+| Descargas, tiempos y sincronización | [SRS §4](../requerimientos/REQUERIMIENTOS.md#offline) |
+| Identificación, genealogía y etapas | [SRS §5](../requerimientos/REQUERIMIENTOS.md#datos) |
+| Sanidad, nutrición y destete | [SRS §6](../requerimientos/REQUERIMIENTOS.md#sanidad) |
+| Conservación, mortalidad y movimientos | [SRS §7](../requerimientos/REQUERIMIENTOS.md#movimientos) |
+| Indicadores y finanzas | [SRS §8](../requerimientos/REQUERIMIENTOS.md#economia) |
+| XLSX y portabilidad | [SRS §9](../requerimientos/REQUERIMIENTOS.md#excel) |
+| RNF, soporte y recuperación | [SRS §10](../requerimientos/REQUERIMIENTOS.md#calidad) |
+| Aceptación y trazabilidad RF/RNF | [SRS §11](../requerimientos/REQUERIMIENTOS.md#aceptacion) |
+| Oferta comercial | [SRS §12](../requerimientos/REQUERIMIENTOS.md#comercial) |
+| Cierre y condiciones de liberación | [SRS §13](../requerimientos/REQUERIMIENTOS.md#cierre) |

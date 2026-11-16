@@ -1,21 +1,28 @@
 # OviDocs
 
-Documentación de ingeniería de software de **OviApp**, proyecto académico de la UAG para gestionar información de ranchos ovinos. El material de origen también utiliza el nombre **AgroTech**.
+Documentación de ingeniería de software de **OviApp**, también denominado AgroTech en las fuentes de levantamiento. Define una aplicación para la administración ovina de productores y asociaciones, con captura móvil y portal institucional.
 
-OviApp busca reunir la información que hoy se registra en libretas, pizarrones y Excel: inventario de animales, nacimientos, genealogía, crecimiento, sanidad, alimentación y resultados del rancho.
+## Documentos vigentes
 
-## Por dónde empezar
+| Documento | Propósito |
+|---|---|
+| [SRS completo](requerimientos/REQUERIMIENTOS.md) | Especificación normativa: alcance, 21 identificadores RF, reglas, datos, 10 RNF, interfaces, aceptación y trazabilidad |
+| [Guía del proyecto](proyecto/GUIA_OVIAPP.md) | Contexto, perfiles, lectura del negocio, arquitectura y rutas de consulta del SRS |
+| [Definición de producto F-10](fuentes/DEFINICION_PRODUCTO_2026-11-15.md) | Fuente de definición con corte 2026-11-15, conservada para trazabilidad; no es otra especificación de mantenimiento |
+| [AgroTech Resumen.pdf](fuentes/AgroTech%20Resumen.pdf) | Fuente documental del levantamiento original |
+| [Resumen Reunion.pdf](fuentes/Resumen%20Reunion.pdf) | Reunión de levantamiento del 10 de noviembre de 2026 |
 
-La documentación se organiza por propósito; este README funciona como índice.
+Para conocer el proyecto, comienza por la guía. Para implementar o comprobar una función, utiliza su ficha RF y las reglas vinculadas del SRS. Los documentos fuente se conservan; la guía y el SRS son los dos documentos de trabajo vigentes.
 
-| Documento | Contenido |
-| --- | --- |
-| [Guía de OviApp](proyecto/GUIA_OVIAPP.md) | Referencia común del equipo: contexto, roles, reglas del rancho, alcance, arquitectura, fuentes, acuerdos y preguntas pendientes |
-| [Requerimientos](requerimientos/REQUERIMIENTOS.md) | Especificación de requisitos funcionales y no funcionales, con criterios de aceptación y trazabilidad |
-| [AgroTech Resumen.pdf](fuentes/AgroTech%20Resumen.pdf) | Fuente documental del levantamiento |
-| [Resumen Reunion.pdf](fuentes/Resumen%20Reunion.pdf) | Resumen de la reunión de levantamiento del 10 de noviembre de 2026 |
+## Estado documental y alcance
 
-Para incorporarte al proyecto, lee primero la guía y después los requisitos relacionados con tu trabajo. Los PDF se conservan como evidencia de origen; la guía y los requerimientos son los dos documentos de trabajo vigentes.
+**Versión documental:** 1.0, 15 de noviembre de 2026. El SRS está completo para revisión y aprobación; no acredita software implementado, validación profesional, pruebas aprobadas o servicio en producción.
+
+La versión de producto incluye cuentas y permisos, ranchos y afiliación, animales e inventario, partos y correcciones, sanidad, destete, nutrición, indicadores, finanzas, Excel, operación offline, mortalidad y otras bajas, ventas, transferencias y oferta comercial básica. RF-12 conserva su identificador, pero QR está fuera de esta versión. RF-21 y RNF-05 a RNF-10 mantienen su origen adicional respecto del levantamiento.
+
+Los [30 escenarios de aceptación](requerimientos/REQUERIMIENTOS.md#aceptacion) permiten comprobar los requisitos. Las [condiciones G-01 a G-04](requerimientos/REQUERIMIENTOS.md#cierre) separan aprobación de producto/operación, validación profesional, privacidad y pruebas reales.
+
+El 27 de noviembre de 2026 se conserva como hito académico ante profesores UAG, con una asociación de prueba y datos ficticios. No equivale a una fecha de lanzamiento comercial de toda la versión.
 
 ## Organización
 
@@ -23,42 +30,28 @@ Para incorporarte al proyecto, lee primero la guía y después los requisitos re
 OviDocs/
 ├── README.md
 ├── .gitignore
-├── .github/
-│   └── CODEOWNERS
 ├── proyecto/
 │   └── GUIA_OVIAPP.md
 ├── requerimientos/
 │   └── REQUERIMIENTOS.md
 └── fuentes/
     ├── AgroTech Resumen.pdf
-    └── Resumen Reunion.pdf
+    ├── Resumen Reunion.pdf
+    └── DEFINICION_PRODUCTO_2026-11-15.md
 ```
 
-`proyecto/` reúne el contexto y las decisiones; `requerimientos/`, la especificación verificable; `fuentes/`, los documentos originales. Integra las actualizaciones en los documentos vigentes antes de crear archivos nuevos.
-
-## Estado y primera entrega
-
-El proyecto se encuentra en análisis y preparación de un **prototipo académico con datos de prueba**, destinado a la asociación ganadera y profesores de la UAG.
-
-Los flujos definidos para la demostración son:
-
-- Registro completo de nacimientos.
-- Fórmulas de dietas.
-- Estados de las borregas.
-- Indicadores productivos y económicos (KPIs) con fórmulas por concretar.
-
-La lista final de funciones, los escenarios de aceptación y la aprobación formal del alcance continúan pendientes. Las funciones descritas en estos documentos son requisitos y diseños; no acreditan software implementado o probado.
+El SRS conserva requisitos y aceptación; la guía conserva contexto y arquitectura; las fuentes conservan el origen documental. No se mantienen cuestionarios paralelos como especificaciones vigentes. La estructura conceptual de módulos de API se consulta en la [guía](proyecto/GUIA_OVIAPP.md#estructura-conceptual-de-la-api).
 
 ## Repositorios del proyecto
 
-| Repositorio | Responsabilidad | Tecnología indicada |
-| --- | --- | --- |
-| [OviDocs](https://github.com/OviApp-UAG/OviDocs) | Contexto, requisitos, modelos y decisiones del proyecto | Markdown y fuentes documentales |
-| [OviAPI](https://github.com/OviApp-UAG/OviAPI) | Reglas de negocio, permisos y acceso compartido a los datos | Python + Django REST Framework |
-| [OviWeb](https://github.com/OviApp-UAG/OviWeb) | Interfaz web de la asociación ganadera | React + TypeScript + Vite |
-| [OviMobile](https://github.com/OviApp-UAG/OviMobile) | Captura y consulta desde el dispositivo del productor o encargado | Flutter + Dart; SQLite local |
+| Repositorio | Responsabilidad | Tecnología |
+|---|---|---|
+| [OviDocs](https://github.com/OviApp-UAG/OviDocs) | Contexto, requisitos, aceptación y fuentes | Markdown y documentos fuente |
+| [OviAPI](https://github.com/OviApp-UAG/OviAPI) | API y reglas, permisos, acceso a datos y sincronización | Python + Django REST Framework + Gunicorn |
+| [OviWeb](https://github.com/OviApp-UAG/OviWeb) | Portal de asociación y consulta PWA | React + TypeScript + Vite |
+| [OviMobile](https://github.com/OviApp-UAG/OviMobile) | Captura de campo y consulta móvil | Flutter + Dart; SQLite |
 
-## Arquitectura prevista
+## Arquitectura conservada
 
 ```mermaid
 flowchart LR
@@ -81,16 +74,18 @@ flowchart LR
     WEB <-->|REST / HTTPS| API
 ```
 
-El diseño está definido en la [guía del proyecto](proyecto/GUIA_OVIAPP.md): una única API y PostgreSQL comparten una EC2 Linux en contenedores separados, gestionados con Docker Compose. PostgreSQL no se expone públicamente y utiliza un volumen persistente; Amazon S3 conserva fotos y evidencias. Siguen pendientes el alojamiento del portal, las versiones, la configuración HTTPS/TLS, el dimensionamiento, los respaldos y los costos. El diagrama describe el diseño previsto.
+Una única API REST sobre HTTPS y PostgreSQL comparten una EC2 Linux en contenedores distintos gestionados con Docker Compose. PostgreSQL utiliza red interna privada y volumen persistente, sin acceso público. Amazon S3 permanece separado para fotos y evidencias. La API utiliza Gunicorn.
 
-## Cómo mantener la documentación
+El móvil captura offline y sincroniza; la PWA consulta solo información descargada. Las reglas de permiso, tiempo, reserva y conflicto están definidas en el [SRS](requerimientos/REQUERIMIENTOS.md#offline). Respaldo y recuperación están en los [RNF y operación](requerimientos/REQUERIMIENTOS.md#calidad).
 
-1. Actualiza el contexto, las reglas, los acuerdos y las dudas en la guía.
-2. Actualiza el comportamiento verificable y los criterios de aceptación en requerimientos.
-3. Conserva los identificadores de requisitos y sus referencias a las fuentes.
-4. Distingue una propuesta de una definición del usuario, una validación y una aprobación formal.
-5. Revisa coherencia, enlaces y trazabilidad antes de proponer el cambio mediante un pull request.
+Se conservan las elecciones de arquitectura. Versiones, región, instancia, alojamiento del portal y configuración concreta se registrarán al desplegar y se comprobarán contra los requisitos; no se afirman configuradas o financiadas.
 
-Mantén las fuentes originales y utiliza datos ficticios o anonimizados en ejemplos. Integra las notas en los documentos existentes para evitar versiones paralelas de la misma información.
+## Mantenimiento y trazabilidad
 
-Los archivos `AGENTS.md` se mantienen solo en cada equipo y se excluyen de Git mediante `.gitignore`, junto con variables de entorno y archivos temporales.
+- Actualizar reglas y criterios normativos en el SRS y revisar su resumen en la guía.
+- Conservar RF-01 a RF-20 y RNF-01 a RNF-04, identificando los requisitos adicionales y las exclusiones.
+- Referenciar documentos reales; F-02/F-06 son levantamiento y F-10 es la definición de producto integrada.
+- Mantener separados definición, aprobación formal, implementación y evidencia de pruebas.
+- Revisar enlaces, permisos, ejemplos numéricos y trazabilidad antes de aceptar una nueva versión documental.
+
+Las fuentes originales permanecen en fuentes/. Los ejemplos son ficticios o anonimizados. AGENTS.md continúa siendo local y está excluido de Git junto con secretos y temporales.
