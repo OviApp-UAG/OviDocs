@@ -2,7 +2,9 @@
 
 **Versión:** 1.0 · **Actualizada:** 15 de noviembre de 2026.
 
-Esta guía explica el contexto, alcance y organización de OviApp, también denominado AgroTech en el levantamiento. La especificación normativa completa está en el [SRS](../requerimientos/REQUERIMIENTOS.md); sus fichas RF, datos, reglas, objetivos RNF y criterios de aceptación determinan el comportamiento requerido.
+**Actualización de contratos API:** 17 de noviembre de 2026; véase [DOC-002](../arquitectura/CONTRATOS_API.md#contratos-api).
+
+Esta guía explica el contexto, alcance y organización de OviApp, también denominado AgroTech en el levantamiento. La especificación normativa está distribuida por tema en los cinco documentos del [mapa del SRS](../requerimientos/REQUERIMIENTOS.md#mapa-del-srs); sus fichas RF, datos, reglas, objetivos RNF y criterios de aceptación determinan el comportamiento requerido.
 
 **Estado:** definición documental completa para revisión y aprobación; no acredita software implementado, pruebas ejecutadas, validación clínica o autorización de producción. La documentación diferencia el hito académico de la operación institucional.
 
@@ -17,6 +19,8 @@ El 27 de noviembre de 2026 es el hito de demostración académica para la UAG, c
 ## 2. Personas, cuentas y ámbitos
 
 Una persona conserva su cuenta al colaborar en distintos ranchos; su teléfono verificado sirve para invitarla y su identidad interna permanece estable. Se distingue dueño oficial/custodio, codueños, trabajadores y miembros institucionales. Cada vínculo mantiene sus permisos; cambiar de rancho no traslada facultades.
+
+Las invitaciones son exclusivamente internas: se captura el teléfono y la persona las consulta y acepta dentro de OviApp. No se envían SMS, WhatsApp, correo ni enlaces externos de invitación. Si aún no tiene cuenta, la invitación aparece al registrarse y verificar ese teléfono, siempre que siga vigente. Verificar la cuenta es un flujo separado de invitar; la invitación por sí sola no concede acceso.
 
 | Perfil | Función y límite esencial |
 |---|---|
@@ -33,7 +37,7 @@ Crear un rancho no requiere asociación. Se permite una afiliación instituciona
 
 Primer acceso y recuperación requieren internet. Después existe autorización offline de hasta 7 días; al vencer se bloquea el negocio, conservando pendientes. Cerrar sesión no los borra ni permite a otra cuenta verlos. Una persona que adquiere un número reciclado no hereda accesos.
 
-Consulta y edición son permisos distintos. El historial se ve con permiso de consulta de la ficha y sus campos, sin revelar otros ámbitos. Las matrices y detalles están en [SRS §2](../requerimientos/REQUERIMIENTOS.md#permisos) y [SRS §4](../requerimientos/REQUERIMIENTOS.md#offline).
+Consulta y edición son permisos distintos. El historial se ve con permiso de consulta de la ficha y sus campos, sin revelar otros ámbitos. Las matrices y detalles están en [SRS §2](../requerimientos/REGLAS_DE_NEGOCIO.md#permisos) y [SRS §4](../requerimientos/REGLAS_DE_NEGOCIO.md#offline).
 
 ## 3. Trabajo del rancho
 
@@ -93,7 +97,10 @@ Las transferencias requieren confirmación de origen y aceptación de destino; u
 
 Finanzas iniciales usan caja administrativa en MXN, distinguen compromisos de pagos y corrigen periodos con ajustes/versiones. Un saldo no se presenta como utilidad neta. La oferta comercial no procesa dinero, adjudica propiedad por reserva o revela el expediente completo.
 
-El detalle verificable está en [SRS](../requerimientos/REQUERIMIENTOS.md), incluyendo fórmulas, tipos de dato, límites, plantillas XLSX y casos de aceptación.
+El detalle verificable se consulta desde el [mapa del SRS](../requerimientos/REQUERIMIENTOS.md#mapa-del-srs): reglas y fórmulas, contratos y tipos de datos, plantillas XLSX y escenarios de aceptación.
+
+El libro F-11 aporta una proyección de ocho ciclos y registro agregado; no contiene fichas individuales ni sustituye la Sábana todavía ausente. El [cotejo del SRS §9.3](../requerimientos/REGLAS_DE_NEGOCIO.md#revision-excel-f11) distingue sus supuestos de las reglas vigentes: destete a 60 días en el escenario frente al valor inicial configurable de 75 días del producto, partos y destete con denominadores diferentes, y margen alimentario frente a caja. Se conservan esas diferencias de significado y los límites del modelo, sin adoptar automáticamente parámetros o resultados como datos reales.
+
 
 <a id="arquitectura"></a>
 
@@ -179,9 +186,49 @@ OviAPI/
 
 Usuarios, asociaciones, ranchos, animales, reproducción, sanidad, nutrición, finanzas, reportes, sincronización, auditoría y acceso al almacenamiento pertenecen a la misma API. La separación modular no implica nuevos servicios o bases de datos.
 
+### Contratos API comunes — DOC-002
+
+El [SRS §1.5](../arquitectura/CONTRATOS_API.md#contratos-api) concentra el contrato normativo compartido por backend, móvil y portal. ADR-001 v1.0 está aprobado y su ajuste v1.1 incorpora la obligatoriedad de `error.details` al cerrar ADR-002. El envoltorio conserva `success`, `data` en éxito o `error` en fallo, y `meta.request_id` coincidente con `X-Request-ID`. Se conservan HTTP y las excepciones documentadas; la normalización se centralizará en DRF.
+
+ADR-002 v1.0 queda definido para implementación: detalles como lista siempre presente, `[]` sin incidencias, `field: null` para errores generales y rutas con puntos e índices desde cero para campos anidados. Los códigos son estables y están en inglés; los mensajes están en español. El catálogo inicial distingue validación, autenticación, permisos, recurso no visible, conflictos y fallos técnicos. Los clientes toleran códigos desconocidos, conservan capturas ante conflictos y no reintentan escrituras a ciegas. La consulta fuera de ámbito utiliza el mismo 404 genérico que un recurso inexistente.
+
+El diseño prioriza reglas compartidas y ejemplos que el equipo pueda implementar gradualmente: transformación central en backend, lectura común en cada cliente y comprobación de casos representativos. No acredita software implementado ni pruebas ejecutadas. ADR-003 define la paginación; la autenticación y los permisos se definen en ADR-004; los acuses e idempotencia se definen en ADR-005.
+
+ADR-003 v1.0 define listados por páginas numeradas: 25 registros por defecto y máximo 100, filtros explícitos combinados y orden estable con desempate por identidad. `data` contiene la página y `meta.pagination` informa página, tamaño, total y navegación. Se aplican permisos antes de contar; las páginas no sustituyen sincronización ni una descarga completa. El SRS incluye un ejemplo con tres animales, reglas para clientes y verificaciones graduales para el equipo.
+
+ADR-004 v1.0 define autenticación con usuarios de Django, JWT mediante Simple JWT y segundo factor TOTP mediante django-otp. Mantiene acceso de 15 minutos, renovación rotatoria revocable con máximo absoluto de 30 días y sesión por dispositivo comprobada en servidor. El móvil protege la renovación en almacenamiento seguro; web usa cookie protegida, CSRF y API bajo el mismo origen. Los permisos se calculan por vínculo y acción en cada solicitud, sin roles globales que abran todos los ranchos. El SRS detalla flujos, bloqueos, protección de pendientes y etapas de aprendizaje; el contrato específico de autorización y entrega offline se define en ADR-005. No se afirman bibliotecas instaladas, servicios de correo/SMS contratados ni pruebas realizadas.
+
+Para el prototipo académico, OTP/SMS y TOTP/MFA quedan pendientes de una etapa posterior. Se utilizan cuentas y teléfonos ficticios preparados para la demostración, sin afirmar verificación de personas reales ni habilitar un bypass de producción. La versión real conserva los controles de identidad y segundo factor del SRS.
+
+ADR-005 v1.0 define cola local persistente, una operación por envío, identificador estable de operación y acuse durable. El servidor guarda cambio y resultado juntos; reintentar no duplica registros. Las actualizaciones comprueban versiones y los conflictos requieren revisión. La autorización offline conserva los 7 días, tiempo contrastable y entrega restringida tras revocación; archivos y descargas se desarrollan en ADR-006 y ADR-007. Incluye una secuencia de aprendizaje con respuesta perdida, doble envío y conflicto, sin afirmar pruebas ejecutadas.
+
+ADR-006 v1.0 define cargas individuales mediante la API, archivos privados en S3, reintentos por identidad y descargas temporales de máximo 5 minutos. Mantiene imágenes de 5 MB y admite PDF de evidencia de hasta 10 MB con validación específica; la sustitución conserva versiones.
+
+ADR-007 v1.0 define paquetes de consulta offline con selección y corte consistente, manifiesto, partes verificables y reemplazo local solo al completar la descarga. Las capturas pendientes permanecen separadas. La autorización de 7 días y los permisos actuales limitan el acceso; la PWA conserva consulta sin escritura offline.
+
+ADR-008 v1.0 fija rutas `/api/v1/`, nombres `snake_case`, UUID v4, fechas con semántica explícita, unidades, actualización parcial y un contrato OpenAPI común. ADR-001 a ADR-008 completan la primera base de contratos; los endpoints por módulo se especifican en SRS §1.6 y faltan sus esquemas de implementación, código y pruebas. Se conservan los valores y reglas del SRS frente a las diferencias del Excel F-11.
+
+### Endpoints por módulo — DOC-002
+
+El [SRS §1.6](../arquitectura/CONTRATOS_API.md#endpoints-api) especifica métodos, rutas, permisos, entradas, respuestas, errores y cobertura de requisitos por módulo. Se definen tipos comunes y escrituras con identidad de operación y control de versiones; las acciones protegidas tienen rutas explícitas. Las invitaciones siguen siendo exclusivamente internas, QR permanece excluido y OTP/SMS/TOTP siguen como Posterior al prototipo. La primera integración sugerida reúne login, ranchos, animal y peso, antes de partos y sincronización. Es diseño documental, no una API disponible ni un plazo de entrega de todos los módulos.
+
+El [diccionario de datos de SRS §1.6.2](../arquitectura/CONTRATOS_API.md#diccionario-api) concreta tipos, nulabilidad, límites técnicos, catálogos y estructuras anidadas de entrada y salida. Distingue datos desconocidos de cero, permisos de datos y campos calculados de solo lectura. La obligatoriedad se consulta con el tipo y el endpoint correspondiente; no se crea una definición paralela para cada cliente.
+
+Los [ejemplos de flujos de SRS §1.6.14](../arquitectura/CONTRATOS_API.md#ejemplos-api) cubren parto con evidencia pendiente, corrección institucional, transferencia, importación por unidades y recuperación de acuses offline. El [cierre documental de DOC-002](../arquitectura/CONTRATOS_API.md#cierre-doc-002) distingue la base de diseño ya integrada de los esquemas de implementación y pruebas todavía pendientes; no acredita una API disponible.
+
+### Modelo de datos — DOC-003
+
+El [SRS §1.7](../arquitectura/MODELO_DE_DATOS.md#modelo-datos-doc003) identifica las entidades lógicas y sus campos, reutilizando los tipos de DOC-002. Animal conserva identidad global; EstanciaAnimal y FolioEstancia conservan pertenencia y folios. Partos, mediciones, movimientos y pagos son hechos separados de sus totales/vistas. Se distinguen almacenamiento interno y datos públicos de API. Las relaciones, cardinalidades y restricciones se concretan en el mismo modelo lógico, que constituye una especificación de diseño y no tablas o código implementados.
+
+Las [relaciones de DOC-003](../arquitectura/MODELO_DE_DATOS.md#relaciones-doc003) incluyen un mapa sencillo y distinguen historia de vigencia: un animal conserva sus estancias, un parto sus crías y un asiento sus pagos. Las [restricciones](../arquitectura/MODELO_DE_DATOS.md#restricciones-doc003) separan validación de entrada, referencias/unicidad en base de datos y reglas que exigen transacción, con casos de concurrencia y aislamiento. Son diseño previsto; no restricciones ya implementadas.
+
+Los [estados y transiciones](../arquitectura/MODELO_DE_DATOS.md#estados-doc003) separan recepción, calidad, inventario, reproducción y trámites. Una captura confirmada puede seguir con datos provisionales o evidencia pendiente. Las [versiones](../arquitectura/MODELO_DE_DATOS.md#versiones-doc003) conservan identidad y cambios anteriores; la [auditoría](../arquitectura/MODELO_DE_DATOS.md#auditoria-doc003) registra actor humano o regla de sistema, ámbito, versiones, motivo y tiempos. La [conservación](../arquitectura/MODELO_DE_DATOS.md#conservacion-doc003) mantiene las políticas del SRS para historia, documentos, copias y datos personales, con acceso por campo y sin borrado en cascada del expediente.
+
+DOC-003 v1.0 integra la [correspondencia con aceptación del SRS](../arquitectura/MODELO_DE_DATOS.md#aceptacion-doc003): folios por rancho, parto atómico/idempotente, cálculos y cortes, genealogía y auditoría. Distingue periodo de origen de un compromiso y periodo de su pago para conservar correctamente caja e informes cerrados. La cobertura es documental; la implementación y los ensayos reales se comprobarán conforme a los escenarios y RNF del SRS.
+
 ## 5. Estado de definición y condiciones de producción
 
-El SRS integra las definiciones correspondientes a P-01 a P-25. La [matriz de cierre](../requerimientos/REQUERIMIENTOS.md#cierre) distingue funciones definidas, exclusiones y evidencias externas; no mantiene esas preguntas como decisiones de producto vacías.
+El SRS integra las definiciones correspondientes a P-01 a P-25. La [matriz de cierre](../requerimientos/ACEPTACION.md#cierre) distingue funciones definidas, exclusiones y evidencias externas; no mantiene esas preguntas como decisiones de producto vacías.
 
 | Condición | Evidencia que falta obtener en la ejecución real |
 |---|---|
@@ -194,7 +241,9 @@ El SRS contiene 21 identificadores RF, con RF-12 excluido de esta versión, 10 R
 
 ## 6. Lectura y mantenimiento de los documentos
 
-La guía conserva contexto y arquitectura; el SRS conserva obligaciones, datos, límites y aceptación. Las fuentes en la sección 7 conservan el origen documental. Las reglas detalladas se actualizan en el SRS y después se revisan sus resúmenes, vínculos y trazabilidad de la guía.
+La guía conserva contexto y arquitectura. El SRS distribuye sus definiciones entre [requisitos](../requerimientos/REQUERIMIENTOS.md), [reglas de negocio](../requerimientos/REGLAS_DE_NEGOCIO.md), [aceptación](../requerimientos/ACEPTACION.md), [contratos API](../arquitectura/CONTRATOS_API.md) y [modelo de datos](../arquitectura/MODELO_DE_DATOS.md). Se actualiza primero el documento responsable del tema y después sus referencias, trazabilidad y resumen en la guía. Las fuentes de la sección 7 conservan el origen documental.
+
+Se mantienen los números de sección originales del SRS para conservar las referencias existentes. Su ubicación se consulta en el [mapa del SRS](../requerimientos/REQUERIMIENTOS.md#mapa-del-srs); la división en archivos no crea versiones paralelas ni cambia el alcance.
 
 No se renumeran RF-01 a RF-20 o RNF-01 a RNF-04. Los adicionales mantienen su origen, y un requisito excluido conserva identificador sin convertirse en una obligación de implementar. Se distingue definición, aprobación formal, implementación y comprobación.
 
@@ -207,6 +256,7 @@ Cambios posteriores registran versión, impacto y aprobación responsable en los
 | F-02 | [AgroTech Resumen.pdf](../fuentes/AgroTech%20Resumen.pdf): levantamiento documental original |
 | F-06 | [Resumen Reunion.pdf](../fuentes/Resumen%20Reunion.pdf): reunión de levantamiento del 10 de noviembre de 2026 |
 | F-10 | [Definición de producto de OviApp, corte 2026-11-15](../fuentes/DEFINICION_PRODUCTO_2026-11-15.md): definición de alcance, reglas, objetivos y ejemplos integrada en el SRS |
+| F-11 | [Proyeccion_Produccion_Ovinos.xlsx](../fuentes/Proyeccion_Produccion_Ovinos.xlsx): escenario determinista de ocho ciclos, alimentación, reemplazos y comparación agregada; valores orientativos y fila de ejemplo. Cotejo de diferencias en SRS §9.3 |
 
 F-02 y F-06 documentan el levantamiento; F-10 documenta la definición posterior de producto. No se atribuyen a los PDF reglas o cálculos que no contienen. Ninguna fuente constituye por sí sola una aprobación formal, validación clínica, certificación o evidencia de software funcionando.
 
@@ -217,15 +267,23 @@ Las fuentes externas de ingeniería, privacidad y dominio se documentan en las r
 | Necesidad | Especificación |
 |---|---|
 | Alcance y exclusiones | [SRS §1](../requerimientos/REQUERIMIENTOS.md#alcance) |
-| Cuentas, roles, afiliación y permisos | [SRS §2](../requerimientos/REQUERIMIENTOS.md#permisos) |
-| Partos, correcciones y corte | [SRS §3](../requerimientos/REQUERIMIENTOS.md#nacimientos) |
-| Descargas, tiempos y sincronización | [SRS §4](../requerimientos/REQUERIMIENTOS.md#offline) |
-| Identificación, genealogía y etapas | [SRS §5](../requerimientos/REQUERIMIENTOS.md#datos) |
-| Sanidad, nutrición y destete | [SRS §6](../requerimientos/REQUERIMIENTOS.md#sanidad) |
-| Conservación, mortalidad y movimientos | [SRS §7](../requerimientos/REQUERIMIENTOS.md#movimientos) |
-| Indicadores y finanzas | [SRS §8](../requerimientos/REQUERIMIENTOS.md#economia) |
-| XLSX y portabilidad | [SRS §9](../requerimientos/REQUERIMIENTOS.md#excel) |
+| Contratos API comunes y estado de ADR-001 a ADR-008 | [SRS §1.5 — DOC-002](../arquitectura/CONTRATOS_API.md#contratos-api) |
+| Endpoints, datos y permisos por módulo | [SRS §1.6](../arquitectura/CONTRATOS_API.md#endpoints-api) |
+| Tipos, campos obligatorios, null y estructuras de datos | [SRS §1.6.2](../arquitectura/CONTRATOS_API.md#diccionario-api) |
+| Entidades lógicas y campos del modelo de datos | [SRS §1.7 — DOC-003](../arquitectura/MODELO_DE_DATOS.md#modelo-datos-doc003) |
+| Relaciones y cardinalidades | [DOC-003 §1.7.9](../arquitectura/MODELO_DE_DATOS.md#relaciones-doc003) |
+| Restricciones de integridad por capa | [DOC-003 §1.7.11](../arquitectura/MODELO_DE_DATOS.md#restricciones-doc003) |
+| Estados y acciones permitidas | [DOC-003 §1.7.15](../arquitectura/MODELO_DE_DATOS.md#estados-doc003) |
+| Versiones, historial y conservación | [DOC-003 §1.7.17](../arquitectura/MODELO_DE_DATOS.md#versiones-doc003) |
+| Cuentas, roles, afiliación y permisos | [SRS §2](../requerimientos/REGLAS_DE_NEGOCIO.md#permisos) |
+| Partos, correcciones y corte | [SRS §3](../requerimientos/REGLAS_DE_NEGOCIO.md#nacimientos) |
+| Descargas, tiempos y sincronización | [SRS §4](../requerimientos/REGLAS_DE_NEGOCIO.md#offline) |
+| Identificación, genealogía y etapas | [SRS §5](../requerimientos/REGLAS_DE_NEGOCIO.md#datos) |
+| Sanidad, nutrición y destete | [SRS §6](../requerimientos/REGLAS_DE_NEGOCIO.md#sanidad) |
+| Conservación, mortalidad y movimientos | [SRS §7](../requerimientos/REGLAS_DE_NEGOCIO.md#movimientos) |
+| Indicadores y finanzas | [SRS §8](../requerimientos/REGLAS_DE_NEGOCIO.md#economia) |
+| XLSX y portabilidad | [SRS §9](../requerimientos/REGLAS_DE_NEGOCIO.md#excel) |
 | RNF, soporte y recuperación | [SRS §10](../requerimientos/REQUERIMIENTOS.md#calidad) |
-| Aceptación y trazabilidad RF/RNF | [SRS §11](../requerimientos/REQUERIMIENTOS.md#aceptacion) |
-| Oferta comercial | [SRS §12](../requerimientos/REQUERIMIENTOS.md#comercial) |
-| Cierre y condiciones de liberación | [SRS §13](../requerimientos/REQUERIMIENTOS.md#cierre) |
+| Aceptación y trazabilidad RF/RNF | [SRS §11](../requerimientos/ACEPTACION.md#aceptacion) |
+| Oferta comercial | [SRS §12](../requerimientos/REGLAS_DE_NEGOCIO.md#comercial) |
+| Cierre y condiciones de liberación | [SRS §13](../requerimientos/ACEPTACION.md#cierre) |
