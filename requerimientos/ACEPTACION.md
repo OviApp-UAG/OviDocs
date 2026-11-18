@@ -12,7 +12,7 @@ Los cinco documentos temáticos forman un único SRS. Se conservan los números 
 
 ### 11.1 Escenarios de comprobación
 
-Todos son ensayos por ejecutar; esta revisión documental no los marca como aprobados. Se utiliza una asociación de prueba, dos ranchos A/B, un dueño por rancho, un codueño, un trabajador y perfiles veterinario, técnico y administrador. Los datos, tiempos y cantidades del ensayo son ficticios.
+Todos son ensayos por ejecutar; esta revisión documental no los marca como aprobados. Se utiliza una asociación de prueba, dos ranchos A/B, un dueño por rancho, un codueño, un trabajador y perfiles veterinario, técnico y administrador. Los datos, tiempos y cantidades del ensayo son ficticios. La [base compartida DOC-004](#datos-prueba-doc004) fija identidades, ámbitos, fechas y conjuntos numéricos reproducibles para preparar los casos.
 
 | Caso | RF/RNF | Condición y acción | Resultado que se debe comprobar |
 |---|---|---|---|
@@ -102,6 +102,186 @@ La fuente exacta de definición vigente de cada RF es F-10 y la sección normati
 | RNF-08 | Adicional | A-13, A-14, A-26 y revisión de auditoría |
 | RNF-09 | Adicional | Comprobación de teclado, lector, contraste, zoom y controles de 10.2 |
 | RNF-10 | Adicional | A-21 y A-30 con reconstrucción de exportación |
+
+
+<a id="datos-prueba-doc004"></a>
+
+### 11.4  Datos sintéticos y escenarios compartidos
+
+**Versión:** DOC-004 v1.0, 18 de noviembre de 2026. **Tarea:** [OviDocs #25](https://github.com/OviApp-UAG/OviDocs/issues/25). Especificación documental compartida para Backend, Mobile, Web y QA, basada en [DOC-002](../arquitectura/CONTRATOS_API.md#contratos-api), [DOC-003](../arquitectura/MODELO_DE_DATOS.md#modelo-datos-doc003) y los ejemplos del SRS §6.3/§8. Las cantidades esperadas se conservan; nombres, identidades y fechas son elecciones ficticias de ensayo. No es un cargador, una base poblada, un archivo XLSX ni evidencia de pruebas de aplicación ejecutadas.
+
+#### 11.4.1 Convenciones y reinicio
+
+- **Identidad fija:** `U(n)` abrevia `00000000-0000-4000-8000-` seguido de n con 12 dígitos decimales. Por ejemplo, `U(104)` es `00000000-0000-4000-8000-000000000104`. Son UUID de ensayo con formato v4; no un algoritmo de generación para producción. Un rango es inclusivo, con una identidad por entero.
+- **Ámbito de carga:** preparar la base común y solo el conjunto D4 elegido. Inventario, cohortes, pesos y caja son conjuntos independientes: no sumar sus poblaciones. Los ejemplos anteriores de DOC-002 también son independientes; no mezclar registros por coincidencia de sufijos. D4-PRES declara expresamente su combinación.
+- **Tiempo:** zona `America/Mexico_City`; corte común `2026-11-15T18:00:00Z` (12:00 locales); periodo administrativo 2026-11. Las fechas efectivas sin hora conservan su día. Base común creada el `2025-12-01T18:00:00Z`; recursos mutables en versión 1, salvo transición indicada. Autor y recepción serán establecidos por el servidor, no por campos editables del cliente. Los escenarios declaran aparte las fechas de sus nuevas creaciones o hechos históricos.
+- **Relaciones:** animal `U(n)` tiene estancia `U(10000+n)`; folio y rancho pertenecen a la estancia. Un evento `U(n)` usa operación `U(100000+n)`, salvo operación explícita del caso. Reintentar conserva operación/contenido; cada solicitud HTTP tiene su propio `request_id`. Las expresiones se expanden antes de materializarlas, nunca se envían literalmente.
+- **Catálogos:** entradas de prueba `PELIBUEY`/Pelibuey y `BLANCO`/Blanco, versión `1.0`, vigentes desde `2026-01-01`; perfiles, sexo y estados de DOC-002. No se atribuyen a un catálogo real de asociación. Las categorías financieras se nombran por el concepto existente del SRS y deberán mapearse al catálogo público implementado, sin crear enums paralelos.
+- **Alcance de las tablas:** describen registros y relaciones, no peticiones completas. La futura materialización debe completar los campos obligatorios de DOC-002/003 y sus códigos admitidos. Motivos con al menos 10 caracteres. No inventar foto, gestación, padre, fecha de nacimiento o análisis cuando se indica desconocido.
+- **Privacidad:** correos `qa-<n>@example.invalid`; contactos telefónicos simbólicos `TEL_QA_<n>`, que no son entradas válidas del endpoint. La preparación futura los vinculará a números E.164 admitidos por el verificador aislado de pruebas, con correspondencia estable local y sin contactar a terceros. No se declaran números reservados o verificados. No se fijan contraseñas, hashes, tokens, cédulas, UPP, coordenadas o fotografías reales.
+- **Verificación:** cuentas y vínculos son precondiciones funcionales del ensayo, no cuentas ya creadas o acreditaciones reales. OTP/SMS/TOTP siguen fuera del prototipo. No forzar verificaciones a verdadero para demostrar identidad real; A-01 requiere el mecanismo de pruebas disponible y su evidencia, separado de una demostración con cuentas ficticias.
+- **Reinicio:** entorno aislado vacío → base común → conjunto elegido → comprobación de entradas → acción. Cada variante negativa reinicia su estado; los reintentos de una misma intención NO reinician. El reinicio del entorno de QA no es una operación de borrado del producto.
+
+#### 11.4.2 Base común: ranchos A/B, asociación y seis perfiles
+
+| Alias | Identidad | Datos de preparación                                                                                                                                                    |
+| ----- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R-A   | `U(1)`    | Rancho QA A; dueño oficial US-A; México/Jalisco, municipio ficticio `Municipio QA`, localidad `Localidad A`, ubicación descriptiva `Instalación ficticia A`; zona común |
+| R-B   | `U(2)`    | Rancho QA B; dueño oficial US-B; mismos país/entidad/municipio de ensayo, `Localidad B`, descripción `Instalación ficticia B`; zona común                               |
+| AS-QA | `U(3)`    | Asociación QA OviApp; descripción `Asociación ficticia para ensayos`; sin contacto público real                                                                         |
+| AF-A  | `U(301)`  | Afiliación activa de A a AS-QA desde `2026-10-01T18:00:00Z`, términos de prueba `1.0`; comparte identificación, inventario, nacimientos, filiación y trámites           |
+
+B es independiente, sin afiliación ni vínculo con AS-QA. Finanzas y clínica privada de A no se comparten por afiliación. Dirección, coordenadas y UPP quedan desconocidas. A-02 utiliza una variante reiniciada sin AF-A, antes de solicitar afiliación; no reescribe la base de los otros casos.
+
+**Ocho cuentas cubren los seis perfiles:** dos dueños oficiales y un codueño comparten `OWNER`. Cada vínculo inicial tiene estado `ACTIVE`, vigencia desde `2025-12-01T18:00:00Z`, revisión de acceso 1 y versión de perfil `1.0`, salvo variante de invitación. AF-A se inicia después, en la fecha indicada; no se atribuye afiliación a los hechos anteriores.
+
+| Cuenta / nombre | Usuario | Perfil | Vínculo inicial | Concesión y límite del ensayo |
+|---|---|---|---|---|
+| US-A / Dueña QA A | `U(101)` | `OWNER` | `U(201)`, A | Custodia y facultades de dueño en A; sin consulta de B |
+| US-B / Dueño QA B | `U(102)` | `OWNER` | `U(202)`, B | Facultades de dueño en B; sin consulta de A |
+| US-CO / Codueña QA A | `U(103)` | `OWNER` | `U(203)`, A | Invitación aceptada; no retira al dueño oficial ni a otros codueños |
+| US-W / Trabajadora QA A | `U(104)` | `WORKER` | `U(204)`, A principal | `animals.view/create`, `reproduction.capture`, `weights.capture`, `health.capture`, `weaning.capture`; sin finanzas, administración, revisión institucional o validación profesional |
+| US-VP / Veterinario particular QA | `U(105)` | `PRIVATE_VETERINARIAN` | `U(205)`, A por invitación individual | Consulta clínica y `nutrition.view/manage`; sin finanzas, B o resolución institucional |
+| US-AD / Administradora QA | `U(106)` | `ASSOCIATION_ADMIN` | `U(206)`, AS-QA | Miembros y expediente institucional compartido de A; sin finanzas, clínica privada, B o propiedad sobre A |
+| US-TE / Técnica QA | `U(107)` | `EVALUATOR` | `U(207)`, AS-QA, asignada a A | Revisión institucional solo de A dentro del ámbito delegado; sin B, finanzas o aprobación clínica |
+| US-VA / Veterinaria institucional QA | `U(108)` | `ASSOCIATION_VETERINARIAN` | `U(208)`, solo AS-QA | Sin vínculo de campo en A o B; la afiliación no permite abrir sus fichas |
+
+Permisos efectivos = intersección de perfil, vínculo y concesión vigente, conforme a §2; esta tabla no concede capacidades nuevas. El perfil ficticio no acredita competencia profesional real. Para la variante veterinaria, US-A invita y US-VA acepta vínculo `U(209)` en A para consulta clínica/nutrición: antes no abre A y después tampoco obtiene finanzas ni B. G-02 sigue pendiente.
+
+**Aislamiento esperado:** US-W consulta A pero no B, aun cambiando URL o referencia de animal; no se concede `members.manage`/`finance.view`. US-B no abre A. US-AD/US-TE solo ven el expediente compartido; tampoco importes o clínica privada por historia, totales o archivos. Recurso ajeno e inexistente reciben el mismo 404 `NOT_FOUND`; acción prohibida sobre ficha visible, 403 `PERMISSION_DENIED`. No basta ocultar botones.
+
+#### 11.4.3 D4-INV — Inventario exacto de A-20
+
+Periodo `2026-11-01` a `2026-11-15`, corte común. Solo A carga las siguientes filas. B contiene un animal independiente `U(1201)`, folio `QA-B-001`, para comprobar aislamiento. Custodio US-A en A y US-B en B.
+
+| Registros/hechos | Identidades y relaciones | Fecha efectiva | Cantidad |
+|---|---|---|---:|
+| Existencias iniciales | Animales `U(1001)`–`U(1100)`; folios `QA-A-001`–`QA-A-100`; estancias según 11.4.1 | Ingreso `2026-10-01`, nacimiento conocido `2024-01-01` | 100 |
+| Cinco partos de dos crías vivas | Partos `U(1301)`–`U(1305)`; madres `U(1001)`–`U(1005)`; parto j, desde 1, refiere crías `U(1099+2j)` y `U(1100+2j)` | `2026-11-02` | 10 crías |
+| Fichas de esas crías | Animales `U(1101)`–`U(1110)`; folios `QA-A-101`–`QA-A-110`; `LIVE`; `client_ref U(20000+n)` para animal U(n) | Nacimiento/ingreso `2026-11-02` | 10 |
+| Compras | Animales `U(1111)`–`U(1115)`; folios `QA-A-111`–`QA-A-115`; nacimiento desconocido, estimación 1 año/0 meses al ingreso | `2026-11-03` | 5 |
+| Muertes | Eventos `U(1401)`, `U(1402)` sobre `U(1010)`, `U(1101)`; conservan ficha e historia | `2026-11-10` | 2 |
+| Donaciones externas | Movimientos `U(1501)`–`U(1503)` sobre `U(1020)`–`U(1022)`; destinatario textual `Destino QA externo`, sin cuenta ni ingreso monetario | `2026-11-12` | 3 |
+
+Los partos se preparan como históricos con motivo `Regularización ficticia para ensayo de inventario`, gestación desconocida y motivo de ausencia; no diez altas sueltas. Responsable US-W. Todos los animales usan `FEMALE`, catálogos de ensayo y filiación desconocida explícita, salvo madre heredada en las crías; certeza declarada, sin certificación genética. Sin peso/foto: fichas provisionales con esos faltantes. No inventar padres, peso o fecha exacta de nacimiento de comprados. El animal de B comparte nacimiento/ingreso de los iniciales y faltantes equivalentes.
+
+Registro histórico de los hechos: `2026-11-15T17:00:00Z`; el cálculo utiliza fecha efectiva. Las operaciones se preparan confirmadas/aplicadas, no solo pendientes; US-A confirma salidas. Una muerte no exige causa conocida ni foto. Si falla una unidad de preparación se corrige el ensayo, no su resultado esperado.
+
+**Resultados:** 115 identidades estuvieron vivas en A durante el periodo; 2 muertes, 3 salidas, **110 vivos al corte**: `100 + 10 + 5 − 2 − 3`. Mortalidad general `100 × 2 / 115 = 1.74%`, con denominador 115, no 110. B tiene 1 vivo; AS-QA, solo con A afiliado, consulta los 110 de A. Una copia parcial no representa el total completo.
+
+Variantes reiniciadas: captura duplicada en revisión/rechazada no agrega vivos; operación anulada no cuenta. Un evento futuro `U(1403)` sobre `U(1011)`, efectivo `2026-11-16`, no cambia el corte del día 15. A-04 usa otra variante con fichas nuevas: `ABC-1` y `abc-1` colisionan en A; `ABC-1` en B se permite con otra identidad. No se fusionan fichas ni se altera el conjunto de 115.
+
+#### 11.4.4 D4-COH y D4-PESO — Indicadores y cohortes exactos
+
+D4-COH es independiente de D4-INV. En A: hembras `U(2001)`–`U(2010)`, folios `QA-C-001`–`QA-C-010`, nacidas `2024-01-01`, ingreso `2025-12-01`; catálogos de ensayo y provisionalidad por foto/peso faltante. Campaña `U(2100)` expone esas diez hembras únicas del `2026-01-01` al `2026-01-10`; semental ficticio `U(2011)`, `MALE`, con nacimiento/ingreso y catálogos equivalentes, folio `QA-C-011`. No suma al denominador de hembras ni acredita filiación genética.
+
+Ocho diagnósticos positivos del `2026-02-01` originan gestaciones `U(2101)`–`U(2108)` de madres 2001–2008. Madres 2009/2010 quedan **sin diagnóstico**, sin resultados negativos inventados. Responsable ficticio US-VP; no es evidencia clínica real. Gestación 2108 termina por pérdida el `2026-04-01`, con madre viva; las otras siete concluyen en:
+
+| Parto | Madre / gestación | Fecha | Crías LIVE | Crías STILLBORN |
+|---|---|---|---|---|
+| `U(2201)` | `U(2001)` / `U(2101)` | `2026-06-01` | `U(2301)`, `U(2302)` | Ninguna |
+| `U(2202)` | `U(2002)` / `U(2102)` | `2026-06-02` | `U(2303)`, `U(2304)` | Ninguna |
+| `U(2203)` | `U(2003)` / `U(2103)` | `2026-06-03` | `U(2305)`, `U(2306)` | Ninguna |
+| `U(2204)` | `U(2004)` / `U(2104)` | `2026-06-04` | `U(2307)` | `U(2311)` |
+| `U(2205)` | `U(2005)` / `U(2105)` | `2026-06-05` | `U(2308)` | Ninguna |
+| `U(2206)` | `U(2006)` / `U(2106)` | `2026-06-06` | `U(2309)` | Ninguna |
+| `U(2207)` | `U(2007)` / `U(2107)` | `2026-06-07` | `U(2310)` | Ninguna |
+
+Crías 2301–2311: folios `QA-C-301`–`QA-C-311`, `FEMALE`, catálogos de ensayo, madre/fecha heredadas, padre `UNKNOWN`, certeza `DECLARED`, motivo `Filiación paterna desconocida en el ensayo`; provisionalidad por peso/foto y client_ref como D4-INV. La mortinata conserva identidad; no entra a nacidos vivos, riesgo vivo o destete.
+
+Cría 2310 muere antes del destete el `2026-07-01`, evento `U(2401)`. Las nueve 2301–2309 se destetan el `2026-09-01`, lote `U(2402)`, destino corral `U(2403)` de A, `Corral QA destete`, responsable US-W y motivo `Sin medición de peso en este ensayo`. Son hechos confirmados, no avisos por edad. Al corte común los ocho episodios y las diez nacidas vivas tienen seguimiento concluido.
+
+| Indicador | Numerador / denominador | Resultado esperado |
+|---|---|---|
+| Preñez | 8 confirmadas / 10 expuestas | 80.00%; cobertura diagnóstica 8/10, 2 sin diagnóstico |
+| Parto por gestación confirmada concluida | 7 partos / 8 episodios concluidos | 87.50%; la pérdida permanece en el denominador |
+| Prolificidad | 11 nacidas, incluida mortinata / 7 partos | 1.57 crías/parto |
+| Mortinatalidad | 1 mortinata / 11 nacidas | 9.09% |
+| Mortalidad antes de destete | 1 fallecida nacida viva / 10 nacidas vivas | 10.00% |
+| Destete por cohorte | 9 destetadas / 10 nacidas vivas | 90.00% |
+
+Sin redondeos intermedios; presentación a dos decimales. Corte alternativo `2026-08-15T18:00:00Z`: nueve sobrevivientes aún sin destete registrado, seguimiento abierto y Provisional; no anticipar septiembre. Cohorte vacía: `valor: null`, `quality: NOT_CALCULABLE` y explicación del denominador cero, no 0%.
+
+**D4-PESO:** animal `U(3001)`, folio `QA-P-001`, A, nacimiento `2025-01-01`, ingreso `2026-01-01`, sexo/catálogos de ensayo, foto faltante. Pesajes ordinarios `U(3101)`: 10 kg el `2026-06-01`, y `U(3102)`: 30 kg el `2026-09-09`, US-W. Exactamente 100 días: **0.20 kg/día**. No se atribuyen a hitos. Fechas iguales: No calculable. Menor peso posterior: conservar ganancia negativa y su revisión, sin forzar cero.
+
+#### 11.4.5 D4-NUT — Ingredientes A/B/C y mezclas de A-19
+
+En §6.3, **A/B/C son ingredientes**. Se distinguen de las fórmulas siguientes. Ámbito A; unidad kg, conversión 1 kg/unidad, precio por kg TCO; fuente `Ejemplo sintético del SRS §6.3`, fecha `2026-11-01`, autor US-A. Sin análisis de laboratorio ni aprobación profesional.
+
+| Ingrediente / versión | Identidad | Fracción MS | Proteína g/kg MS | Energía MJ/kg MS | Precio MXN/kg TCO |
+|---|---|---:|---:|---:|---:|
+| A / 1 | `U(4001)` | 0.90 | 100 | 10 | 6.00 |
+| B / 1 | `U(4002)` | 0.90 | 200 | 12 | 10.00 |
+| C / 1 | `U(4003)` | 0.90 | 150 | 11 | 8.00 |
+| B / 2, variante incompleta | `U(4002)` | 0.90 | 200 | `null`, desconocida | 10.00 |
+
+Perfil `U(4201)` v1, `Perfil QA aritmético`: especie ovina, categoría/situación `Ensayo aritmético sin uso clínico`, fuente SRS §6.3, vigencia desde `2026-11-01`; únicamente límites ficticios de proteína 130–160 g/kg MS y energía 10.5–11.5 MJ/kg MS. No afirma peso, etapa o condición clínicamente aptos. Borrador de ensayo.
+
+| Fórmula v1 | Entrada TCO | MS mezcla | Proteína | Energía | Costo/kg TCO | Resultado esperado |
+|---|---|---:|---:|---:|---:|---|
+| F-AB `U(4101)` | 0.60 A v1 + 0.40 B v1 | 0.90 | 140 | 10.8 | 7.60 | Cumplimiento aritmético de ambos límites ficticios, sin aprobación profesional |
+| F-AC `U(4102)` | 0.60 A v1 + 0.40 C v1 | 0.90 | 120 | 10.4 | 6.80 | Incumple ambos mínimos; diferencia −0.80 MXN/kg; conserva F-AB |
+| F-110 `U(4103)`, propuesta rechazada | 0.60 A v1 + 0.50 B v1 | No aplicar | No aplicar | No aplicar | No aplicar | 400 VALIDATION_ERROR; suma 1.10 fuera de tolerancia; no guardar como fórmula válida |
+| F-NA `U(4104)` | 0.60 A v1 + 0.40 B v2 | 0.90 | 140 | `null` | 7.60 | No evaluable por energía ausente; no convertirla en cero |
+
+Referenciar versiones y perfil 4201 v1; mantener B v1 al crear B v2. Usar las expresiones de §6.3; conocer proteína/costo de F-NA no permite afirmar cumplimiento global. Ninguna mezcla o perfil se presenta como dieta validada ni se aplica a animales reales. Los negativos parten de su propia copia y no reemplazan versiones conocidas.
+
+#### 11.4.6 D4-CAJA y D4-PRES — Finanzas exactas de A-20
+
+**D4-CAJA:** A, periodo 2026-11, corte común, autor/responsable US-A. Cada fila tiene Asiento con fecha_hecho indicada y un Pago real de ensayo por el total en la misma fecha, estado `PAID`; contraparte `Contraparte QA`, comprobante desconocido. No sumar de nuevo el importe del Asiento al Pago.
+
+| Asiento / Pago | Fecha hecho/pago | Tipo / categoría de §8.2 | MXN | Descripción |
+|---|---|---|---:|---|
+| `U(5001)` / `U(5101)` | `2026-11-04` | INCOME / servicios | 10000.00 | Cobro ficticio de servicio; no supone venta ni salida de animales |
+| `U(5002)` / `U(5102)` | `2026-11-05` | EXPENSE / alimentación | 3000.00 | Pago ficticio de alimento |
+| `U(5003)` / `U(5103)` | `2026-11-06` | EXPENSE / medicamentos/sanidad | 500.00 | Pago ficticio de sanidad, sin prescripción |
+| `U(5004)` / `U(5104)` | `2026-11-07` | EXPENSE / transporte | 200.00 | Pago ficticio de transporte |
+| `U(5005)` / `U(5105)` | `2026-11-08` | EXPENSE / mano de obra | 1000.00 | Pago ficticio de mano de obra |
+
+Cobros **10000.00**, pagos **4700.00**, saldo **5300.00 MXN**. Se llama saldo de caja, no utilidad neta. Informe inicial versión 1; una corrección posterior produce otra versión sin reescribir un resultado cerrado. US-W, US-VP, US-AD, US-TE, US-VA y US-B no consultan estos importes con sus vínculos base.
+
+Variante: compromiso `U(5006)` por 1200.00 MXN, hecho `2026-11-09`, `PENDING`, sin Pago/fecha_pago, no altera 5300.00. Inversión/equipo se ensaya aparte: afecta caja al pagarse, separada de gasto operativo; no se agrega a las cinco filas exactas. Repetir una operación conserva asiento/pago sin duplicar importe. Una transferencia sin dinero no genera cobro.
+
+**D4-PRES:** combinar D4-NUT y solo los diez animales iniciales `U(1001)`–`U(1010)` de D4-INV con sus estancias, sin sus demás eventos. Diez miembros vivos del `2026-11-04` al `2026-11-08`, inclusive: cinco días. F-AB v1 a **7.60 MXN/kg TCO**, cantidad planificada **2 kg/animal/día**: `2 × 7.60 × 10 × 5 = 760.00 MXN`. Son 100 kg planificados, no consumo observado o dosis profesional. Calcular presupuesto no crea Asiento/Pago ni suma 760 a los 4700 de D4-CAJA. El consumo real permanece desconocido.
+
+#### 11.4.7 D4-INVIT y D4-PARTO — A-01 y A-06
+
+**D4-INVIT / A-01:** base común sin Usuario 104 ni vínculo 204. US-A crea invitación `U(7001)` para `TEL_QA_104`, perfil WORKER y permisos de la matriz, `PENDING`, destinatario desconocido; creación `2026-11-08T18:00:00Z`, vencimiento `2026-11-15T18:00:00Z`. Crear/reenviar/cancelar no dispara comunicaciones externas. Al disponer del verificador de pruebas, el destinatario se registra, demuestra el contacto y acepta el `2026-11-09T18:00:00Z`: conserva Usuario 104, se vincula la invitación y se activa vínculo 204 únicamente en A. Antes de aceptar no accede; registrarse/verificar no acepta automáticamente.
+
+Variantes reiniciadas: US-B con otro contacto no acepta; pérdida de autoridad del emisor o concesión fuera de límites no activa acceso; aceptación al vencimiento/después o tras cancelación no activa vínculo. Reenviar conserva historial y nueva vigencia explícita, sin dos accesos. Congelar reloj en los instantes fijados, sin depender de la fecha del equipo. Este caso y la verificación posterior al prototipo siguen pendientes de ejecución/implementación, respectivamente.
+
+**D4-PARTO / A-06:** madre `U(6001)`, folio `QA-MADRE-001`, FEMALE, nacimiento `2024-01-01`, ingreso `2026-10-01` en A, catálogos de ensayo, estancia `U(16001)`, versión 1 y provisionalidad por foto/peso faltante. US-W registra el `2026-11-10T18:00:00Z` parto efectivo `2026-11-10`, responsable US-W, gestación desconocida, motivo `Gestación previa no documentada en el ensayo`. En línea obtener reserva vigente por su ruta; no enviar una reserva ficticia. Offline requiere autorización de ensayo conforme a ADR-005, sin reserva central imposible.
+
+| Dato | Valor fijo |
+|---|---|
+| Operación | `U(6005)`, idéntica en los reintentos |
+| Parto esperado | `U(6002)`, versión 1 tras aplicar |
+| Primera cría | client_ref `U(6006)` → animal esperado `U(6003)`; folio QA-CRIA-001, FEMALE, LIVE, peso 3.50 kg |
+| Segunda cría | client_ref `U(6007)` → animal esperado `U(6004)`; folio QA-CRIA-002, MALE, LIVE, peso 3.80 kg |
+| Datos comunes | Madre/fecha heredadas, catálogos de ensayo, padre UNKNOWN, certeza DECLARED, motivo `Filiación paterna desconocida en el ensayo`; foto pendiente |
+| Estado esperado | Parto aplicado, dos fichas provisionales por evidencia faltante; sin repetir el alta por faltar foto |
+
+Los IDs de negocio esperados pertenecen a la preparación determinista, no son campos de solo lectura enviados por el cliente. Si la implementación genera otros UUID v4, conservar el mapeo retornado en el primer resultado y exigir el mismo en cada reintento; operation_id/client_ref permanecen fijos. Esta regla también aplica a recursos nuevos de los otros escenarios; no exige manipular el generador de producción.
+
+Perder la respuesta después de aplicar y reenviar exactamente la operación **20 veces**, incluyendo concurrencia y alternancia de ruta/sync cuando existan. Debe quedar un parto, dos crías, sus estancias/mediciones únicas y el mismo mapeo/acuse de negocio; request_id puede cambiar por petición. La madre preexistía: el total de animales pasa de 1 a **3**, no a 2 ni a 41.
+
+Negativo reiniciado: operación `U(6008)`, peso 0 de segunda cría → 400 VALIDATION_ERROR, sin parto, primera cría, estancia o peso aplicado parcialmente; permanece solo la madre. Después del éxito, cambiar un peso manteniendo U(6005) → 409 IDEMPOTENCY_CONFLICT, conservando el primer resultado. No son llamadas ejecutadas por esta documentación.
+
+#### 11.4.8 Catálogo compartido y condición de entrega
+
+| Caso existente | Preparación | Comprobación mínima |
+|---|---|---|
+| A-01 | D4-INVIT | Estados, contacto, vigencia y aceptación; sin mensajes externos o acceso anticipado |
+| A-03 | Base y un animal por rancho | Petición directa a B/elevación propia rechazadas; revisar campos, conteos, historia y archivos |
+| A-04 | Variante independiente de folios | Colisión normalizada dentro de A; misma cadena permitida en B con otra identidad |
+| A-06 | D4-PARTO | Un parto/dos crías después de 20 reintentos, acuse estable y rollback de la segunda cría inválida |
+| A-12 | D4-PARTO con foto pendiente | Adjuntar después a la misma ficha sin duplicar inventario |
+| A-19 | D4-NUT | F-AB/F-AC, suma 110%, datos ausentes y versiones, sin validación profesional ficticia |
+| A-20 | D4-INV/COH/PESO/CAJA/PRES, aislados salvo combinación expresa | 110 vivos, tasas/denominadores exactos, 0.20 kg/día, caja 5300.00 y previsto 760.00; faltantes/cortes visibles |
+
+Estos subcasos no renumeran A-01–A-30. A-24/A-25 requerirán variantes adicionales con versiones, diez operaciones y acuses explícitos: este catálogo no acredita ejecutarlos. DOC-005 materializará la plantilla y libros XLSX desde estas referencias y §9. OPS-010 prepara por separado 50 ranchos/50000 activos/1000000 eventos/1000 cuentas; este conjunto no demuestra esa capacidad.
+
+La evidencia futura registrará versión DOC-004, caso/variante, actor/ámbito, corte/reloj, mapeo central, solicitudes sin secretos, resultado esperado/observado, acuses y defectos. Todos los ensayos de aplicación siguen **Pendientes de ejecución**. Revisar sumas, fechas y coherencia de esta especificación no significa aprobar A-01–A-30 ni obtener G-02/G-03/G-04.
 
 
 <a id="cierre"></a>

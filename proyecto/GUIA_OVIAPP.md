@@ -285,5 +285,6 @@ Las fuentes externas de ingeniería, privacidad y dominio se documentan en las r
 | XLSX y portabilidad | [SRS §9](../requerimientos/REGLAS_DE_NEGOCIO.md#excel) |
 | RNF, soporte y recuperación | [SRS §10](../requerimientos/REQUERIMIENTOS.md#calidad) |
 | Aceptación y trazabilidad RF/RNF | [SRS §11](../requerimientos/ACEPTACION.md#aceptacion) |
+| Datos sintéticos, ámbitos y escenarios compartidos | [DOC-004 §11.4](../requerimientos/ACEPTACION.md#datos-prueba-doc004); preparación documental, sin pruebas de aplicación acreditadas |
 | Oferta comercial | [SRS §12](../requerimientos/REGLAS_DE_NEGOCIO.md#comercial) |
 | Cierre y condiciones de liberación | [SRS §13](../requerimientos/ACEPTACION.md#cierre) |

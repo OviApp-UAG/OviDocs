@@ -8,7 +8,7 @@ Documentación de ingeniería de software de **OviApp**, también denominado Agr
 |---|---|
 | [Requisitos y mapa del SRS](requerimientos/REQUERIMIENTOS.md) | Alcance, 21 identificadores RF, 10 RNF, operación y referencias; índice de la especificación completa |
 | [Reglas de negocio](requerimientos/REGLAS_DE_NEGOCIO.md) | Permisos, partos, sincronización, animales, sanidad, movimientos, finanzas, Excel y límites comerciales |
-| [Aceptación y trazabilidad](requerimientos/ACEPTACION.md) | Escenarios A-01 a A-30, cobertura RF/RNF, aprobación y condiciones G-01 a G-04 |
+| [Aceptación y trazabilidad](requerimientos/ACEPTACION.md) | Escenarios A-01 a A-30, datos sintéticos DOC-004, cobertura RF/RNF, aprobación y condiciones G-01 a G-04 |
 | [Contratos API — DOC-002](arquitectura/CONTRATOS_API.md) | ADR-001 a ADR-008, endpoints, diccionario de datos y ejemplos |
 | [Modelo de datos — DOC-003](arquitectura/MODELO_DE_DATOS.md) | Entidades, relaciones, restricciones, estados, versiones, auditoría y conservación |
 | [Guía del proyecto](proyecto/GUIA_OVIAPP.md) | Contexto, perfiles, lectura del negocio, arquitectura y rutas de consulta del SRS |
@@ -28,6 +28,8 @@ Los [ejemplos de los flujos principales](arquitectura/CONTRATOS_API.md#ejemplos-
 El [modelo de datos — DOC-003](arquitectura/MODELO_DE_DATOS.md#modelo-datos-doc003) contiene entidades/campos, [relaciones y cardinalidades](arquitectura/MODELO_DE_DATOS.md#relaciones-doc003), [restricciones de integridad](arquitectura/MODELO_DE_DATOS.md#restricciones-doc003), [estados y transiciones](arquitectura/MODELO_DE_DATOS.md#estados-doc003) y [versiones/auditoría](arquitectura/MODELO_DE_DATOS.md#versiones-doc003), enlazados a DOC-002. Se presenta como una especificación unificada de diseño, no como tablas implementadas.
 
 DOC-003 v1.0 incluye la [correspondencia con los escenarios de aceptación](arquitectura/MODELO_DE_DATOS.md#aceptacion-doc003) y queda integrado como especificación documental del modelo lógico. Su implementación y validación en software permanecen sujetas a las comprobaciones del SRS.
+
+Los [datos sintéticos y escenarios compartidos — DOC-004 v1.0](requerimientos/ACEPTACION.md#datos-prueba-doc004), definidos el 18 de noviembre de 2026, reúnen dos ranchos A/B, una asociación ficticia y ocho cuentas para los seis perfiles. Fijan identidades, fechas, ámbitos y resultados de parto, nutrición, inventario, cohortes, pesos y caja para A-01/A-06/A-19/A-20 y sus negativos. Los conjuntos son independientes, salvo combinación expresa. Es una preparación documental: cargadores, libros XLSX y ensayos de aplicación siguen pendientes; no acredita verificación real de cuentas ni validación profesional.
 
 Para el prototipo académico, la verificación OTP/SMS y el segundo factor TOTP quedan pendientes para una etapa posterior. La demostración utiliza cuentas y datos ficticios; no equivale a verificación real ni sustituye los requisitos de seguridad de la versión operativa. El límite está en SRS §1.1 y ADR-004.
 
