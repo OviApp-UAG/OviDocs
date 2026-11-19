@@ -11,6 +11,9 @@ Documentación de ingeniería de software de **OviApp**, también denominado Agr
 | [Aceptación y trazabilidad](requerimientos/ACEPTACION.md) | Escenarios A-01 a A-30, datos sintéticos DOC-004, cobertura RF/RNF, aprobación y condiciones G-01 a G-04 |
 | [Contratos API — DOC-002](arquitectura/CONTRATOS_API.md) | ADR-001 a ADR-008, endpoints, diccionario de datos y ejemplos |
 | [Modelo de datos — DOC-003](arquitectura/MODELO_DE_DATOS.md) | Entidades, relaciones, restricciones, estados, versiones, auditoría y conservación |
+| [Plantilla XLSX y libros de prueba — DOC-005](requerimientos/REGLAS_DE_NEGOCIO.md#plantilla-doc005) | Plantilla propia v1, ejemplos válido/repetido y negativos de folio, fecha, ámbito, fórmula y parto indivisible |
+| [Privacidad — DOC-007](requerimientos/REGLAS_DE_NEGOCIO.md#privacidad-doc007) | Inventario, borradores de avisos, atención de derechos, disposición y restauración; revisión/aprobación G-03 pendiente |
+| [Propuesta de operación — DOC-008](requerimientos/ACEPTACION.md#propuesta-operacion-doc008) | Ensayo en Oregon, costo de referencia, propuesta de presupuesto/alertas, calendario por entregables y ficha de decisión; aceptación pendiente |
 | [Guía del proyecto](proyecto/GUIA_OVIAPP.md) | Contexto, perfiles, lectura del negocio, arquitectura y rutas de consulta del SRS |
 | [Definición de producto F-10](fuentes/DEFINICION_PRODUCTO_2026-11-15.md) | Fuente de definición con corte 2026-11-15, conservada para trazabilidad; no es otra especificación de mantenimiento |
 | [AgroTech Resumen.pdf](fuentes/AgroTech%20Resumen.pdf) | Fuente documental del levantamiento original |
@@ -29,7 +32,13 @@ El [modelo de datos — DOC-003](arquitectura/MODELO_DE_DATOS.md#modelo-datos-do
 
 DOC-003 v1.0 incluye la [correspondencia con los escenarios de aceptación](arquitectura/MODELO_DE_DATOS.md#aceptacion-doc003) y queda integrado como especificación documental del modelo lógico. Su implementación y validación en software permanecen sujetas a las comprobaciones del SRS.
 
-Los [datos sintéticos y escenarios compartidos — DOC-004 v1.0](requerimientos/ACEPTACION.md#datos-prueba-doc004), definidos el 18 de noviembre de 2026, reúnen dos ranchos A/B, una asociación ficticia y ocho cuentas para los seis perfiles. Fijan identidades, fechas, ámbitos y resultados de parto, nutrición, inventario, cohortes, pesos y caja para A-01/A-06/A-19/A-20 y sus negativos. Los conjuntos son independientes, salvo combinación expresa. Es una preparación documental: cargadores, libros XLSX y ensayos de aplicación siguen pendientes; no acredita verificación real de cuentas ni validación profesional.
+Los [datos sintéticos y escenarios compartidos — DOC-004 v1.0](requerimientos/ACEPTACION.md#datos-prueba-doc004), definidos el 18 de noviembre de 2026, reúnen dos ranchos A/B, una asociación ficticia y ocho cuentas para los seis perfiles. Fijan identidades, fechas, ámbitos y resultados de parto, nutrición, inventario, cohortes, pesos y caja para A-01/A-06/A-19/A-20 y sus negativos. Los conjuntos son independientes, salvo combinación expresa. Es una preparación documental: cargadores y ensayos de aplicación siguen pendientes; no acredita verificación real de cuentas ni validación profesional.
+
+[DOC-005 v1.0](requerimientos/REGLAS_DE_NEGOCIO.md#plantilla-doc005) materializa la [plantilla XLSX](intercambio/outputs/doc005-v1/Plantilla_OviApp_v1.xlsx) y siete libros de ensayo en `intercambio/outputs/doc005-v1/`. Metadatos queda oculta y protegida y el libro abre en Animales, con capturas editables. La base técnica debe personalizarse automáticamente antes de entregarla al productor; la descarga y la validación de procedencia/permiso en servidor quedan por implementar. Ocultar/proteger no proporciona confidencialidad del contenido. El catálogo de §9.4 define preparación, tipos, referencias y resultados esperados. Su revisión estructural no sustituye las pruebas del importador/exportador ni la aceptación A-21/A-30.
+
+La [coordinación documental DOC-008 v1.0](requerimientos/ACEPTACION.md#operacion-doc008) queda **cerrada para preparar la demo**: presentación **confirmada el 03/12/2026**, **laptop personal de Ivan**, API/PostgreSQL locales, presupuesto **0**; Ivan prepara y prueba, y se muestra **todo lo resuelto y funcional**. Se conservan Juan Marco como suplente aceptado y cuenta UAG con accesos propios/MFA y recuperación reportados. Las pruebas, continuidad y aceptación integral G-01 no se declaran ejecutadas/aprobadas. La [configuración EC2](requerimientos/ACEPTACION.md#propuesta-operacion-doc008), financiación y calendario comercial quedan para la etapa posterior.
+
+La [preparación DOC-007 v1.0 documental](requerimientos/REGLAS_DE_NEGOCIO.md#privacidad-doc007) queda **cerrada con pendientes institucionales explícitos**. Conserva inventario, [borradores de avisos](requerimientos/REGLAS_DE_NEGOCIO.md#avisos-doc007), plazos y procedimiento de derechos/restauración. Se prevé participación de Jalisco y asociaciones ovinas; dependencia/asociaciones concretas, roles legales, domicilios, contactos y revisión jurídica quedan **por definir** en [G-03](requerimientos/ACEPTACION.md#coordinacion-doc007). El cierre documental no aprueba avisos, ensayos ni uso con datos reales.
 
 Para el prototipo académico, la verificación OTP/SMS y el segundo factor TOTP quedan pendientes para una etapa posterior. La demostración utiliza cuentas y datos ficticios; no equivale a verificación real ni sustituye los requisitos de seguridad de la versión operativa. El límite está en SRS §1.1 y ADR-004.
 
@@ -43,7 +52,7 @@ La versión de producto incluye cuentas y permisos, ranchos y afiliación, anima
 
 Los [30 escenarios de aceptación](requerimientos/ACEPTACION.md#aceptacion) permiten comprobar los requisitos. Las [condiciones G-01 a G-04](requerimientos/ACEPTACION.md#cierre) separan aprobación de producto/operación, validación profesional, privacidad y pruebas reales.
 
-El 27 de noviembre de 2026 se conserva como hito académico ante profesores UAG, con una asociación de prueba y datos ficticios. No equivale a una fecha de lanzamiento comercial de toda la versión.
+La presentación de la demo ante profesores UAG está **confirmada para el 3 de diciembre de 2026**, con asociación de prueba y datos ficticios; sustituye la referencia anterior del 27/11. Se ejecutará en la laptop de Ivan y mostrará lo resuelto y funcional; no equivale a una fecha de lanzamiento comercial de toda la versión.
 
 ## Organización
 
@@ -60,6 +69,8 @@ OviDocs/
 ├── arquitectura/
 │   ├── CONTRATOS_API.md
 │   └── MODELO_DE_DATOS.md
+├── intercambio/
+│   └── outputs/doc005-v1/  Plantilla XLSX y siete libros de prueba
 └── fuentes/
     ├── AgroTech Resumen.pdf
     ├── Resumen Reunion.pdf
@@ -102,6 +113,8 @@ flowchart LR
 ```
 
 Una única API REST sobre HTTPS y PostgreSQL comparten una EC2 Linux en contenedores distintos gestionados con Docker Compose. PostgreSQL utiliza red interna privada y volumen persistente, sin acceso público. Amazon S3 permanece separado para fotos y evidencias. La API utiliza Gunicorn.
+
+El [SRS §1.3.1](requerimientos/REQUERIMIENTOS.md#threads-api-ec2) define threads de atención HTTP con Gunicorn `gthread`; propone un perfil inicial de dos procesos por dos threads, sujeto a medición. La configuración de despliegue corresponde a OPS-002, la seguridad/integridad concurrente al backend y su ajuste a OPS-006/OPS-010. Está documentado, pendiente de implementar y comprobar en EC2; no autoriza gasto para la demo de presupuesto 0.
 
 El móvil captura offline y sincroniza; la PWA consulta solo información descargada. Las reglas de permiso, tiempo, reserva y conflicto están definidas en el [SRS](requerimientos/REGLAS_DE_NEGOCIO.md#offline). Respaldo y recuperación están en los [RNF y operación](requerimientos/REQUERIMIENTOS.md#calidad).
 

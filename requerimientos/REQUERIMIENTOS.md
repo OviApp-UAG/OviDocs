@@ -37,7 +37,7 @@ Los cinco documentos temáticos forman un único SRS. Se conservan los números 
 | RTO | Tiempo máximo objetivo para recuperar el servicio tras un incidente |
 | Validación y aprobación | Comprobación especializada y aceptación formal; ninguna se presume por existir un documento |
 
-Rutas de lectura: [alcance](#alcance), [requisitos funcionales](#requisitos-funcionales), [roles y permisos](REGLAS_DE_NEGOCIO.md#permisos), [3. Nacimientos, solicitudes y cierre mensual](REGLAS_DE_NEGOCIO.md#nacimientos), [4. Operación sin conexión y sincronización](REGLAS_DE_NEGOCIO.md#offline), [5. Ficha, genealogía y estados del animal](REGLAS_DE_NEGOCIO.md#datos), [sanidad y nutrición](REGLAS_DE_NEGOCIO.md#sanidad), [movimientos y conservación](REGLAS_DE_NEGOCIO.md#movimientos), [indicadores y finanzas](REGLAS_DE_NEGOCIO.md#economia), [Excel](REGLAS_DE_NEGOCIO.md#excel), [RNF y operación](#calidad), [aceptación](ACEPTACION.md#aceptacion) y [trazabilidad/cierre](ACEPTACION.md#cierre).
+Rutas de lectura: [alcance](#alcance), [requisitos funcionales](#requisitos-funcionales), [roles y permisos](REGLAS_DE_NEGOCIO.md#permisos), [3. Nacimientos, solicitudes y cierre mensual](REGLAS_DE_NEGOCIO.md#nacimientos), [4. Operación sin conexión y sincronización](REGLAS_DE_NEGOCIO.md#offline), [5. Ficha, genealogía y estados del animal](REGLAS_DE_NEGOCIO.md#datos), [sanidad y nutrición](REGLAS_DE_NEGOCIO.md#sanidad), [movimientos y conservación](REGLAS_DE_NEGOCIO.md#movimientos), [privacidad DOC-007](REGLAS_DE_NEGOCIO.md#privacidad-doc007), [indicadores y finanzas](REGLAS_DE_NEGOCIO.md#economia), [Excel](REGLAS_DE_NEGOCIO.md#excel), [RNF y operación](#calidad), [aceptación](ACEPTACION.md#aceptacion) y [trazabilidad/cierre](ACEPTACION.md#cierre).
 
 
 <a id="mapa-del-srs"></a>
@@ -164,7 +164,7 @@ Los siguientes enlaces conservan los destinos de consulta del SRS y conducen al 
 
 OviApp permite administrar inventario, reproducción, genealogía, sanidad, alimentación, ingresos, gastos, movimientos e información de asociaciones. Cada persona utiliza una cuenta y cambia entre los ámbitos autorizados sin memorizar identificadores largos.
 
-El 27 de noviembre de 2026 se conserva como hito académico de demostración ante profesores UAG, con datos ficticios. No se afirma que todas las funciones estén implementadas para ese día. La versión oficial se libera cuando cumpla la aceptación funcional, operativa, sanitaria y de privacidad; su fecha se fija tras estimar y comprobar el trabajo completo. No existe una rúbrica UAG aportada. El prototipo es el entregable académico obligatorio; la documentación apoya ingeniería y mantenimiento.
+La entrega/presentación de la demo académica ante profesores UAG está **confirmada para el 3 de diciembre de 2026**, con datos ficticios; sustituye la referencia previa del 27/11. Se ejecutará con **API y PostgreSQL locales en la laptop personal de Ivan Ramos de la Torre**, quien preparará y probará el entorno. El presupuesto es **0** y se mostrará **todo lo resuelto y funcional** al preparar la demo, con lista real, versión y resultados por registrar; no se afirma que toda la versión del SRS esté implementada para esa fecha. La coordinación documental de demo queda cerrada en [DOC-008](ACEPTACION.md#operacion-doc008), con ejecución de pruebas y aceptación integral del servicio pendientes. La financiación gubernamental posterior depende de selección del proyecto, sin entidad/monto/otorgamiento/condiciones confirmados ni gasto AWS autorizado. La liberación comercial requiere las aceptaciones funcionales, operativas, profesionales y de privacidad y su calendario real. No existe una rúbrica UAG aportada. El prototipo es el entregable académico obligatorio; la documentación apoya ingeniería y mantenimiento.
 
 **Límite del prototipo académico — actualización del 17 de noviembre de 2026.** La verificación de teléfono mediante OTP/SMS y el segundo factor TOTP quedan pendientes para una etapa posterior al prototipo. La demostración utiliza cuentas y teléfonos ficticios preparados por el equipo, sin envíos reales, enrolamiento MFA ni afirmación de identidad verificada. No se incorpora un código maestro, OTP fijo o mecanismo de omisión utilizable en producción. Las invitaciones internas pueden demostrarse con esas cuentas de prueba, sin habilitar aceptación real por un teléfono no verificado. Se conservan como requisitos de la versión real la verificación de identidad, MFA, recuperación y demás controles de 2.5; esta excepción académica no autoriza uso con datos reales ni operación institucional.
 
@@ -217,6 +217,36 @@ Dos clientes consumen una única API REST sobre HTTPS:
 | Versionado del proyecto | GitHub, cuatro repositorios: OviDocs, OviAPI, OviWeb y OviMobile |
 
 No se sustituye EC2 por RDS ni se agrega una segunda API, motor de datos o plataforma de clientes. Respaldo, monitoreo y protección de los servicios elegidos son exigencias de operación, no una modificación de esta arquitectura. Las versiones, tamaño de instancia, región y entrada HTTPS se documentarán al implementar y desplegar; deben satisfacer los RNF de 10.
+
+<a id="threads-api-ec2"></a>
+
+#### 1.3.1 Concurrencia de la API en EC2 — procesos y threads de Gunicorn
+
+**Definición documental:** 19 de noviembre de 2026. La API WSGI desplegada en EC2 deberá atender peticiones mediante Gunicorn con clase de worker **`gthread`** y varios threads por proceso. Es configuración de ejecución del contenedor API; no una opción de EC2 que active threads automáticamente. Se conservan Django/DRF, PostgreSQL en otro contenedor de la misma EC2 y S3 separado. Esta definición no acredita configuración implementada o servidor desplegado.
+
+**Perfil inicial propuesto para ensayo, sujeto a medición:** dos procesos (`workers=2`) y dos threads de atención por proceso (`threads=2`), usando `config.wsgi:application`. Son **cuatro threads de atención en total**, no cuatro vCPU, cuatro usuarios máximos ni garantía de 20 operaciones/s o de los demás RNF. La memoria y CPU de EC2 también deben alcanzar para PostgreSQL, sistema operativo y servicios del entorno. Si no alcanzan, ajustar el perfil y registrar el resultado antes de comprometer capacidad; no aplicar automáticamente una fórmula basada solo en el número de CPU.
+
+Equivalente documental del arranque en Linux, pendiente de incorporar al artefacto de despliegue y ejecutar en ensayo:
+
+```bash
+gunicorn config.wsgi:application --bind 0.0.0.0:8000 --worker-class gthread --workers 2 --threads 2
+```
+
+`0.0.0.0:8000` corresponde al contenedor en su red de despliegue; no autoriza publicar su puerto o el de PostgreSQL en internet. Mantener entrada HTTPS y proxy/orígenes autorizados. `runserver` y la recarga de desarrollo no sustituyen este arranque en EC2. Gunicorn ofrece los ajustes de [clase, procesos y threads](https://gunicorn.org/reference/settings/#worker-processes) y describe su [modelo de ejecución](https://gunicorn.org/design/); los valores 2×2 son una propuesta propia de OviApp.
+
+| Responsabilidad | Entrega prevista y tarea de referencia |
+|---|---|
+| Configuración de ejecución | **[OPS-002 · Cloud](https://github.com/OviApp-UAG/OviAPI/issues/9)** incorpora el arranque/configuración de Gunicorn al artefacto versionado de OviAPI y al Compose de despliegue; registra clase, procesos, threads, límites, versiones y comando efectivo. Comprueba que el Compose no lo sustituya por `runserver` o valores incompatibles. No depende de cambios manuales sin registrar en EC2 |
+| Código y verificaciones de backend | **[API-004](https://github.com/OviApp-UAG/OviAPI/issues/5)** y las tareas de cada operación comprueban seguridad e integridad concurrentes: permisos por petición, transacciones, unicidad, versiones y reintentos. Usuario/rancho de una petición no se guardan en variables globales mutables compartidas; conexiones/cursores de DB no se comparten manualmente entre threads. Un candado de Python en un proceso no sustituye la integridad central entre procesos |
+| Ajuste y seguimiento | **[OPS-006](https://github.com/OviApp-UAG/OviAPI/issues/40)** observa recursos/errores y **[OPS-010](https://github.com/OviApp-UAG/OviAPI/issues/59)** mide carga reproducible y RNF-05/06/07. El perfil efectivo se acepta con evidencia de consumo, latencia, conexiones e integridad; aumentar threads no acredita por sí mismo mejora |
+
+**Conexiones y capacidad.** Django mantiene conexiones de DB por thread; dimensionar el presupuesto de conexiones para los threads que consultan cada base, más administración, migraciones, respaldos y solapamiento de procesos al reiniciar. Con una instancia API, 2×2 representa una previsión de hasta cuatro conexiones de atención por base sin pool, no el total máximo de PostgreSQL. Registrar `CONN_MAX_AGE`, comprobación de conexiones y cualquier límite/pool realmente configurado, sin introducir un pool o servicio nuevo por inferencia. [Conexiones de Django 5.2](https://docs.djangoproject.com/en/5.2/ref/databases/#persistent-connections).
+
+**Uso y comprobación.** Estos threads atienden peticiones; no son trabajos durables en segundo plano. En CPython 3.12 pueden ayudar durante esperas de E/S, pero no multiplican por sí solos la ejecución paralela de código Python intensivo en CPU. No crear un `threading.Thread` por petición para confirmar después una transacción ni responder éxito antes de su acuse durable. [Referencia de Python 3.12](https://docs.python.org/3.12/library/threading.html).
+
+Antes de aceptar OPS-002/OPS-010, comprobar la configuración efectiva de Gunicorn en el contenedor y el reparto procesos/threads; ejecutar peticiones solapadas con usuarios/ranchos A/B y variantes de idempotencia/versiones/parto completo de A-03/A-06/A-24; medir RSS/memoria, CPU, errores, latencias y conexiones junto con PostgreSQL. Ensayar reinicio controlado y reintento sin confirmar a medias ni duplicar hechos. Relacionar resultados con los RNF existentes y registrar configuración, carga, versión, esperado/observado y defectos. Un chequeo de salud o lectura del comando no sustituye estos ensayos. **Pendientes de implementación y ejecución.**
+
+La demo con presupuesto 0 de [DOC-008](ACEPTACION.md#operacion-doc008) no autoriza encender servicios pagados para ensayar este perfil; la decisión de concurrencia se prepara para el despliegue EC2 cuando existan condiciones de gasto y acceso verificadas.
 
 
 <a id="requisitos-funcionales"></a>
@@ -685,7 +715,9 @@ Las referencias de proyecto disponibles son las fuentes documentales originales 
 
 F-02 y F-06 son fuentes de levantamiento; F-10 documenta la definición vigente de producto. Sus referencias no equivalen a firmas de aprobación o validación profesional. Los antiguos identificadores de notas sin un documento disponible no se utilizan como evidencia.
 
-### 14.2 Fuentes externas consultadas el 15 de noviembre de 2026
+### 14.2 Fuentes externas
+
+Consulta inicial: 15 de noviembre de 2026. S-09 contrastada y S-13 incorporada el 19 de noviembre de 2026 para la preparación de DOC-007; no acreditan aprobación jurídica. S-14 a S-16 consultadas el 19/11/2026 para la definición de concurrencia; no acreditan implementación ni rendimiento.
 
 | Ref. | Fuente primaria y aplicación |
 |---|---|
@@ -697,7 +729,11 @@ F-02 y F-06 son fuentes de levantamiento; F-10 documenta la definición vigente 
 | S-06 | [FDA: registros y residuos de medicamentos](https://www.fda.gov/animal-veterinary/animal-health-literacy/los-registros-adecuados-ayudan-prevenir-los-residuos-ilegales-de-medicamentos-y-garantizar-la): definición de retiro y documentación, como referencia técnica, no normativa mexicana |
 | S-07 | [NSW Government: Supplementary feeding sheep](https://www.nsw.gov.au/regional-and-primary-industries/livestock/sheep/supplementary-feeding-sheep): formulación sobre base nutricional y materia seca; no valida los ejemplos sintéticos ni una ración para México |
 | S-08 | [OWASP Logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html): protección, minimización y disposición de registros |
-| S-09 | [LFPDPPP vigente, fuente oficial](https://www.ordenjuridico.gob.mx/Documentos/Federal/html/wo125102.html): tratamiento informado y derechos de personas; requiere revisión según la entidad operadora real |
+| S-09 | [LFPDPPP, texto vigente de la Cámara de Diputados](https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf): referencia para revisar el régimen de particulares, avisos, derechos y destinatarios en DOC-007; última reforma indicada por el texto consultado: 14/11/2025. La aplicación depende de la entidad y tratamiento reales |
 | S-10 | [W3C WCAG 2.2 contraste](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) y [tamaño de objetivo](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html): criterios de accesibilidad |
 | S-11 | [Investigación original: pedigrí de diez poblaciones mexicanas de ovinos](https://www.scielo.org.mx/scielo.php?pid=S2007-11242020000401071&script=sci_arttext): referencias de nombres de poblaciones, no prueba de raza de un animal |
 | S-12 | [PostgreSQL: Continuous Archiving and PITR](https://www.postgresql.org/docs/current/continuous-archiving.html): respaldo y restauración puntual del motor elegido, sin cambiarlo por RDS |
+| S-13 | [LGPDPPSO, texto vigente de la Cámara de Diputados](https://www.diputados.gob.mx/LeyesBiblio/pdf/LGPDPPSO.pdf): referencia alternativa para revisar la intervención de sujetos obligados; última reforma indicada por el texto consultado: 14/11/2025. No se clasifica a la entidad operadora por preparar DOC-007 |
+| S-14 | [Gunicorn: ajustes](https://gunicorn.org/reference/settings/) y [diseño](https://gunicorn.org/design/): procesos, gthread y threads de atención; el perfil 2×2 de OviApp debe medirse |
+| S-15 | [Django 5.2: conexiones persistentes](https://docs.djangoproject.com/en/5.2/ref/databases/#persistent-connections): conexiones por thread y revisión de su ciclo de vida/capacidad |
+| S-16 | [Python 3.12: threading](https://docs.python.org/3.12/library/threading.html): concurrencia de E/S y límite del GIL de CPython para ejecución Python intensiva en CPU |

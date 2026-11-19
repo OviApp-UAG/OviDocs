@@ -352,6 +352,123 @@ Una asociación que pierde afiliación deja de recibir hechos nuevos. Solo conse
 
 Antes de recabar datos reales se identifica la entidad operadora, el responsable de cada tratamiento, finalidades, medios de contacto, transferencias necesarias y atención de derechos de acceso, rectificación, cancelación y oposición. La retención no anula esos derechos. Se ofrece solicitud verificable desde la cuenta o soporte, con acuse y seguimiento; revisión jurídica determina excepciones justificadas y plazos aplicables. No se publican credenciales o documentos personales en las ofertas. [S-09]
 
+<a id="privacidad-doc007"></a>
+
+#### 7.1.1 DOC-007 — Preparación de la revisión de privacidad
+
+**Base de revisión:** 19 de noviembre de 2026. **Estado:** preparación documental cerrada con pendientes institucionales, sin aprobación jurídica ni autorización para recabar datos reales. La [ficha de cierre documental/G-03](ACEPTACION.md#coordinacion-doc007) conserva dependencia, asociaciones concretas, responsables, contactos y revisión **por definir**. Esos pendientes se completarán para el uso real; no mantienen abierta la redacción de esta preparación. Los perfiles de la aplicación no designan por sí mismos al responsable legal del tratamiento.
+
+**Participación institucional prevista:** Gobierno del Estado de Jalisco y asociaciones de ranchos ovinos. Falta precisar dependencia, asociaciones y sus nombres legales/domicilios, quién decide cada tratamiento, instrumentos de coordinación y contactos de atención/revisión. Esa participación no acredita un convenio firmado ni permite completar el aviso con una responsabilidad legal conjunta que todavía no se haya delimitado.
+
+El inventario siguiente se deriva de las secciones 2, 4, 7, 9 y 12 y del [modelo DOC-003](../arquitectura/MODELO_DE_DATOS.md#modelo-datos-doc003). Describe el diseño previsto; no afirma que los datos se hayan recabado o los controles estén implementados.
+
+| Conjunto y procedencia prevista | Finalidad de producto | Acceso y límite que debe comprobarse |
+|---|---|---|
+| Cuenta: nombre, teléfono, correo, identidad interna; registro por su titular | Identificar cuenta, verificar canales, recuperar acceso y mantener vínculos | Titular y funciones de soporte autorizadas; sin directorio general. Hash y secretos fuera de respuestas, exportaciones y bitácoras |
+| Teléfono de invitación capturado por un dueño o administrador | Localizar al destinatario y tramitar una invitación interna | Solo intervinientes y servicio autorizado; búsqueda exacta con mínima revelación, sin mensajes externos ni acceso antes de aceptar. Revisar información al destinatario y conservación después de caducar |
+| Rancho: ubicación descriptiva, dueño y vínculos; dirección/coordenadas opcionales, UPP si existe | Administrar ámbito, pertenencia y afiliación | Usuarios con vínculo y permiso; dirección precisa/coordenadas privadas. Revisar la vinculación de estos datos con personas identificables |
+| Ficha animal, genealogía, sanidad y autoría de eventos; captura de usuarios autorizados | Manejo y trazabilidad ovina | Permiso por rancho y campo; genealogía compartida no abre expedientes ajenos. Evaluar datos personales presentes en autoría, notas o adjuntos; sanidad animal no equivale por sí sola a salud humana |
+| Asientos, pagos, contrapartes y evidencias económicas | Registro y consulta económica del rancho | Dueño y permisos financieros expresos; no acceso general de la asociación o veterinario. Revisar datos patrimoniales de personas físicas y la base del tratamiento |
+| Fotografías, documentos y XLSX aportados por usuarios | Evidencia del hecho e intercambio autorizado | Permiso del hecho, incluidas versiones anteriores y descargas; evitar rostros, identificaciones o contactos ajenos innecesarios. Metadatos oculta en Excel no aporta confidencialidad |
+| Afiliación, resoluciones y expediente institucional | Trámites de la asociación durante el vínculo | Administrador/técnico en ámbito asignado; clínica y finanzas adicionales solo con finalidad y concesión expresas. Salida conserva únicamente archivo permitido de lo ya compartido |
+| Oferta, municipio aproximado y contacto autorizado por el dueño | Publicación comercial básica | Miembros autorizados inicialmente; salir de ese ámbito exige elección expresa. Sin dirección precisa, teléfonos de trabajadores ni expediente privado |
+| Sesión/dispositivo, operaciones, auditoría y registros de seguridad | Autorización, reintentos, trazabilidad y respuesta a incidentes | Cuenta y funciones operativas necesarias; sin secretos ni cuerpos completos privados en logs. El acceso de infraestructura no concede consulta cotidiana de expedientes |
+| Copias SQLite/PWA, exportaciones y respaldos PostgreSQL/S3 | Trabajo sin conexión, portabilidad y recuperación | Separación por cuenta/permiso; retiro y caducidad según §4. Las copias exportadas fuera de OviApp requieren instrucciones al receptor, sin prometer borrado remoto |
+
+**Tratamientos y destinatarios por confirmar con la entidad operadora.** Identificar quién decide cada finalidad y quién actúa bajo sus instrucciones en cuentas, ranchos y asociación; no asumir una única figura legal para todas las organizaciones. Registrar destinatario, conjunto de campos, finalidad, fundamento revisado, permiso, plazo y mecanismo de atención de derechos para cada flujo. La transferencia de un animal entre ranchos y la transferencia jurídica de datos personales son conceptos diferentes.
+
+AWS está previsto como proveedor de infraestructura; Oregon/us-west-2 es la región elegida en [DOC-008](ACEPTACION.md#operacion-doc008), sin recursos acreditados. Revisar el instrumento contractual aplicable, accesos de soporte, subcontratación y tratamiento fuera de México antes del uso real. La región no acredita por sí sola la ubicación de todo soporte o procesamiento, ni clasifica automáticamente el flujo como encargo o transferencia. Verificación/recuperación necesita identificar proveedores y datos enviados al concretarse; no se presupone un servicio contratado. La demo académica utiliza datos ficticios, sin enviar expedientes reales a profesores o desarrolladores como sustituto de esta revisión.
+
+#### 7.1.2 Insumos para los avisos y registro de decisiones
+
+No es un aviso listo para publicar. Los campos siguientes deben resolverse en la revisión y convertirse en textos comprensibles para los puntos de captura, sin copiar nombres o canales del operador técnico como si fueran del responsable legal.
+
+Una **solicitud de privacidad** es una petición de la persona sobre sus datos: conocer qué se conserva (acceso), corregirlo (rectificación), pedir su cancelación u oponerse a ciertos tratamientos. En OviApp, ejemplos serían consultar los datos de su cuenta, corregir su correo o solicitar retirar un contacto de una oferta. Se recibe y acredita al solicitante, se determina qué procede y se informa la resolución; no equivale a borrar automáticamente toda la historia del rancho. La función y canal reales de atención siguen por designar. [S-09][S-13]
+
+| Insumo de OviApp | Situación para revisión |
+|---|---|
+| Nombre/razón social, domicilio y carácter de cada responsable | Participación prevista de Gobierno del Estado de Jalisco y asociaciones ovinas; **dependencia, asociaciones concretas y funciones legales por precisar**. OviApp es el nombre del producto, no sustituye sus identidades |
+| Datos utilizados y procedencia | Inventario de §7.1.1; contrastar con formularios, adjuntos, logs y proveedores realmente utilizados |
+| Finalidad por dato y necesidad de su captura | Separar cuenta/operación/trámite de publicación opcional de contacto u otros usos; un permiso de rancho no autoriza por sí solo cualquier tratamiento personal |
+| Decisión sobre base y manifestación de voluntad | Documentar por finalidad quién decide, supuesto revisado y evidencia necesaria; no tratar la aceptación general del aviso como autorización indiscriminada |
+| Destinatarios, infraestructura y ámbito de publicación | Completar los flujos pendientes de §7.1.1, incluidos asociación, profesionales invitados y proveedores |
+| Contacto para derechos y seguimiento | **Por definir**; probar recepción y asignar persona responsable. No usar automáticamente el correo registrado para operación AWS |
+| Versiones y puntos de presentación | Preparar avisos para registro, invitación/afiliación, carga de evidencia y oferta según corresponda; registrar versión, fecha de presentación y decisiones específicas. Las manifestaciones de voluntad se registran cuando correspondan, separadas de la mera presentación |
+| Opciones, cambios y conservación | Indicar cómo gestionar usos opcionales, conocer cambios y solicitar atención; enlazar la política §7.1 y completar el plazo del archivo institucional |
+
+**Referencias para revisión jurídica, consultadas el 19/11/2026.** Si corresponde el régimen de particulares, contrastar avisos con arts. 14–16; consentimiento con 7–9; derechos con 27–33; y destinatarios con 35–36 de la [LFPDPPP](https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf). Su art. 31 prevé respuesta en 20 días hábiles y efectividad en los 15 siguientes cuando proceda, con posible ampliación justificada; la revisión debe concretar cómputo y supuestos. Si interviene un sujeto obligado, revisar el régimen de la [LGPDPPSO](https://www.diputados.gob.mx/LeyesBiblio/pdf/LGPDPPSO.pdf) y disposiciones aplicables. La entidad, régimen y canales siguen por definir; no se emite dictamen. [S-09][S-13]
+
+#### 7.1.3 Atención de derechos, disposición y restauración — procedimiento propuesto
+
+Este procedimiento prepara la operación del producto; su responsable, canal, plazos de atención aplicables y ejecución requieren revisión y evidencia. No crea endpoints ni afirma que exista una mesa de atención implementada.
+
+1. **Recibir y acreditar.** Entregar acuse con folio, fecha, derecho/solicitud, datos o ámbitos afectados, medio de respuesta y responsable de seguimiento. Acreditar titular o representación por canal seguro; no solicitar contraseñas, OTP ni documentos públicos. Prever atención aun si la cuenta está cerrada o no puede iniciar sesión.
+2. **Localizar y resolver.** Revisar cuenta, contactos, hechos/autoría, adjuntos y versiones, exportaciones vigentes, copias locales, archivo institucional y respaldos aplicables. Registrar decisión, alcance, justificación de lo que se conserva, vencimiento y comunicación al titular. Retirar un vínculo, cancelar cuenta, corregir un hecho y suprimir datos personales son operaciones distintas.
+3. **Aplicar con mínimo acceso.** Ejecutar el acceso, rectificación, bloqueo, supresión o disociación que resulte procedente y registrar resultado/fallos. Proteger datos de terceros en las respuestas. La trazabilidad puede conservar referencia técnica disociada; no usar el historial para mantener contactos retirados visibles. Coordinar con receptores identificados cuando corresponda.
+4. **Cubrir copias y pendientes.** Invalidar paquetes y accesos según los contratos vigentes; comprobar objetos y versiones S3. Para dispositivos desconectados se aplica §4.3, con ocultamiento al detectar el retiro y entrega restringida de pendientes anteriores válidos antes de purgar. Una cola sin acuse no se trata como temporal huérfano. No prometer eliminación inmediata en un dispositivo sin red o en un XLSX que otro receptor guardó.
+5. **Evitar reaparición al restaurar.** Conservar un registro mínimo protegido de decisiones y datos/identidades técnicas afectados, recuperable con las decisiones posteriores al punto restaurado. Ensayar cómo reconciliarlo con el respaldo antes de reabrir acceso: reaplicar disposiciones procedentes, permisos/revocaciones y restricciones de archivo; verificar BD, objetos/versiones y descargas. Si no puede comprobarse esa reconciliación, mantener el conjunto afectado sin exposición y resolver la recuperación. Conservar evidencia del antes/después sin volver a copiar el dato retirado en el acta.
+
+Los plazos de producto siguen en §7.1 y su [traducción lógica DOC-003](../arquitectura/MODELO_DE_DATOS.md#conservacion-doc003): no se sustituyen por un plazo general de privacidad. **Falta concretar** el plazo y la justificación del archivo institucional tras desafiliación, disposición de invitaciones caducadas y conservación de expedientes de atención/registro de disposiciones, sin inventar duraciones. Un ID sustituido por otro, manteniendo una correspondencia accesible, no basta para demostrar disociación.
+
+La revisión y ensayos se vinculan a [DOC-007/G-03](ACEPTACION.md#coordinacion-doc007). Los escenarios A-03 y A-23 mantienen sus identificadores; restauración también aporta evidencia a A-30/G-04.
+
+<a id="avisos-doc007"></a>
+
+#### 7.1.4 Borradores de avisos para revisión — DOC-007 v0.1
+
+**Uso del borrador:** los textos siguientes describen el producto previsto. No deben publicarse ni mostrarse como avisos vigentes hasta resolver los campos `POR DEFINIR`, contrastarlos con el tratamiento real y registrar aprobación en [G-03](ACEPTACION.md#coordinacion-doc007). No se designa al operador técnico como responsable legal, ni se elige un régimen jurídico sin identificar a las entidades. La revisión de S-09/S-13 determina la modalidad y contenido definitivos. Si los tratamientos tienen responsables distintos, adaptar los avisos de cada uno.
+
+**Datos que deben sustituirse antes de publicación:** `RESPONSABLE LEGAL`, `DOMICILIO`, `CANAL DE PRIVACIDAD`, `PERSONA/FUNCIÓN DE ATENCIÓN`, `DESTINATARIOS Y BASE REVISADA`, `PLAZOS ESPECÍFICOS`, `URL DEL AVISO INTEGRAL`, `MEDIO DE COMUNICAR CAMBIOS`, `VERSIÓN/FECHA DE VIGENCIA`. Todos permanecen **POR DEFINIR**. No representan contactos, aprobaciones o servicios existentes.
+
+**A. Texto breve para registro — borrador de contenido.**
+
+> `RESPONSABLE LEGAL — POR DEFINIR`, con domicilio en `DOMICILIO — POR DEFINIR`, prevé tratar tu nombre, teléfono, correo, datos de cuenta y actividad necesaria para gestionar tu acceso a OviApp y los ranchos a los que te vincules. Los datos de rancho, registros y adjuntos se utilizan en las funciones que actives, con permisos por ámbito. La publicación de tu contacto y otros usos opcionales requieren una decisión específica. Consulta datos, finalidades, opciones y atención de privacidad en `URL DEL AVISO INTEGRAL — POR DEFINIR`; el canal de atención será `CANAL DE PRIVACIDAD — POR DEFINIR`.
+
+El texto A no sustituye la modalidad legal que resulte aplicable. Debe permitir consultar el integral antes de enviar datos. No usar una casilla general para dar por autorizadas finanzas personales, divulgación de contactos o compartición institucional adicional.
+
+**B. Texto integral de producto — borrador para revisión y adaptación.**
+
+> **Responsable y contacto.** `RESPONSABLE LEGAL — POR DEFINIR`, con domicilio en `DOMICILIO — POR DEFINIR`, deberá identificar los tratamientos de OviApp bajo su responsabilidad. Las solicitudes de privacidad serán atendidas por `PERSONA/FUNCIÓN DE ATENCIÓN — POR DEFINIR`, mediante `CANAL DE PRIVACIDAD — POR DEFINIR`. OviApp es el nombre del producto; la titularidad de una cuenta técnica o el perfil de dueño de rancho no sustituyen esta identificación.
+>
+> **Información y procedencia.** El diseño contempla nombre, teléfono, correo y datos de cuenta; vínculos y permisos; datos del rancho y ubicación; registros ovinos y su autoría; fotografías/documentos; y, si se utiliza el módulo correspondiente con permisos, información económica. También contempla registros de sesión, sincronización y seguridad. Los datos se aportan al registrarse, capturar o importar; un usuario autorizado puede ingresar un teléfono para invitar a otra persona. La revisión de formularios y proveedores debe concretar el inventario real de §7.1.1 y la clasificación que corresponda.
+>
+> **Finalidades del servicio.** Gestionar cuentas y acceso, recuperar cuentas, administrar ranchos y vínculos, registrar hechos ovinos, tramitar afiliaciones y correcciones, consultar información autorizada, preparar intercambios y sostener trazabilidad, seguridad y recuperación. El módulo financiero y los trámites institucionales conservan sus permisos específicos. Deben revisarse la necesidad y base de cada tratamiento antes de activarlo con datos reales.
+>
+> **Usos opcionales y compartición.** Publicar una oferta o mostrar un medio de contacto requiere la elección prevista para esa función; no hace público el expediente. Una afiliación comparte el expediente informado y no concede automáticamente acceso clínico o financiero. Profesionales invitados solo reciben el ámbito autorizado. Los destinatarios reales, finalidades y bases revisadas se completarán en `DESTINATARIOS Y BASE REVISADA — POR DEFINIR`. No se presupone venta de bases, publicidad adicional, uso para entrenar modelos ni nuevos destinatarios por aceptar este borrador.
+>
+> **Infraestructura y copias.** El diseño utiliza AWS, con Oregon/us-west-2 como región elegida, y descargas protegidas para trabajo sin conexión. Deben identificarse y revisar los acuerdos del proveedor y cualquier otro servicio que llegue a utilizarse. Una exportación guardada por su receptor queda fuera del mecanismo de retiro remoto de la app; debe manejarse conforme a su finalidad y restricciones de acceso. Un dispositivo sin red detectará el retiro de acceso al reconectar o vencer la autorización prevista.
+>
+> **Conservación y solicitudes.** Los plazos iniciales de producto se describen en §7.1; requieren revisión y completar `PLAZOS ESPECÍFICOS — POR DEFINIR`. Cancelar una cuenta o desafiliar un rancho no implica borrar los hechos de otros usuarios. Una solicitud de acceso, rectificación, cancelación, oposición o gestión de usos opcionales deberá recibirse por el canal de privacidad, con acuse, acreditación segura y seguimiento, incluso sin cuenta activa. La resolución precisará alcance, respuesta y conservación justificada; una disposición procedente deberá considerarse al restaurar respaldos.
+>
+> **Versiones y cambios.** El aviso aprobado se consultará en `URL DEL AVISO INTEGRAL — POR DEFINIR`, con `VERSIÓN/FECHA DE VIGENCIA — POR DEFINIR`. Los cambios se comunicarán por `MEDIO DE COMUNICAR CAMBIOS — POR DEFINIR`. Los cambios de finalidad o destinatarios deben revisarse antes de aplicarse, registrando las decisiones que correspondan.
+
+**C. Presentación contextual prevista.** Son mensajes funcionales complementarios; no reemplazan el aviso revisado ni autorizaciones requeridas:
+
+| Punto | Mensaje y decisión que debe acompañar al flujo |
+|---|---|
+| Invitación | Explicar que el teléfono se usa para una invitación interna; mostrar al destinatario la información de tratamiento correspondiente antes de aceptar. No enviar invitaciones externas ni revelar un directorio de personas |
+| Afiliación | Mostrar asociación, secciones compartidas, finalidad y condiciones versionadas antes de solicitarla; clínica/finanzas adicionales requieren su concesión expresa. Informar la existencia y disposición del archivo tras la salida |
+| Evidencia/XLSX | Explicar quién puede consultar el hecho; pedir únicamente contenido necesario y evitar documentos/contactos ajenos. Advertir que ocultar Metadatos no cifra un Excel |
+| Oferta/contacto | Mostrar el contenido y ámbito de publicación; permitir elegir el medio autorizado. No incluir dirección precisa, teléfono de trabajadores o notas privadas |
+| Descarga offline/exportación | Explicar qué se copia, fecha/caducidad, protección del dispositivo y diferencia entre retirar una descarga y eliminar información central. No prometer control remoto de una copia exportada |
+
+<a id="revision-plazos-doc007"></a>
+
+#### 7.1.5 Resolución de plazos y expediente de atención
+
+La política ya definida de §7.1 y DOC-003 se conserva. Para los conjuntos sin duración fijada se requiere una decisión específica; hasta aprobarla no se habilita la captura real que dependa de ese tratamiento. No se asigna una duración legal ficticia para cerrar el documento.
+
+| Decisión pendiente | Regla que debe quedar documentada antes de uso real |
+|---|---|
+| Archivo de asociación tras la desafiliación | Finalidad y conjunto efectivamente compartido, fecha de congelamiento, regla de inicio y duración de conservación, motivo revisado, actores que pueden leer y disposición al vencer. Ninguna regla concede acceso vivo posterior |
+| Invitaciones vencidas/canceladas/rechazadas | Separar vigencia de invitación (7 días, §2.1) de conservación de teléfono y rastro mínimo. Fijar necesidad, duración y limpieza; no asumir que caducar equivale a conservar indefinidamente o a borrar todo el rastro |
+| Expedientes de derechos y acreditaciones | Fijar la evidencia mínima necesaria, acceso restringido, periodo de conservación y disposición. Separar documentos de acreditación del expediente de negocio y evitar duplicarlos en logs |
+| Registro de disposiciones/revocaciones para recuperación | Definir cómo recuperar las decisiones posteriores al punto restaurado y cuánto tiempo se necesitan para cubrir las copias que todavía pueden restaurarse. No guardar el dato retirado como contenido del registro; ensayar reconciliación antes de reabrir acceso |
+
+El expediente de una solicitud contendrá: folio, versión del aviso/régimen revisado, fecha/canal, identidad acreditada o estado de revisión, derecho o petición, conjuntos afectados, responsable de seguimiento, vencimientos calculados, resolución y su justificación, comunicación, acciones ejecutadas/fallidas, receptores a coordinar y fecha de cierre. Los datos de acreditación se manejan por el canal protegido aprobado, no en el repositorio.
+
+La ficha de resolución indicará, para cada dato conservado, finalidad y razón específica, acceso, vencimiento o revisión y responsable. La decisión sobre copias/restauración se vincula al ensayo de §7.1.3. El cierre de la preparación documental conserva contacto y revisión jurídica por definir; sin su resolución/evidencia no se acredita G-03 ni se convierte este borrador en aviso vigente.
+
 ### 7.2 Mortalidad y anulación
 
 Registro de muerte: animal, fecha efectiva y responsable obligatorios; causa conocida o Pendiente, sin fotografía. Se conserva hora conocida si existe; si solo se sabe la fecha, se identifica esa precisión. El estado deja de ser vivo desde el hecho y se mantiene en historia y genealogía. No se sustituye su fecha por el día que llegó la sincronización.
@@ -452,13 +569,13 @@ Cada libro incluye Metadatos: versión de plantilla, rancho, fecha de corte, zon
 | Hoja | Columnas de la versión 1 | Campos obligatorios al importar |
 |---|---|---|
 | Animales | id_oviapp, id_externo, folio, sexo, raza_codigo, color_codigo, motivo_ingreso, fecha_ingreso, fecha_nacimiento, edad_anios, edad_meses, fecha_estimacion, madre_id_o_ref, padre_id_o_ref, certeza_filiacion, arete, siniiga, chip, criador_ref, propietario_ref, estado_registro | id_externo estable, folio, motivo y fecha de ingreso; datos de ficha completa o provisionalidad explícita. Registro de nacimiento entra por el flujo de partos, no creando madres/crías sueltas sin evento |
-| Partos | id_externo, madre_ref, gestacion_ref, fecha_parto, crías_refs, nacidos_vivos, mortinatos, motivo_historico, evidencia_ref | Identidad externa, madre, fecha, fichas referidas y conteo coherente; extemporáneos afiliados quedan para revisión |
+| Partos | id_externo, madre_ref, gestacion_ref, fecha_parto, crias_refs, nacidos_vivos, mortinatos, motivo_historico, evidencia_ref | Identidad externa, madre, fecha, fichas referidas y conteo coherente; extemporáneos afiliados quedan para revisión |
 | Pesos | id_externo, animal_ref, fecha_medicion, peso_kg, hito, responsable_ref | Todos salvo hito si es pesaje ordinario; valor positivo y fecha válida |
 | Sanidad | id_externo, animal_ref, fecha_aplicacion, producto_ref, version_producto, cantidad, unidad, via, responsable_ref, motivo, proxima_fecha | Todos salvo próxima fecha; una fila por animal realmente aplicado |
 | Finanzas | id_externo, fecha_hecho, fecha_pago, tipo, categoria, descripcion, importe_mxn, contraparte_ref, animal_o_lote_ref, comprobante_ref, estado_pago | Identidad, fecha de hecho, tipo, categoría, descripción, importe y estado; fecha de pago para cobrado/pagado |
 | Movimientos | id_oviapp, animal_ref, tipo, fecha_efectiva, origen_ref, destino_ref, estado, responsable_ref | Exportación; una importación no confirma transferencias, ventas o muertes protegidas sin su flujo |
-| Catalogos | código, nombre, versión, vigencia y unidades de catálogo | Solo lectura para el capturista; actualización por administración autorizada |
-| Errores | hoja, fila, campo, código, explicación, severidad, acción requerida | Resultado de revisión; no se importa como datos |
+| Catalogos | codigo, nombre, version, vigencia_desde, vigencia_hasta, unidad | Solo lectura para el capturista; actualización por administración autorizada |
+| Errores | hoja, fila, campo, codigo, explicacion, severidad, accion_requerida | Resultado de revisión; no se importa como datos |
 
 Las fotos no se incrustan ni se exponen con URL permanente pública. Una referencia de evidencia exige entrega autenticada y comprobación del permiso; si falta, el registro conserva el faltante. El libro ordinario no exporta secretos ni documentos personales del soporte.
 
@@ -512,6 +629,63 @@ La portabilidad de salida incluye identidades, relaciones, historial permitido, 
 **Aportes para complementar el diseño, sin cambiar los requisitos existentes por inferencia.** F-11 permite definir un escenario versionado por rancho con población inicial, fecha, duraciones, tasas, pesos, precios y base de alimentación. Permite comparar lo proyectado y lo observado para una misma cohorte y separar productividad por oveja expuesta, tasa de destete por nacidos vivos, costo alimentario por kg y margen alimentario. Antes de convertirlo en un requisito adicional se debe delimitar si OviApp reproducirá el escenario de ocho ciclos o una proyección más acotada; el libro no decide ese alcance por sí solo. Se mantienen las reglas ya definidas de inventario, nutrición, finanzas y privacidad.
 
 **Alcance de la comprobación.** Se inspeccionaron las cinco hojas, 543 fórmulas, nombres definidos, validaciones declaradas y valores guardados. No se encontraron errores de celda guardados ni vínculos a otros libros. Se recalcularon de forma independiente los flujos principales y kg finales de los ocho ciclos y coincidieron con los valores guardados. No se ejecutó Excel ni se recalculó íntegramente el libro en su motor nativo; valores guardados sin errores no prueban funcionamiento con cualquier entrada. Se mantiene pendiente validar escenarios límite y las dos gráficas en Excel si se decide adaptar el archivo. Esta revisión no modifica el original ni certifica el modelo productivo.
+
+<a id="plantilla-doc005"></a>
+
+### 9.4 DOC-005 — Plantilla XLSX v1 y libros de prueba
+
+**Versión materializada:** 1.0, 18 de noviembre de 2026. **Tarea:** [OviDocs #27](https://github.com/OviApp-UAG/OviDocs/issues/27). Los archivos propios están en [intercambio/outputs/doc005-v1](../intercambio/outputs/doc005-v1/Plantilla_OviApp_v1.xlsx). Derivan de §9.1–9.2, [DOC-003](../arquitectura/MODELO_DE_DATOS.md#modelo-datos-doc003) y [DOC-004](ACEPTACION.md#datos-prueba-doc004). No reproducen una Sábana histórica no recibida ni modifican F-11. Su existencia y revisión estructural no acreditan que API-052/WEB-028 o A-21/A-30 estén implementados o aprobados.
+
+#### 9.4.1 Hojas, tipos y uso
+
+Los ocho tipos de hoja de §9.1 y **Metadatos** aparecen en todos los libros, con encabezados en fila 1 y registros desde fila 2, sin títulos intercalados ni celdas combinadas. Se materializan nombres técnicos en snake_case sin tildes, conforme a ADR-008: `crias_refs`, `codigo`, `version`, `explicacion` y `accion_requerida`; la vigencia del catálogo se expresa mediante sus límites `vigencia_desde`/`vigencia_hasta`. No cambian los conceptos funcionales de §9.1. Hojas vacías no aportan unidades ni filas de datos por tener formato. No se reordenan o renombran columnas al importar.
+
+| Tipo | Representación en el libro | Regla de lectura |
+|---|---|---|
+| UUID, id_externo, folio, arete, SINIIGA, chip y referencias | Texto, con ceros conservados | UUID no concede acceso; identidad externa estable dentro de `origen`/ámbito. `id_oviapp` vacío para altas; no inventar un UUID central desde el cliente |
+| Fechas de hechos, ingreso, nacimiento y vigencia | Celda fecha de Excel, visualización `yyyy-mm-dd` | Leer por su tipo/estilo y fecha del libro; no por texto regional ni redondeo de un serial arbitrario. Al serializar a la API conservar fecha ISO sin inventar hora |
+| Fecha inválida del caso negativo | Texto literal `2026-02-30` | Rechazar por fecha inexistente; no corregirla a marzo |
+| Pesos, dosis, dinero y conteos | Valores numéricos; pesos/dinero con dos decimales, conteos enteros | No calcular una fórmula de celda para obtener el valor importado; aplicar precisión/rangos del dominio |
+| Desconocido u opcional no aportado | Celda vacía | No convertir a cero ni dato confirmado. En altas de animales se deriva provisionalidad y faltantes; no se inventa una foto |
+| Lista de crías | Texto JSON con array de referencias externas del mismo libro | Resolver todas las referencias y conservar el grupo parto/crías/pesos de nacimiento como unidad indivisible |
+| Evidencia | `evidencia_ref`/`comprobante_ref` autorizado o vacío | No incrustar fotos ni enlaces públicos permanentes. Resolver por sesión/permiso, sin tokens en celdas. Vacío conserva el faltante y la provisionalidad aplicable |
+
+Las celdas de `Metadatos.valor` son texto para preservar versiones, UUID e instantes RFC 3339. Sus claves v1 son `version_plantilla` (1.0), `ranch_id`, `fecha_corte`, `zona_horaria`, `usuario_exportador`, `condicion_copia`, `origen`, `version_conjunto`, `fuente_srs` y `fuente_datos`. Las dos últimas identifican referencias documentales públicas; no se descargan al importar ni actúan como evidencias privadas. El corte de ensayo es `2026-11-15T18:00:00Z` y la zona `America/Mexico_City`. `condicion_copia: SINTETICA_QA_NO_OPERATIVA` identifica estos ejemplos; no afirma una exportación realizada desde un servidor. El archivo base técnico conserva vacíos rancho, usuario y origen porque todavía no hay una sesión/rancho real de descarga; **no se entrega así al productor ni se le pide llenarlos**. Los libros de ensayo fijan A, US-A y `DOC005-QA-A-v1`. El actor autenticado prevalece sobre un supuesto usuario exportador y debe estar autorizado en el ámbito solicitado.
+
+**Descarga personalizada, por implementar.** La persona selecciona un rancho y solicita su plantilla con sesión y permiso de importación vigentes. Antes de entregar el XLSX, el servidor completa versión de plantilla, rancho seleccionado, zona del rancho, usuario que descarga, condición de copia y origen estable emitido por el sistema. `fecha_corte` corresponde al corte del conjunto si se descargan datos; en una plantilla vacía registra el instante de emisión como referencia, sin inventar fechas de los eventos que se capturarán después. El origen se conserva al guardar o reimportar el mismo archivo; no se regenera al subirlo. La interfaz no solicita UUID, origen o ajustes de Metadatos al productor. El contexto debe mostrarse de forma comprensible en la pantalla de descarga/importación, con nombre del rancho y fecha, sin obligar a abrir una pestaña técnica.
+
+**Ocultación y protección de uso.** Metadatos se entrega en estado `veryHidden`, con celdas bloqueadas y protección de hoja; también se protege la estructura del libro para impedir mostrar, renombrar o eliminar esa pestaña mediante los controles habituales de Excel. El libro abre en Animales y las hojas de captura conservan sus celdas editables. La personalización se realiza antes de aplicar esas protecciones; la clave de mantenimiento no se distribuye dentro del XLSX ni en el repositorio. Esta protección y ocultación ya se aplican a la plantilla base y a los siete libros de ensayo, sin cambiar sus datos ni fórmulas de prueba. El caso 05 fue preparado con su contexto incorrecto por QA antes de protegerse; sigue comprobando validación del servidor, aunque la interfaz normal de Excel no permita editar esa celda.
+
+**Límite de confidencialidad e integridad.** La ocultación/protección evita exposición casual y modificaciones accidentales en la interfaz normal; **no garantiza que el contenido no pueda extraerse o alterarse** por quien posee el archivo. No se incluyen contraseñas, tokens, claves de firma, credenciales, contactos privados ni datos que el destinatario no esté autorizado a conocer. [Microsoft documenta que proteger hojas o la estructura no constituye seguridad del archivo](https://support.microsoft.com/en-us/excel/protection-and-security-in-excel). La autorización nunca depende de que el XLSX conserve sus bloqueos.
+
+**Validación de la procedencia, por implementar.** Al importar, el servidor resuelve `origen` contra el contexto de emisión registrado y contrasta rancho, versión, corte/zona y usuario exportador original. El origen no funciona como secreto o permiso. Un origen inexistente, metadatos incompletos o discrepancias del contexto emitido se rechazan con explicación accionable, sin aplicar datos. La cuenta que importa debe tener permisos actuales en el rancho; no se confunde con el usuario que descargó originalmente. Compartir un archivo no concede acceso ni obliga a que ambos usuarios sean la misma persona si sus permisos permiten colaborar. El servidor revalida referencias, reglas y permisos en simulación y confirmación, incluso si el archivo fue desprotegido o manipulado. La preparación de QA registra el contexto ficticio `DOC005-QA-A-v1`; no abre una excepción de producción. Ninguna de estas reglas acredita que la descarga o el importador ya estén implementados.
+
+`COMPRA` y `NACIMIENTO` representan los motivos de ingreso de prueba; `PELIBUEY`/`BLANCO` y unidad `kg` se incluyen como catálogo de referencia v1.0, sin permitir que el capturista actualice catálogos centrales mediante ese libro. `PROVISIONAL` expresa la condición de ensayo por foto faltante; el servidor calcula/verifica el estado y los faltantes, sin aceptar una certificación enviada por celda. `NACIMIENTO` en el hito de peso enlaza una medición de cría al parto. Las claves de catálogo de la implementación deberán corresponder a estos conceptos y publicarse coherentemente antes de integrar el importador; la plantilla no afirma que ya existan en un servidor.
+
+#### 9.4.2 Archivos y resultados esperados
+
+| Archivo | Preparación y entrada | Resultado que QA debe comprobar |
+|---|---|---|
+| [Plantilla_OviApp_v1.xlsx](../intercambio/outputs/doc005-v1/Plantilla_OviApp_v1.xlsx) | Base técnica de nueve hojas, Metadatos oculta/protegida y catálogos; sin animales/eventos | El sistema debe personalizarla antes de entregarla al productor; no se pide completar la pestaña ni se acepta como importación con contexto vacío |
+| [01_valido.xlsx](../intercambio/outputs/doc005-v1/01_valido.xlsx) | A/US-A; dos compras de prueba correspondientes a 1111/1112 de DOC-004, folios QA-A-111/112, edad estimada 1 año/0 meses a 2026-11-03; tres pesajes | Previsualizar dos altas provisionales y tres eventos de peso; confirmar explícitamente unidades válidas; fotos siguen pendientes |
+| [02_repetido_identico.xlsx](../intercambio/outputs/doc005-v1/02_repetido_identico.xlsx) | Copia byte por byte de 01, mismo origen, IDs, corte y contenido; ejecutar después de 01 sin reiniciar | Mismas identidades/resultados; cero animales y cero pesos adicionales. No deduplicar por nombre o peso coincidente |
+| [03_folio_repetido.xlsx](../intercambio/outputs/doc005-v1/03_folio_repetido.xlsx) | La segunda fila propone `qa-a-111` frente a `QA-A-111` de la primera | Detectar colisión normalizada en A; informar filas/folios; no fusionar ni renombrar automáticamente |
+| [04_fecha_invalida.xlsx](../intercambio/outputs/doc005-v1/04_fecha_invalida.xlsx) | `Pesos!C3` contiene 2026-02-30 | Error por hoja/fila/campo; esa unidad no se aplica. Otras unidades independientes solo se aceptan mediante selección expresa |
+| [05_ambito_ajeno.xlsx](../intercambio/outputs/doc005-v1/05_ambito_ajeno.xlsx) | Sesión de ensayo autorizada **solo en A**; cambia `Metadatos!B3` a B | Rechazar el ámbito antes de aplicar datos, sin revelar fichas de B. La celda no concede permisos ni mueve un animal de rancho |
+| [06_formula_no_admitida.xlsx](../intercambio/outputs/doc005-v1/06_formula_no_admitida.xlsx) | `Pesos!D2` es una celda de fórmula `=1+1`, sin enlaces/red/ejecutables; los demás libros no tienen fórmulas | Detectar y rechazar la fórmula como peso importable; no aceptar su resultado almacenado 2 ni ejecutarla en el importador. Es una sonda inocua para el control de fórmulas no admitidas |
+| [07_parto_unidad_invalida.xlsx](../intercambio/outputs/doc005-v1/07_parto_unidad_invalida.xlsx) | Madre 6001 en A y gestación ficticia 6009 de esa madre preexistentes en una variante de DOC-004; dos crías referidas por el parto, dos pesos de nacimiento, segundo peso 0 en `Pesos!D3` | Rechazar **todo** el grupo parto/dos crías/pesos: no queda la primera cría, peso o estancia aplicada a medias; permanece la madre preexistente |
+
+En 01, `DOC005-AN-1111` recibe 30 kg el 2026-11-04 y 31 kg el 2026-11-05; `DOC005-AN-1112`, 33 kg el 2026-11-04. Los IDs externos de peso son `DOC005-PESO-001` a `003`; responsable US-W (`U(104)` de DOC-004). La referencia de propietario es US-A (`U(101)`); fotos y progenitores no conocidos permanecen vacíos. Es un subconjunto independiente, no se carga encima del inventario D4-INV completo; los UUID de altas son los que retorne el servidor y se conserva su mapeo.
+
+Los siete casos también están reunidos en [Casos_DOC005_v1.zip](../intercambio/outputs/doc005-v1/Casos_DOC005_v1.zip); el ZIP es solo un paquete de distribución y no se importa directamente. Cada XLSX se ensaya por separado en el orden indicado.
+
+En 07, las referencias externas `DOC005-AN-6003`/`6004` se agrupan mediante `Partos.crias_refs`; las altas son por nacimiento, no por compra. La gestación 6009 es una **variante adicional** aislada, no cambia el caso D4-PARTO original sin gestación conocida. La preparación futura debe establecer esa relación y ámbito antes de ensayar el peso inválido, para que no se oculte el defecto bajo otra referencia inexistente.
+
+#### 9.4.3 Orden de comprobación y evidencia
+
+Usar el entorno aislado con A/US-A y US-W de DOC-004, autorización vigente para importar y referencias/catálogos compatibles. Cada negativo reinicia la base; únicamente 02 conserva el resultado de 01. Validar procedencia emitida, metadatos y ámbito, estructura/tipos, referencias y permisos, agrupación por unidad y reglas de negocio; después presentar simulación y confirmar expresamente. Comprobar además que una descarga precargue el contexto sin intervención del productor, que Metadatos permanezca oculta/protegida y que las capturas puedan editarse. Un ensayo técnico con contexto manipulado o protecciones retiradas debe seguir siendo rechazado por el servidor cuando incumpla sus reglas. `Movimientos` es exportación y `Errores` es resultado: sus filas no se aplican como movimientos o datos nuevos. Sanidad/Finanzas vacías no representan tratamientos o pagos realizados.
+
+Registrar caso, versión de plantilla/conjunto, huella del archivo, actor/ámbito, unidades elegidas, resultado esperado/observado, errores con hoja/fila/campo y acuses/IDs centrales. La revisión estructural de estos libros no ejecuta el importador ni una reconstrucción autorizada. A-21/A-30 quedan pendientes de esas pruebas reales. Aplican límites de 10 MB/5000 filas/20 MB descomprimidos, cifrado/permisos y tratamiento de evidencia de §9.1–9.2; ninguno se evita por usar Excel.
 
 <a id="comercial"></a>
 

@@ -36,7 +36,7 @@ Todos son ensayos por ejecutar; esta revisión documental no los marca como apro
 | A-18 | RF-08 | Trabajador con permiso aísla/reintegra y luego intenta validar una prescripción | Puede registrar aislamiento/reintegración con fecha/motivo/responsable sin foto; la validación profesional se rechaza |
 | A-19 | RF-09 | Se ejecutan fórmula A/B, sustitución C, suma 110% y análisis incompleto de 6.3 | Resultados aritméticos indicados; suma inválida rechazada; falta de datos es No evaluable. Nunca aparece dieta profesional validada sin revisión |
 | A-20 | RF-10/16/18 | Se carga el conjunto numérico de 8 | Totales y fórmulas coinciden, se explican cohortes y faltantes, saldo no se llama utilidad neta |
-| A-21 | RF-13 | Libro válido, duplicado, fila inválida y un intento de cambiar rancho por celda | Previsualiza; repetir no duplica; unidad inválida no se confirma; no cambia acceso ni evita autorizaciones |
+| A-21 | RF-13 | Descarga de plantilla con contexto precargado; libro válido, duplicado, fila inválida e intento de cambiar rancho/metadatos | Productor no llena Metadatos; permanece oculta/protegida y las capturas editables. Previsualiza; repetir no duplica; unidad inválida no se confirma. Contexto alterado se rechaza en servidor incluso si se retiraron bloqueos; no cambia acceso ni evita autorizaciones |
 | A-22 | RF-14; RNF-02 | A vence a 7 días y se cierra/cambia de cuenta con pendientes | Se bloquea negocio, se conserva cola cifrada y otra cuenta no la ve |
 | A-23 | RF-04/14 | Se retira acceso; hay capturas confiables anteriores y posteriores | Se oculta copia, se reciben anteriores válidas, posteriores se rechazan y se purga copia local tras acuse, sin borrar historia central |
 | A-24 | RF-14 | Dos usuarios editan el mismo campo y otro campo independiente | Se conserva cambio independiente o se combina sin romper reglas; mismo campo exige conflicto visible, sin “último gana” ciego |
@@ -279,7 +279,7 @@ Negativo reiniciado: operación `U(6008)`, peso 0 de segunda cría → 400 VALID
 | A-19 | D4-NUT | F-AB/F-AC, suma 110%, datos ausentes y versiones, sin validación profesional ficticia |
 | A-20 | D4-INV/COH/PESO/CAJA/PRES, aislados salvo combinación expresa | 110 vivos, tasas/denominadores exactos, 0.20 kg/día, caja 5300.00 y previsto 760.00; faltantes/cortes visibles |
 
-Estos subcasos no renumeran A-01–A-30. A-24/A-25 requerirán variantes adicionales con versiones, diez operaciones y acuses explícitos: este catálogo no acredita ejecutarlos. DOC-005 materializará la plantilla y libros XLSX desde estas referencias y §9. OPS-010 prepara por separado 50 ranchos/50000 activos/1000000 eventos/1000 cuentas; este conjunto no demuestra esa capacidad.
+Estos subcasos no renumeran A-01–A-30. A-24/A-25 requerirán variantes adicionales con versiones, diez operaciones y acuses explícitos: este catálogo no acredita ejecutarlos. [DOC-005 §9.4](REGLAS_DE_NEGOCIO.md#plantilla-doc005) materializa la plantilla y libros XLSX desde estas referencias y §9, con pruebas del importador pendientes. OPS-010 prepara por separado 50 ranchos/50000 activos/1000000 eventos/1000 cuentas; este conjunto no demuestra esa capacidad.
 
 La evidencia futura registrará versión DOC-004, caso/variante, actor/ámbito, corte/reloj, mapeo central, solicitudes sin secretos, resultado esperado/observado, acuses y defectos. Todos los ensayos de aplicación siguen **Pendientes de ejecución**. Revisar sumas, fechas y coherencia de esta especificación no significa aprobar A-01–A-30 ni obtener G-02/G-03/G-04.
 
@@ -336,3 +336,135 @@ Sin G-02 se puede registrar información, hacer borradores y ejecutar ejemplos s
 Este SRS queda documentalmente completo, con alcance ampliado y requisitos verificables. La completitud documental no sustituye las evidencias G-01 a G-04. No se declara una versión de software terminada, un gasto aprobado, un dictamen profesional ni una liberación en producción.
 
 La arquitectura de 1.3 es la misma previamente elegida. La justificación de decisiones de coherencia está en el anexo A y sus reglas se desarrollan en las secciones correspondientes. Los valores de capacidad, plazos internos y agrupaciones administrativas son decisiones de diseño para probar y revisar, no hechos medidos ni parámetros biológicos certificados.
+
+<a id="operacion-doc008"></a>
+
+### 13.3 DOC-008 — Coordinación de operación y condiciones de G-01
+
+**Corte:** 19 de noviembre de 2026. **Tarea:** [OviDocs #24](https://github.com/OviApp-UAG/OviDocs/issues/24). **Versión:** v1.0 de coordinación documental de demo. **Estado documental: cerrado para la preparación de la demo**, con decisiones y pendientes posteriores registrados. Presentación confirmada para el **03/12/2026** en la **laptop personal de Ivan**, quien la preparará y probará; se mostrarán las funcionalidades que estén resueltas y funcionales. Se conservan presupuesto 0, principal/suplente y cuenta UAG con accesos/MFA reportados. El cierre documental no acredita pruebas ejecutadas, recuperación comprobada, fondos concedidos, autorización de gasto AWS ni aceptación integral G-01 del servicio.
+
+| Decisión | Definición o pendiente | Evidencia necesaria para cerrar |
+|---|---|---|
+| Operador principal | Ivan Ramos de la Torre; contacto `ivan.ramos@edu.uag.mx` | Acceso nominal institucional, MFA y ejercicio operativo verificable; el correo de contacto no prueba titularidad de cuenta AWS |
+| Suplente | **Juan Marco Gosselin Gamboa; aceptación del rol reportada** | Ya no queda pendiente su designación/aceptación. Registrar el ejercicio de continuidad y la evidencia operativa correspondiente, sin anticipar un simulacro realizado |
+| Cuenta AWS y continuidad | **Cuenta perteneciente a UAG, según información reportada**. Administra Ivan. **Ivan y Juan Marco cuentan con usuarios propios y MFA, según confirmación recibida. UAG puede recuperar la cuenta** | No se ha consultado AWS ni probado recuperación. Identificar por canal del equipo el contacto/procedimiento de recuperación UAG y conservar evidencia de acceso/continuidad, sin guardar secretos aquí |
+| Región elegida | **US West (Oregon), `us-west-2`** | Registrar que los recursos y estimación corresponden a esa región; no acredita recursos creados. Código contrastado con [regiones oficiales AWS](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html) |
+| Presupuesto de demo | **0: sin presupuesto asignado para gasto de la demo** | No autoriza gasto AWS ni supone que una cuenta existente, créditos o capa gratuita cubran recursos. Ajustar el entorno de demo a ausencia de gasto nuevo |
+| Entorno y responsable de demo | **Laptop personal de Ivan Ramos de la Torre; API y PostgreSQL locales**, con datos ficticios. **Ivan preparará y probará el entorno** | Arranque y conexión de clientes pendientes de ejecución por Ivan. No requiere desplegar EC2/S3 pagados ni modifica la arquitectura prevista del servicio futuro |
+| Alcance de presentación | **Todo lo que esté resuelto y funcional al preparar la demo** | Ivan registrará la lista real de funcionalidades y su resultado de prueba antes de presentar. No se promete que toda la versión del SRS esté implementada ni se etiqueta como funcional un flujo incompleto |
+| Financiamiento posterior | **Previsto de origen gubernamental si el proyecto resulta seleccionado**; nivel estatal/federal u otro, dependencia, monto, otorgamiento, fechas y condiciones **por confirmar** | No registrar fondos como concedidos. Exigir constancia de asignación y presupuesto/moneda/impuestos/periodo/autorizador antes de comprometer servicios pagados |
+| Capacidad inicial | **Pendiente de dimensionar y medir**. Perfil EC2 futuro: [Gunicorn gthread, ensayo propuesto 2 procesos × 2 threads](REQUERIMIENTOS.md#threads-api-ec2) | Conservar EC2/Compose/PostgreSQL y S3 para despliegue previsto; medir RNF-05/06 y recursos compartidos antes de aceptar capacidad. La demo sin presupuesto no acredita este despliegue |
+| Alertas de gasto y operación | Para demo, vigilar ausencia de cargos y facturación pendiente si hay recursos existentes, **sin asumir una configuración ya hecha**. Plan 50/80/100% para un presupuesto futuro positivo autorizado | Principal y suplente reciben y comprueban alertas cuando corresponda. Con presupuesto 0 no usar 0/0/0 como umbrales útiles ni considerar una alerta un bloqueo de facturación |
+| Hito académico/demo | **Entrega/presentación confirmada: 3 de diciembre de 2026**, con datos ficticios | El 27/11 queda como referencia anterior. La fecha confirmada de demo no equivale a fecha comercial o aprobación de funciones aún no probadas |
+| Calendario de entrega comercial | **Pendiente de estimar con el equipo** | Disponibilidad, estimaciones y dependencias de desarrollo/QA/operación; fecha y responsables realmente aceptados, sin deducirlos del hito académico |
+
+**Preparación asignada.** Ivan preparará y probará su laptop con API/PostgreSQL locales, datos ficticios y sin gasto nuevo, para presentar el 03/12/2026 todo lo resuelto y funcional. Antes de presentar registrará versión, funciones realmente disponibles, pasos de demostración y resultados; una función sin comprobar no se anuncia como completada. Ejecutar API/DB localmente no acredita S3, verificación externa o despliegue EC2 con gthread. La aceptación de Juan Marco y los usuarios propios/MFA de ambos ya están reportados; contacto/procedimiento de recuperación UAG y ensayo de continuidad siguen para la verificación operativa. Oregon, configuración EC2, financiación y calendario comercial se conservan como etapa posterior.
+
+La evidencia G-01 debe vincular versión revisada, responsables reales, decisiones de presupuesto/cuenta, calendario aceptado y fecha efectiva de aprobación. Las casillas del issue no se dan por cumplidas con este cuadro parcial. No se inventan suplente, firmas, autorizaciones, costos, disponibilidad o fecha de producción. Las propuestas de una guía privada de despliegue no sustituyen estas decisiones.
+
+<a id="propuesta-operacion-doc008"></a>
+
+#### 13.3.1 Propuesta concreta de ensayo y presupuesto
+
+**Plan económico de referencia para una etapa posterior; no es el presupuesto de la demo.** La demo tiene presupuesto **0**. El escenario pagado de ensayo continuo pequeño en Oregon conserva una estimación de 26.73 USD/mes y una propuesta previa de discusión de **35 USD por mes calendario antes de impuestos**, con margen modelado de 8.27 USD. La financiación gubernamental está condicionada a selección y no está acreditada como otorgada. Los recursos/volúmenes siguientes permanecen como hipótesis: no crear, ampliar o mantener recursos pagados basándose en esta estimación. Importe con impuestos, moneda de pago/conversión, periodo autorizado, entidad que financia y autorizador siguen pendientes para esa etapa.
+
+| Componente de ensayo | Hipótesis de cálculo/preparación | Condición de aceptación o decisión |
+|---|---|---|
+| Cómputo | Escenario posterior: una EC2 Linux x86 t3.small, 2 vCPU/2 GiB; 730 horas como promedio mensual | API/Gunicorn y PostgreSQL separados; [gthread con perfil propuesto 2×2](REQUERIMIENTOS.md#threads-api-ec2), sujeto a memoria/CPU/conexiones y RNF. Modo/créditos CPU y versiones por registrar; sin autorización de contratar para la demo |
+| Disco y red | 40 GB gp3 con rendimiento base y una IPv4 pública retenida | PostgreSQL sin puerto público, volumen persistente, accesos de operación restringidos; ampliar disco/rendimiento exige recalcular |
+| S3 | 5 GB medios de evidencias/versiones y 42 GB de respaldos en retención completa | Hipótesis: 35 respaldos diarios de 1 GB + 35 días de 0.20 GB WAL/día. Conservar respaldo diario, WAL externo y rotación de 35 días del SRS; medir tamaños reales |
+| Consumo pequeño | 6000 solicitudes S3 PUT/COPY/POST/LIST, 20000 GET/otras y 10 GB facturables de salida a internet | Sin depender de créditos/promociones; franquicias elegibles pueden reducir la factura. No son límites implementados |
+| Observabilidad | Cuatro series personalizadas, cuatro alarmas estándar, 1 GB de logs ingeridos y 1 GB medio almacenado; SNS con 1000 solicitudes/100 notificaciones email | Previsión económica, no cobertura completa de OPS-006. Destinatarios y recepción por verificar al implementar |
+| DNS/alojamiento del portal | Hipótesis económica opcional: una zona Route 53 y 100000 consultas estándar; sin servicio separado de portal en el cálculo | Alojamiento/DNS aún por decidir. Esta estimación no aprueba alojar el portal ni incluye dominio anual |
+
+**Alternativas con las mismas hipótesis restantes:** laboratorio t3.small de 176 horas/mes (8 horas × 22 días), **15.20 USD/mes**; ensayo continuo t3.medium de 4 GiB, **41.91 USD/mes**. El laboratorio conserva disco, S3 e IPv4 retenida todo el mes y no ofrece servicio 24/7. La alternativa de más memoria requiere recalcular el presupuesto; ninguna demuestra los RNF por estar cotizada.
+
+**Referencia económica del 18/11/2026, incorporada para decidir, sin consulta de cuenta privada:** t3.small Linux On-Demand de Oregon 0.0208 USD/h; t3.medium 0.0416 USD/h; gp3 0.08 USD/GB-mes. Fuentes: [catálogo regional EC2/EBS](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/us-west-2/index.csv), [S3](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/us-west-2/index.csv), [CloudWatch](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/current/us-west-2/index.csv), [transferencia](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSDataTransfer/current/us-west-2/index.csv), [SNS](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSNS/current/us-west-2/index.csv), [IPv4](https://aws.amazon.com/vpc/pricing/) y [Route 53](https://aws.amazon.com/route53/pricing/). Los enlaces `current` pueden cambiar; estos importes corresponden al corte indicado y se recotizan antes de autorizar gasto.
+
+| Alternativa por decidir | Costo modelado mensual antes de impuestos | Diferencia de uso |
+|---|---:|---|
+| Laboratorio t3.small 176 h (8 h × 22 días) | 15.20 USD | Mantiene disco, S3 e IPv4 todo el mes y los demás consumos del modelo; solo laboratorio por horario. No cumple servicio 24/7 del RNF-06 |
+| Ensayo continuo t3.small 730 h | 26.73 USD | Opción propuesta para medir un ensayo pequeño; referencia de presupuesto 35 USD, sin aprobar |
+| Ensayo continuo t3.medium 730 h | 41.91 USD | 4 GiB y las mismas dos vCPU; alternativa si falta memoria. Requiere elección y otro presupuesto; referencia de discusión 50 USD, sin aprobar |
+
+El total pequeño exacto antes de redondear es 26.7255 USD con las hipótesis de la tabla. 730 horas es un promedio; un mes de 31 días tiene 744. Quedan fuera impuestos/conversión/cargos bancarios, dominio, servicios de correo/OTP/SMS del producto, recursos de restauración adicionales, soporte de pago y servicios extra. T3 Unlimited puede generar cargos por CPU excedente; el modelo supone cero excedente. Tampoco se incluyen RDS, NAT Gateway, balanceador o Kubernetes, que no forman parte de esta propuesta. Los objetivos de 50 ranchos, 100 sesiones, rendimiento y RPO/RTO del SRS requieren comprobación; no los acredita el costo.
+
+#### 13.3.2 Accesos, continuidad y alertas por documentar
+
+La ficha de cuenta deberá contener identificador/titular institucional en el medio restringido del equipo, responsable administrativo y de facturación, principal y suplente con acceso nominal, alcance de privilegios, método de recuperación y referencia al lugar seguro de los secretos. Este documento solo registra la ubicación/función y el estado de comprobación; no almacena contraseñas, llaves, códigos MFA, códigos de recuperación o datos de tarjeta. El correo de contacto no acredita propiedad de la cuenta ni continuidad institucional.
+
+**Demo con presupuesto 0:** API/PostgreSQL se ejecutarán en la laptop personal de Ivan, quien preparará y probará equipo, conexiones y funciones antes de la presentación confirmada del 03/12/2026. No se han ejecutado esas pruebas por completar el documento. No se ha autorizado desplegar o mantener infraestructura pagada. Si existen recursos AWS, Ivan y Juan Marco revisan inventario/facturación/cargos antes de decidir utilizarlos; esta documentación no los ha consultado ni afirma que estén cubiertos. La cuenta UAG y MFA se han reportado, sin inspección técnica. No se exige despliegue pagado ni se ordena apagar o borrar recursos existentes.
+
+**Plan de alertas para presupuesto futuro positivo:** periodo mensual y alcance de recursos del proyecto, con costo real al 50/80/100% del importe que efectivamente se apruebe. **Solo como ejemplo de la propuesta anterior de 35 USD**, umbrales 17.50 / 28.00 / 35.00 USD. No aplican como presupuesto actual de demo. Registrar impuestos/créditos y base de medición; no comparar bases distintas. Destinatarios: Ivan y Juan Marco, con canales y recepción pendientes de confirmar.
+
+| Umbral propuesto | Respuesta operativa que debe acordarse |
+|---|---|
+| 50% | Principal revisa recursos, consumos y previsión del mes; registra desviaciones |
+| 80% | Principal avisa al autorizador de gasto y al suplente; propone ajuste de ensayo o ampliación para decisión explícita |
+| 100% o previsión de excedente | Escalar al autorizador y decidir continuidad/reducción del ensayo. No borrar datos ni apagar silenciosamente el servicio para aparentar un tope |
+
+DOC-008 documenta responsables, alcance, decisiones y evidencias de recepción. **OPS-001** implementa accesos nominales/MFA y presupuesto/alertas cuando exista autorización; **OPS-006** implementa y comprueba el monitoreo operativo. AWS permite [crear presupuestos y definir destinatarios](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-create.html); su configuración no equivale a aprobación del equipo. No hace falta desplegar API/DB para completar las decisiones de DOC-008, pero el issue exige evidencia real del acceso y suplencia, que no se anticipa con un plan.
+
+<a id="calendario-doc008"></a>
+
+#### 13.3.3 Calendario de coordinación y dependencia de entregas
+
+La **entrega/presentación de demo está confirmada para el 03/12/2026**, con datos ficticios y presupuesto 0, en la laptop de Ivan, quien prepara y prueba. Sustituye la referencia anterior del 27/11. El alcance es lo resuelto y funcional al preparar la demostración. La siguiente secuencia conserva dependencias posteriores, sin inventar duración ni fecha comercial; una fecha firme de demo no acredita ejecución de pruebas ni financiación para AWS.
+
+| Entrega | Entrada necesaria | Función que debe estimar/aceptar | Salida verificable |
+|---|---|---|---|
+| Preparación de la demo | Presupuesto 0, datos ficticios y API/PostgreSQL locales en la laptop personal de Ivan | **Ivan Ramos de la Torre** aporta la laptop y prepara/prueba | Lista y guion de todo lo resuelto y funcional, versión y pruebas registradas antes de la presentación **confirmada del 03/12/2026**. Ejecución pendiente, sin promesa de versión comercial completa |
+| Decisiones DOC-008 | Revisión de esta propuesta, disponibilidad del equipo y titular de cuenta | Producto, titular/autorizador de gasto y principal/suplente | Modalidad de ensayo, presupuesto/base/periodo, configuración, accesos, suplencia y alertas aceptados; G-01 en su alcance |
+| Preparación OPS-001 | Decisiones autorizadas de DOC-008 | Operador principal y suplente designado | Accesos propios/MFA y alertas recibidas, con continuidad y recuperación verificadas |
+| Despliegue de ensayo OPS-002 | OPS-001 y API-004 disponible/validada | Backend y operación | API/DB de ensayo según arquitectura, configuración registrada y arranque comprobado |
+| Respaldo, recuperación y monitoreo | Entradas de OPS-004/005/006 y despliegue de ensayo; portal cuando corresponda | Operación y QA | Copias, restauración y recepción de alarmas comprobadas, con métricas y defectos |
+| Revisión profesional/privacidad | Personas y entidades reales de DOC-006/DOC-007 | Profesional designado y responsables de privacidad/revisión jurídica | Evidencia G-02/G-03 dentro del alcance revisado |
+| Aceptación de servicio DOC-010 | Entregas requeridas, QA y ensayos de campo/carga/recuperación | Producto, representantes, QA y operación | Versión y condiciones G-01 a G-04 aceptadas para el servicio; fecha de puesta en uso realmente acordada |
+
+Para las entregas posteriores se completará **persona real, alcance/versión, esfuerzo estimado, disponibilidad, inicio/fin acordados, dependencias, evidencia y observaciones**. Si falta una predecesora, se revisa la fecha con el equipo; no se deduce un compromiso comercial. La demo confirmada del 03/12 no declara completas las entregas de servicio ni compromete fondos pendientes. Su responsable/equipo/fecha ya están registrados; falta ejecutar su preparación y pruebas, no volver a designarlos.
+
+#### 13.3.4 Ficha de decisión y cierre de DOC-008
+
+Ficha de decisiones: `versión: DOC-008 v1.0 de coordinación de demo`; `estado documental: CERRADO PARA PREPARACIÓN DE DEMO`; `principal/administrador: Ivan Ramos de la Torre`; `suplente: Juan Marco Gosselin Gamboa, aceptación reportada`; `accesos: usuarios propios y MFA de ambos reportados`; `cuenta: UAG, recuperación por UAG reportada`; `contacto/procedimiento y prueba de continuidad: PENDIENTES OPERATIVOS`; `entorno demo: laptop personal de Ivan con API/PostgreSQL locales`; `prepara/prueba: Ivan`; `alcance: todo lo resuelto y funcional, listado real al preparar`; `presupuesto demo: 0`; `presentación: 03/12/2026 CONFIRMADA`; `ejecución de pruebas: PENDIENTE`; `región EC2 futura: Oregon/us-west-2`; `financiación/autorización/calendario comercial: PENDIENTES DE ETAPA POSTERIOR`; `evidencia G-01 integral: NO OBTENIDA`.
+
+**Cierre documental de coordinación de demo registrado el 19/11/2026.** Las decisiones de equipo, responsable, presupuesto, fecha y alcance quedan completas para preparar la presentación. La aceptación integral del [issue #24](https://github.com/OviApp-UAG/OviDocs/issues/24) y G-01 de servicio conserva sus criterios de acceso/continuidad, presupuesto/capacidad/alertas y calendario/evidencias; no se marcan cumplidos por cerrar esta preparación. No se adjuntan secretos ni se declara gasto aprobado, financiamiento concedido o pruebas realizadas.
+
+<a id="coordinacion-doc007"></a>
+
+### 13.4 DOC-007 — Coordinación de privacidad y evidencia G-03
+
+**Corte:** 19 de noviembre de 2026. **Tarea:** [OviDocs #26](https://github.com/OviApp-UAG/OviDocs/issues/26). **Versión de preparación:** v1.0 documental, con [borradores de avisos](REGLAS_DE_NEGOCIO.md#avisos-doc007) y [fichas de plazos](REGLAS_DE_NEGOCIO.md#revision-plazos-doc007). **Estado documental: cerrado con pendientes institucionales explícitos.** Se conserva la participación prevista del **Gobierno del Estado de Jalisco y asociaciones de ranchos ovinos**; dependencia, asociaciones concretas, roles legales, domicilios, contactos y revisión jurídica quedan **por definir**. No se requiere resolverlos para finalizar esta preparación documental; sí antes del tratamiento real y aprobación G-03, que permanece pendiente. No acredita convenio, aviso aprobado ni uso real autorizado.
+
+| Decisión o evidencia | Situación | Qué se necesita para resolverla |
+|---|---|---|
+| Entidades participantes previstas y responsables por tratamiento | **Gobierno del Estado de Jalisco junto con asociaciones de ranchos ovinos**, según definición de coordinación | Falta identificar dependencia y asociaciones concretas, nombres legales/domicilios/representación y quién decide cada tratamiento. La participación prevista no acredita convenio ni designa una única figura legal para todos |
+| Régimen y bases de tratamiento/compartición | **Revisión por tratamiento pendiente**, considerando la participación pública estatal y de asociaciones | Revisar régimen de sujetos obligados, disposiciones de Jalisco y, cuando corresponda, particulares/encargos. No extender automáticamente el mismo régimen, plazo o aviso a todas las entidades |
+| Responsable de atención y correo/canales de privacidad | **Por definir** | Persona o función designada, canal seguro, recepción probada y atención aun sin cuenta activa. El correo de DOC-008 es solo contacto operativo |
+| Persona competente para revisión jurídica | **Por definir** | Identificación, aceptación de la revisión y dictamen/observaciones sobre una versión concreta |
+| Avisos y presentación en los flujos reales | **Pendiente de revisión y aprobación** | Textos completos con datos reales del responsable, canales, versiones y constancia de presentación/decisiones correspondientes; sin campos pendientes en lo publicado |
+| Archivo institucional, invitaciones y expedientes de derechos | **Plazos específicos por definir/revisar** | Finalidad, justificación de conservación, acceso, vencimiento y disposición. Los plazos de producto ya definidos en §7.1 no se dan por validados jurídicamente |
+| Encargos, receptores y tratamiento fuera de México | **Pendiente de identificar y revisar** | Acuerdos reales y delimitación de campos/finalidades; revisar AWS/Oregon y los proveedores efectivamente elegidos, sin inferir autorización por región |
+| Supresión/disociación y restauración sin reexposición | **Procedimiento propuesto; sin ensayos** | Implementación y evidencia con registros sintéticos, incluyendo versiones S3, paquetes de descarga, permisos y decisiones posteriores al punto de respaldo |
+| Aprobación G-03 | **No obtenida** | Responsable real, función, fecha, versión, alcance y documento de aprobación/observaciones resueltas, con enlace a evidencia accesible al equipo autorizado |
+
+Los borradores y fichas resuelven la preparación del texto, no la identidad o aprobación que falta. Para cada flujo —cuenta/invitación, rancho, afiliación, profesional invitado, finanzas, publicación y proveedor— completar: entidad que decide, destinatario real, campos, finalidad/base revisada, instrumento o decisión, plazo/disposición y responsable/canal. El flujo sin resolver no se habilita con datos reales por figurar en este inventario.
+
+**Revisión preparada para A-03/A-23 y apoyo a A-30.** Son variantes de los escenarios existentes, no nuevos resultados aprobados. Utilizar los actores/ranchos y contactos ficticios de [DOC-004](#datos-prueba-doc004), sin datos personales reales:
+
+| Escenario | Preparación y acción | Resultado que debe comprobarse |
+|---|---|---|
+| A-03 — aislamiento por ámbito/campo | Trabajador de A intenta B, finanzas sin permiso, cambios históricos, adjuntos y exportación; repetir con enlaces/identificadores directos | No devuelve contenido ajeno ni permite ampliar privilegios; bitácoras y errores no filtran contactos o secretos |
+| A-23 — retiro y cola previa | Preparar capturas confiables antes/después de la revocación y un dispositivo sin red; reconectar y consultar paquetes antiguos | Oculta copia al detectar retiro, solo recibe anteriores válidas por entrega restringida y conserva pendientes cifrados hasta acuse; después purga. No promete borrado remoto instantáneo |
+| A-03/A-23 — desafiliación y archivo | A sale de la asociación y después crea/corrige hechos; técnico consulta por API, historial y exportación | Sin hechos nuevos ni versiones posteriores a la salida; solo expediente congelado permitido, por la finalidad y plazo revisados. No recuperar acceso vivo por usar un enlace antiguo |
+| A-03 — solicitud de datos | Simular solicitud de un titular ficticio y otra de persona no acreditada; localizar datos en cuenta, autoría y adjuntos | Acuse/seguimiento y revisión por rol designado, entrega sin datos ajenos y protección frente a suplantación; no exigir una cuenta activa como único canal |
+| A-03/A-30 — disposición y recuperación | Resolver supresión/disociación sintética, conservar decisión y restaurar una copia anterior en ensayo aislado; reconciliar antes de abrir acceso | No reaparecen contactos retirados, versiones de objetos o permisos revocados. Se conservan los hechos permitidos con mínima autoría necesaria y se comprueban destinatarios/descargas afectados |
+
+La evidencia de cada ensayo debe indicar versión, entorno, actor/ámbito, datos sintéticos, acción, esperado/observado, fecha, responsable y defectos. Un ensayo técnico correcto no sustituye la revisión jurídica; un aviso revisado no acredita aislamiento o borrado implementados. **Todos los ensayos anteriores siguen pendientes de ejecución.**
+
+**Condición para uso real, posterior al cierre documental:** resolver designaciones/flujos con las entidades reales; revisar textos, plazos y acuerdos; obtener aprobación con evidencia; ejecutar controles y resolver hallazgos. No se envían solicitudes a terceros ni se simula aprobación jurídica. La preparación documental se da por finalizada con esos pendientes conservados; la demo utiliza información ficticia y G-03 permanece pendiente.
+
+#### 13.4.1 Ficha de revisión y cierre de DOC-007
+
+Ficha de cierre documental: `versión revisada: DOC-007 v1.0 documental / borradores de avisos v0.1`; `estado documental: CERRADO CON PENDIENTES INSTITUCIONALES`; `participación prevista: Gobierno del Estado de Jalisco y asociaciones de ranchos ovinos`; `dependencia/asociaciones concretas, nombres legales/domicilios y roles: POR DEFINIR`; `régimen y bases por flujo: PENDIENTES DE REVISIÓN`; `persona/función y canal de atención: POR DEFINIR`; `revisor jurídico y función: POR DEFINIR`; `avisos/URL/vigencia: BORRADOR NO PUBLICADO`; `plazos/acuerdos/destinatarios: PENDIENTES PARA USO REAL`; `aprobación/fecha/evidencia G-03: NO OBTENIDA`.
+
+**Cierre de preparación documental registrado el 19/11/2026**, con los campos institucionales por definir. La aceptación integral del [issue #26](https://github.com/OviApp-UAG/OviDocs/issues/26) conserva sus criterios de identificación real, revisión y aprobación jurídica/canales verificables; no se marcan cumplidos por este cierre documental. Los ensayos se vinculan además a G-04, sin sustituir evidencia jurídica por software ni atribuir pruebas realizadas a los borradores.

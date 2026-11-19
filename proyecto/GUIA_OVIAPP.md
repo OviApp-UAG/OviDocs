@@ -14,7 +14,7 @@ Productores y asociaciones necesitan reunir la información que hoy distribuyen 
 
 La versión definida incluye cuentas, ranchos independientes y afiliación, invitaciones/permisos, ficha e inventario, nacimientos/correcciones, sanidad y destete, nutrición, indicadores, finanzas, Excel, bajas, ventas, transferencias y publicación básica de ofertas. Se conservan RF-01 a RF-20 y el adicional RF-21. QR queda fuera de esta versión; pagos electrónicos, subastas, emisión fiscal, certificación gubernamental e integración directa con SINIIGA no se incluyen.
 
-El 27 de noviembre de 2026 es el hito de demostración académica para la UAG, con asociación inventada y datos de prueba. No es una afirmación de que la versión completa estará implementada o liberada ese día. La fecha operativa se fija con estimación y aceptación reales. La preparación para uso institucional requiere las evidencias de la sección 5.
+La demo académica para la UAG está **confirmada para el 3 de diciembre de 2026**, con asociación inventada y datos de prueba; sustituye la referencia previa del 27/11. Su presupuesto es **0** y se ejecutará con **API/PostgreSQL locales en la laptop personal de Ivan**, quien prepara y prueba; mostrará **todo lo resuelto y funcional** al preparar la presentación, con lista real y resultados por registrar. La arquitectura AWS posterior se conserva sin gasto autorizado para la demo. Un posible financiamiento gubernamental depende de selección; entidad, monto y otorgamiento siguen por confirmar. La fecha comercial requiere aceptación real. Véanse [DOC-008](../requerimientos/ACEPTACION.md#operacion-doc008) y las evidencias de la sección 5.
 
 ## 2. Personas, cuentas y ámbitos
 
@@ -159,6 +159,8 @@ El diagrama describe diseño previsto, no infraestructura desplegada. API y DB c
 
 PostgreSQL conserva hechos, relaciones, versiones y referencias de evidencia; S3 conserva objetos; SQLite mantiene descargas y colas móviles. La PWA no incorpora escritura offline. Las políticas de reserva, duplicados, permisos históricos, tiempos y reintentos son requisitos del SRS, no consecuencias automáticas de usar estas tecnologías.
 
+La [ejecución concurrente de la API en EC2](../requerimientos/REQUERIMIENTOS.md#threads-api-ec2) utiliza Gunicorn WSGI con `gthread`. OPS-002 prepara la configuración versionada de procesos/threads en OviAPI y la activa en el despliegue; backend comprueba permisos e integridad concurrentes mediante API-004 y sus tareas de dominio. OPS-006/OPS-010 miden recursos y capacidad. El perfil inicial y criterios se mantienen en el SRS; no representan una configuración desplegada. Los threads son de atención HTTP, no un sistema de trabajos durables en segundo plano.
+
 La región, tamaño de instancia, versiones concretas y alojamiento/entrada HTTPS del portal se registrarán en la documentación de despliegue. No son decisiones arquitectónicas nuevas de esta integración ni condiciones ya implementadas. Deben cumplir capacidad, continuidad, privacidad y respaldo del SRS. No se presupone gratuidad de AWS o autorización de gasto.
 
 ### Estructura conceptual de la API
@@ -237,6 +239,10 @@ El SRS integra las definiciones correspondientes a P-01 a P-25. La [matriz de ci
 | G-03 Privacidad | Entidad operadora, responsables, avisos, finalidades, compartición y conservación revisadas |
 | G-04 Pruebas | Implementación y resultados de usuarios, seguridad, carga, restauración y aceptación |
 
+La [preparación de privacidad DOC-007](../requerimientos/REGLAS_DE_NEGOCIO.md#privacidad-doc007) está cerrada documentalmente con inventario, [borradores de avisos](../requerimientos/REGLAS_DE_NEGOCIO.md#avisos-doc007), plazos y procedimiento de derechos/restauración. Se prevé participación del **Gobierno del Estado de Jalisco y asociaciones de ranchos ovinos**; dependencia/asociaciones concretas, funciones legales, domicilios, canales y revisión jurídica quedan por definir en [G-03](../requerimientos/ACEPTACION.md#coordinacion-doc007). El cierre documental no acredita convenio ni aprobación; los borradores no se publican como avisos vigentes.
+
+La [coordinación documental DOC-008](../requerimientos/ACEPTACION.md#operacion-doc008) queda cerrada para preparar la demo del **03/12/2026 confirmado**, en la laptop de Ivan, quien prepara y prueba, con presupuesto 0 y alcance de lo resuelto y funcional. Juan Marco aceptó la suplencia; usuarios propios/MFA, cuenta UAG y recuperación por UAG están reportados, con ejercicio/evidencia de continuidad pendiente. La [propuesta pagada](../requerimientos/ACEPTACION.md#propuesta-operacion-doc008) y el [calendario posterior](../requerimientos/ACEPTACION.md#calendario-doc008) requieren financiación/autorización y acuerdos reales; G-01 integral no se acredita con el cierre documental.
+
 El SRS contiene 21 identificadores RF, con RF-12 excluido de esta versión, 10 RNF y 30 escenarios A-01 a A-30. Especificar un objetivo no acredita haberlo alcanzado. Los responsables, firmas o resultados se incorporan cuando exista evidencia; no se simulan.
 
 ## 6. Lectura y mantenimiento de los documentos
@@ -286,5 +292,7 @@ Las fuentes externas de ingeniería, privacidad y dominio se documentan en las r
 | RNF, soporte y recuperación | [SRS §10](../requerimientos/REQUERIMIENTOS.md#calidad) |
 | Aceptación y trazabilidad RF/RNF | [SRS §11](../requerimientos/ACEPTACION.md#aceptacion) |
 | Datos sintéticos, ámbitos y escenarios compartidos | [DOC-004 §11.4](../requerimientos/ACEPTACION.md#datos-prueba-doc004); preparación documental, sin pruebas de aplicación acreditadas |
+| Plantilla XLSX v1 y libros de prueba | [DOC-005 §9.4](../requerimientos/REGLAS_DE_NEGOCIO.md#plantilla-doc005); archivos propios y resultados esperados, con integración pendiente |
+| Operador, suplencia, presupuesto y calendario | [DOC-008 §13.3](../requerimientos/ACEPTACION.md#operacion-doc008); coordinación documental de demo cerrada: 03/12/2026 confirmado, laptop de Ivan, él prepara/prueba y muestra lo funcional, presupuesto 0. Ejecución, continuidad y condiciones de servicio posterior pendientes |
 | Oferta comercial | [SRS §12](../requerimientos/REGLAS_DE_NEGOCIO.md#comercial) |
 | Cierre y condiciones de liberación | [SRS §13](../requerimientos/ACEPTACION.md#cierre) |
