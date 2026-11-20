@@ -19,6 +19,7 @@ Documentación de ingeniería de software de **OviApp**, también denominado Agr
 | [AgroTech Resumen.pdf](fuentes/AgroTech%20Resumen.pdf) | Fuente documental del levantamiento original |
 | [Resumen Reunion.pdf](fuentes/Resumen%20Reunion.pdf) | Reunión de levantamiento del 10 de noviembre de 2026 |
 | [Proyección de producción ovina F-11](fuentes/Proyeccion_Produccion_Ovinos.xlsx) | Libro fuente de escenarios y registro agregado; cotejo en SRS §9.3, sin modificar el original |
+| [Generalidades de la aplicación de gestión ovina F-12](fuentes/Generalidades_app_gestion_ovina_completado.docx) | Organizaciones, condiciones de campo y [propuestas pendientes de validación](requerimientos/REQUERIMIENTOS.md#propuestas-f12) |
 
 Para conocer el proyecto, comienza por la guía. Para implementar o comprobar una función, utiliza su ficha RF y las reglas vinculadas del SRS. El SRS se organiza en cinco documentos temáticos con una sola definición por tema. Se conservan los números de sección y todos los identificadores; el [mapa del SRS](requerimientos/REQUERIMIENTOS.md#mapa-del-srs) permite localizar las referencias numéricas. La guía resume el proyecto y las fuentes conservan su origen documental.
 
@@ -75,7 +76,8 @@ OviDocs/
     ├── AgroTech Resumen.pdf
     ├── Resumen Reunion.pdf
     ├── DEFINICION_PRODUCTO_2026-11-15.md
-    └── Proyeccion_Produccion_Ovinos.xlsx
+    ├── Proyeccion_Produccion_Ovinos.xlsx
+    └── Generalidades_app_gestion_ovina_completado.docx
 ```
 
 Cada documento temático conserva su parte normativa del SRS; la guía conserva contexto y arquitectura; las fuentes conservan el origen documental. No se mantienen cuestionarios paralelos como especificaciones vigentes. La estructura conceptual de módulos de API se consulta en la [guía](proyecto/GUIA_OVIAPP.md#estructura-conceptual-de-la-api).

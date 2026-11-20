@@ -200,6 +200,20 @@ También se incluyen bajas por sacrificio y extravío, transferencias entre ranc
 
 La compatibilidad exacta con hojas históricas no recibidas no se promete: la primera versión utiliza una plantilla propia explícita. La información veterinaria externa se integra mediante perfiles y referencias verificables, no mediante valores inventados.
 
+<a id="propuestas-f12"></a>
+
+#### 1.2.1 Propuestas de F-12 pendientes de validación
+
+F-12 recoge áreas de interés del levantamiento. Su incorporación al alcance requiere acordar la necesidad y la prioridad con los productores y obtener la validación profesional o institucional donde corresponda.
+
+| Propuesta | Decisión pendiente | Referencia vigente y seguimiento |
+|---|---|---|
+| Consumo real y conversión alimenticia | Precisar la unidad y la base de medición, si se registra por animal, lote o corral y si un lote de engorda necesita identidad e historial al cambiar de corral. Validar cómo se relacionan consumo y ganancia de peso en el mismo periodo y conjunto. | RF-08, RF-09 y RF-10. [Issue #43](https://github.com/OviApp-UAG/OviDocs/issues/43) |
+| Reportes regionales | Acordar indicadores agregados de varios ranchos, con qué finalidad los consultaría cada asociación y, en su caso, SADER Jalisco, y cómo se registra y retira la autorización de cada productor. Revisar el alcance de compartición en G-03. | RF-03, RF-10 y RF-16. [Issue #44](https://github.com/OviApp-UAG/OviDocs/issues/44) |
+| Datos de venta y sacrificio | Validar tipo de venta (abasto o pie de cría), peso de venta, precio por kg y peso al sacrificio. Acordar si se capturan por animal o lote y en qué casos. | RF-05 y RF-18. [Salidas](REGLAS_DE_NEGOCIO.md#movimientos) y [API-046](https://github.com/OviApp-UAG/OviAPI/issues/60) |
+| Duración de un tratamiento | Validar inicio y fin efectivo del tratamiento, cómo se vinculan las aplicaciones y cómo se distingue su finalización del periodo de retiro. | RF-08. [Reglas sanitarias](REGLAS_DE_NEGOCIO.md#sanidad) |
+| Raza Pelifolk | Revisar con el responsable del catálogo y el asesor veterinario su incorporación como opción explícita del catálogo de razas. | RF-05 y RF-20. [Ficha e identificación](REGLAS_DE_NEGOCIO.md#datos) |
+
 ### 1.3 Arquitectura que se conserva
 
 Dos clientes consumen una única API REST sobre HTTPS:
@@ -711,9 +725,10 @@ Las referencias de proyecto disponibles son las fuentes documentales originales 
 | F-06 | [Resumen Reunion.pdf](../fuentes/Resumen%20Reunion.pdf): reunión de levantamiento del 10 de noviembre de 2026 |
 | F-10 | [Definición de producto, corte 2026-11-15](../fuentes/DEFINICION_PRODUCTO_2026-11-15.md): reglas, alcance ampliado, objetivos y ejemplos de cálculo integrados en este SRS |
 | F-11 | [Proyeccion_Produccion_Ovinos.xlsx](../fuentes/Proyeccion_Produccion_Ovinos.xlsx): fuente de proyección agregada por ciclos y registro demostrativo; recibida y revisada el 17 de noviembre de 2026. Cotejo y diferencias en 9.3; no reemplaza F-10 ni acredita Sábana individual o validación profesional |
+| F-12 | [Generalidades de la aplicación de gestión ovina](../fuentes/Generalidades_app_gestion_ovina_completado.docx). Describe las organizaciones del levantamiento, el contexto de campo y las [propuestas pendientes de validación](#propuestas-f12). |
 | Referencia de contexto | [Guía de OviApp](../proyecto/GUIA_OVIAPP.md): lectura del proyecto y arquitectura conservada; no sustituye los requisitos verificables |
 
-F-02 y F-06 son fuentes de levantamiento; F-10 documenta la definición vigente de producto. Sus referencias no equivalen a firmas de aprobación o validación profesional. Los antiguos identificadores de notas sin un documento disponible no se utilizan como evidencia.
+F-02, F-06 y F-12 son fuentes de levantamiento. F-10 documenta la definición vigente de producto. Sus referencias no equivalen a firmas de aprobación o validación profesional. Los antiguos identificadores de notas sin un documento disponible no se utilizan como evidencia.
 
 ### 14.2 Fuentes externas
 

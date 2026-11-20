@@ -1,6 +1,6 @@
 # OviApp — Guía del proyecto
 
-**Versión:** 1.0 · **Actualizada:** 15 de noviembre de 2026.
+**Versión:** 1.0 · **Actualizada:** 19 de noviembre de 2026.
 
 **Actualización de contratos API:** 17 de noviembre de 2026; véase [DOC-002](../arquitectura/CONTRATOS_API.md#contratos-api).
 
@@ -15,6 +15,12 @@ Productores y asociaciones necesitan reunir la información que hoy distribuyen 
 La versión definida incluye cuentas, ranchos independientes y afiliación, invitaciones/permisos, ficha e inventario, nacimientos/correcciones, sanidad y destete, nutrición, indicadores, finanzas, Excel, bajas, ventas, transferencias y publicación básica de ofertas. Se conservan RF-01 a RF-20 y el adicional RF-21. QR queda fuera de esta versión; pagos electrónicos, subastas, emisión fiscal, certificación gubernamental e integración directa con SINIIGA no se incluyen.
 
 La demo académica para la UAG está **confirmada para el 3 de diciembre de 2026**, con asociación inventada y datos de prueba; sustituye la referencia previa del 27/11. Su presupuesto es **0** y se ejecutará con **API/PostgreSQL locales en la laptop personal de Ivan**, quien prepara y prueba; mostrará **todo lo resuelto y funcional** al preparar la presentación, con lista real y resultados por registrar. La arquitectura AWS posterior se conserva sin gasto autorizado para la demo. Un posible financiamiento gubernamental depende de selección; entidad, monto y otorgamiento siguen por confirmar. La fecha comercial requiere aceptación real. Véanse [DOC-008](../requerimientos/ACEPTACION.md#operacion-doc008) y las evidencias de la sección 5.
+
+### Organizaciones y condiciones de campo
+
+El [levantamiento F-12](../fuentes/Generalidades_app_gestion_ovina_completado.docx) identifica a la Asociación Ganadera Local de Ovinocultores de Tlaquepaque (AGLOT) como posible enlace con productores y ranchos para un piloto. La Asociación Mexicana de Criadores de Ovinos Pelifolk de Registro, A.C. aporta experiencia en registros productivos, reproductivos y genealógicos. La Secretaría de Agricultura y Desarrollo Rural de Jalisco (SADER Jalisco) se describe como vínculo entre las asociaciones y la UAG. La fuente reporta alrededor de 150 productores asociados entre las dos asociaciones y 3 750 ranchos ovinos en el padrón estatal. Quedan por confirmar los participantes y ranchos de un piloto.
+
+El levantamiento describe captura en papel, con uso ocasional de Excel o WhatsApp, y señal intermitente o nula en potreros y corrales alejados. Para las pruebas en campo se consideran teléfonos Android de gama media o baja, pantallas de captura con botones grandes, pocos pasos y vocabulario de los productores, además de pérdida y recuperación de conexión en los flujos de captura. La encuesta para confirmar qué equipos usan los productores queda pendiente. Los criterios de aceptación aplicables se consultan en [SRS §10](../requerimientos/REQUERIMIENTOS.md#calidad).
 
 ## 2. Personas, cuentas y ámbitos
 
@@ -239,7 +245,7 @@ El SRS integra las definiciones correspondientes a P-01 a P-25. La [matriz de ci
 | G-03 Privacidad | Entidad operadora, responsables, avisos, finalidades, compartición y conservación revisadas |
 | G-04 Pruebas | Implementación y resultados de usuarios, seguridad, carga, restauración y aceptación |
 
-La [preparación de privacidad DOC-007](../requerimientos/REGLAS_DE_NEGOCIO.md#privacidad-doc007) está cerrada documentalmente con inventario, [borradores de avisos](../requerimientos/REGLAS_DE_NEGOCIO.md#avisos-doc007), plazos y procedimiento de derechos/restauración. Se prevé participación del **Gobierno del Estado de Jalisco y asociaciones de ranchos ovinos**; dependencia/asociaciones concretas, funciones legales, domicilios, canales y revisión jurídica quedan por definir en [G-03](../requerimientos/ACEPTACION.md#coordinacion-doc007). El cierre documental no acredita convenio ni aprobación; los borradores no se publican como avisos vigentes.
+La [preparación de privacidad DOC-007](../requerimientos/REGLAS_DE_NEGOCIO.md#privacidad-doc007) está cerrada documentalmente con inventario, [borradores de avisos](../requerimientos/REGLAS_DE_NEGOCIO.md#avisos-doc007), plazos y procedimiento de derechos/restauración. F-12 identifica a SADER Jalisco, AGLOT y la asociación Pelifolk como participantes del levantamiento. La entidad operadora, las funciones legales de las organizaciones, los domicilios, canales y la revisión jurídica quedan por definir en [G-03](../requerimientos/ACEPTACION.md#coordinacion-doc007). Los convenios y la aprobación de los avisos siguen pendientes.
 
 La [coordinación documental DOC-008](../requerimientos/ACEPTACION.md#operacion-doc008) queda cerrada para preparar la demo del **03/12/2026 confirmado**, en la laptop de Ivan, quien prepara y prueba, con presupuesto 0 y alcance de lo resuelto y funcional. Juan Marco aceptó la suplencia; usuarios propios/MFA, cuenta UAG y recuperación por UAG están reportados, con ejercicio/evidencia de continuidad pendiente. La [propuesta pagada](../requerimientos/ACEPTACION.md#propuesta-operacion-doc008) y el [calendario posterior](../requerimientos/ACEPTACION.md#calendario-doc008) requieren financiación/autorización y acuerdos reales; G-01 integral no se acredita con el cierre documental.
 
@@ -263,8 +269,9 @@ Cambios posteriores registran versión, impacto y aprobación responsable en los
 | F-06 | [Resumen Reunion.pdf](../fuentes/Resumen%20Reunion.pdf): reunión de levantamiento del 10 de noviembre de 2026 |
 | F-10 | [Definición de producto de OviApp, corte 2026-11-15](../fuentes/DEFINICION_PRODUCTO_2026-11-15.md): definición de alcance, reglas, objetivos y ejemplos integrada en el SRS |
 | F-11 | [Proyeccion_Produccion_Ovinos.xlsx](../fuentes/Proyeccion_Produccion_Ovinos.xlsx): escenario determinista de ocho ciclos, alimentación, reemplazos y comparación agregada; valores orientativos y fila de ejemplo. Cotejo de diferencias en SRS §9.3 |
+| F-12 | [Generalidades de la aplicación de gestión ovina](../fuentes/Generalidades_app_gestion_ovina_completado.docx). Organizaciones participantes, condiciones de campo y [propuestas pendientes de validación](../requerimientos/REQUERIMIENTOS.md#propuestas-f12). |
 
-F-02 y F-06 documentan el levantamiento; F-10 documenta la definición posterior de producto. No se atribuyen a los PDF reglas o cálculos que no contienen. Ninguna fuente constituye por sí sola una aprobación formal, validación clínica, certificación o evidencia de software funcionando.
+F-02, F-06 y F-12 documentan el levantamiento. F-10 documenta la definición posterior de producto. Ninguna fuente constituye por sí sola una aprobación formal, validación clínica, certificación o evidencia de software funcionando.
 
 Las fuentes externas de ingeniería, privacidad y dominio se documentan en las referencias del SRS y de F-10; no se confunden con documentos de levantamiento de la asociación.
 
