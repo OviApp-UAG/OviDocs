@@ -10,6 +10,8 @@ Los cinco documentos temáticos forman un único SRS. Se conservan los números 
 
 ## 2. Cuentas, roles, afiliación y permisos
 
+[Casos de uso de cuenta](../diagramas/03_casos_de_uso.md#cuentas-y-acceso), [equipo y permisos](../diagramas/03_casos_de_uso.md#equipo-y-vinculos) y [afiliación](../diagramas/03_casos_de_uso.md#ranchos-y-afiliacion). [Ciclo de la invitación](../diagramas/07_estados.md#estado-invitacion).
+
 ### 2.1 Identidad, registro e invitaciones
 
 Una persona conserva un identificador interno permanente, no visible como dato para memorizar. El teléfono normalizado con código de país permite localizar e invitar, pero no es la identidad permanente ni prueba de propiedad. Se verifican teléfono y correo de recuperación. Cambiar de número no cambia la cuenta; un número reciclado no transfiere accesos.
@@ -94,6 +96,10 @@ Cerrar sesión conserva pendientes cifrados y ligados a su cuenta; otra cuenta n
 
 ## 3. Nacimientos, solicitudes y cierre mensual
 
+[Flujo de parto](../diagramas/04_actividades.md#captura-parto) y [flujo de corrección](../diagramas/04_actividades.md#flujo-correccion).
+
+[Casos de uso de partos](../diagramas/03_casos_de_uso.md#reproduccion-y-partos) y [correcciones](../diagramas/03_casos_de_uso.md#revision-y-economia).
+
 ### 3.1 Datos y guardado del parto
 
 Se selecciona la madre, fecha y hora conocida del parto y cantidad de crías. Se genera una ficha por cría, que se completa una a una. Cantidad inicial de 1 a 10; una cantidad mayor se admite mediante confirmación explícita y motivo, sin presentarla como normal o imposible biológicamente. Cancelar ficha antes del alta elimina ese borrador y reduce el total; si se cancelan todas, no se guarda un parto con cero crías.
@@ -150,6 +156,8 @@ Una foto fallida deja Pendiente de evidencia, mantiene los datos y alerta en la 
 
 ## 4. Operación sin conexión y sincronización
 
+[Casos de uso de operación sin conexión](../diagramas/03_casos_de_uso.md#sincronizacion-y-offline).
+
 ### 4.1 Cobertura exacta
 
 | Operación | Móvil sin red | PWA sin red | Resultado al recuperar red |
@@ -201,6 +209,8 @@ Datos recibidos con foto pendiente no se vuelven a dar de alta al reenviar el ar
 <a id="datos"></a>
 
 ## 5. Ficha, genealogía y estados del animal
+
+[Casos de uso de ficha, inventario e identificación](../diagramas/03_casos_de_uso.md#produccion-y-sanidad).
 
 ### 5.1 Identificadores y datos mínimos
 
@@ -268,6 +278,8 @@ La evaluación reproductiva requiere animal, fecha, veterinario, resultado, obse
 
 ## 6. Sanidad, alimentación y destete
 
+[Casos de uso de manejo y sanidad](../diagramas/03_casos_de_uso.md#manejo-y-sanidad) y [nutrición](../diagramas/03_casos_de_uso.md#nutricion-y-dietas).
+
 ### 6.1 Registro sanitario
 
 Datos obligatorios por aplicación: animal o lista exacta del lote, fecha efectiva, producto y versión, dosis numérica mayor que cero, unidad, vía, responsable de aplicación y motivo/tipo de evento. La próxima aplicación es opcional si no corresponde otra dosis. La aplicación por lote permite excluir animales y conserva la lista realmente aplicada; una exclusión no se modifica después por cambiar el lote.
@@ -327,6 +339,10 @@ Al confirmar se registra animal, fecha real, peso conocido o falta de medición 
 <a id="movimientos"></a>
 
 ## 7. Conservación, bajas, ventas y transferencias
+
+[Flujo de transferencia](../diagramas/04_actividades.md#flujo-transferencia) y [estados del movimiento](../diagramas/07_estados.md#estado-transferencia).
+
+[Casos de uso de traslados y bajas](../diagramas/03_casos_de_uso.md#movimientos-y-bajas).
 
 ### 7.1 Conservación y privacidad
 
@@ -505,6 +521,10 @@ El sistema muestra los avisos sanitarios y la documentación aportada. Registrar
 
 ## 8. Indicadores y finanzas
 
+[Flujo de cierre financiero](../diagramas/04_actividades.md#flujo-cierre) y [ER de finanzas](../diagramas/02_entidad_relacion.md#er-finanzas).
+
+[Casos de uso de finanzas](../diagramas/03_casos_de_uso.md#finanzas-y-cierre) e [indicadores](../diagramas/03_casos_de_uso.md#indicadores-y-reportes).
+
 ### 8.1 Indicadores comprometidos
 
 Todos muestran rancho, periodo/cohorte, fecha de corte, fórmula, numerador, denominador, versión y calidad de datos. No se comparan ranchos usando poblaciones o periodos distintos sin advertencia. “Sin datos” no se convierte en cero. Las correcciones tardías producen una nueva versión del resultado.
@@ -559,6 +579,8 @@ Los reportes muestran alcance de costos, partidas sin clasificar y pagos pendien
 <a id="excel"></a>
 
 ## 9. Excel y portabilidad
+
+[Casos de uso de intercambio XLSX](../diagramas/03_casos_de_uso.md#intercambio-xlsx) y [flujo de importación](../diagramas/04_actividades.md#flujo-xlsx).
 
 ### 9.1 Plantilla propia y límites
 
@@ -690,6 +712,8 @@ Registrar caso, versión de plantilla/conjunto, huella del archivo, actor/ámbit
 <a id="comercial"></a>
 
 ## 12. Publicación comercial y límites
+
+[Casos de uso de oferta comercial](../diagramas/03_casos_de_uso.md#oferta-comercial).
 
 RF-21 permite a un dueño publicar animales activos de su rancho, o delegar preparación a alguien con permiso comercial y confirmación del dueño. La oferta contiene fotos autorizadas, descripción, raza/sexo/edad conocida o aproximada, identificación pública elegida, precio MXN o Precio a consultar y municipio aproximado. Nunca dirección exacta, teléfonos de trabajadores, documentos personales, notas clínicas privadas o datos de otro propietario.
 

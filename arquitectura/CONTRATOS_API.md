@@ -232,6 +232,8 @@ Al solicitar página 2 con los mismos parámetros, el conjunto ficticio sin camb
 
 ### ADR-004 — Autenticación y permisos por ámbito
 
+Vistas relacionadas: [secuencia de inicio de sesión](../diagramas/06_secuencias.md#secuencia-sesion) y [despliegue de la demo](../diagramas/01_arquitectura.md#despliegue-demo).
+
 **Estado:** definido para implementación por delegación de decisiones de diseño. **Fecha:** 17 de noviembre de 2026. **Versión:** 1.0. Desarrolla RF-01, RF-04 y RNF-02; conserva íntegramente las reglas de las secciones 2 y 4. No acredita software, pruebas, proveedores contratados ni autorización de producción.
 
 **Alcance del prototipo.** OTP/SMS de verificación y TOTP/MFA quedan documentados pero pendientes de implementación después del prototipo, según el límite de 1.1. Las rutas y reglas de MFA descritas abajo son diseño de la versión real, no trabajo exigido para la demostración. Se mantienen login por contraseña y permisos por ámbito con cuentas ficticias; no se simula verificación de personas reales. No se contrata un proveedor de SMS ni se instala django-otp como requisito del prototipo por este documento.
@@ -315,6 +317,8 @@ QA debe comprobar: cuenta única entre ranchos; contraseñas con hash; ausencia 
 **Referencias técnicas consultadas el 17 de noviembre de 2026.** [Autenticación](https://www.django-rest-framework.org/api-guide/authentication/) y [permisos de DRF](https://www.django-rest-framework.org/api-guide/permissions/) sustentan la integración; el filtrado por ámbito se implementa expresamente porque los permisos de objeto no filtran automáticamente cada elemento de un listado. [Simple JWT](https://django-rest-framework-simplejwt.readthedocs.io/en/stable/settings.html) ofrece rotación y revocación; el límite absoluto y control de reutilización por sesión anteriores son obligaciones adicionales de OviApp. [django-otp](https://django-otp-official.readthedocs.io/en/stable/overview.html) ofrece dispositivos TOTP. Ninguna biblioteca por sí sola acredita cumplimiento de todo este contrato.
 
 ### ADR-005 — Acuses, idempotencia y entrega de capturas
+
+Vistas relacionadas: [recuperación de acuse](../diagramas/06_secuencias.md#secuencia-reintento) y [estados de una operación](../diagramas/07_estados.md#estado-operacion).
 
 **Estado:** definido para implementación por delegación de decisiones de diseño. **Fecha:** 17 de noviembre de 2026. **Versión:** 1.0. Desarrolla RF-06, RF-14 y RNF-07; conserva las reglas de 3.1, 3.5 y 4. No acredita implementación, pruebas ni sincronización completa de todos los módulos.
 

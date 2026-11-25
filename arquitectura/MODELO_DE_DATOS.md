@@ -195,24 +195,8 @@ La cola SQLite conserva la identidad de la operación y una copia protegida del 
 
 **Mapa del núcleo.** Es un diagrama lógico de referencias, no una base de datos creada. La tabla anterior precisa las condiciones de vigencia.
 
-```mermaid
-erDiagram
-    USUARIO ||--o{ VINCULO : participa
-    RANCHO ||--o{ VINCULO : delimita
-    ANIMAL ||--o{ ESTANCIA : conserva
-    RANCHO ||--o{ ESTANCIA : recibe
-    ESTANCIA ||--|{ FOLIO_ESTANCIA : identifica
-    ANIMAL ||--o{ PARTO : madre
-    PARTO ||--|{ CRIA_PARTO : contiene
-    ANIMAL ||--o| CRIA_PARTO : nace
-    ANIMAL ||--o{ MEDICION : registra
-    MOVIMIENTO ||--|{ DETALLE_MOVIMIENTO : incluye
-    ANIMAL ||--o{ DETALLE_MOVIMIENTO : participa
-    RANCHO ||--o{ PERIODO_FINANCIERO : agrupa
-    PERIODO_FINANCIERO ||--o{ ASIENTO : contiene
-    ASIENTO ||--o{ PAGO : liquida
-    PERIODO_FINANCIERO ||--o{ PAGO : imputa_caja
-```
+
+[Mapa general del núcleo](../diagramas/02_entidad_relacion.md#nucleo-original) y [vistas ER por dominio](../diagramas/02_entidad_relacion.md), con claves y notas sobre vigencia, exclusividad y relaciones opcionales.
 
 ### 1.7.10 Referencias tipadas y detalles de participación
 
@@ -333,6 +317,22 @@ Son casos de diseño para ejecutar al implementar, no pruebas realizadas ni nuev
 
 **Referencias técnicas consultadas el 17 de noviembre de 2026.** [Restricciones de PostgreSQL](https://www.postgresql.org/docs/current/ddl-constraints.html), [restricciones de Django](https://docs.djangoproject.com/en/stable/ref/models/constraints/) y [transacciones de Django](https://docs.djangoproject.com/en/stable/topics/db/transactions/) sustentan referencias/unicidad/comprobaciones locales y cambios conjuntos. Las reglas de pertenencia, genealogía, privacidad y dinero son del SRS/diseño OviApp; no garantías automáticas de esas tecnologías.
 
+<a id="normalizacion-3fn"></a>
+
+#### Normalización del registro de un parto
+
+El [ER de gestaciones, partos y genealogía](../diagramas/02_entidad_relacion.md#er-reproduccion) identifica las entidades y referencias del ejemplo.
+
+Para la revisión de Bases de Datos, el ejemplo parte de una ficha plana con un parto, sus crías y el nombre del rancho. Repetir la fecha del parto y el nombre del rancho por cada cría permite que las copias difieran cuando se corrige una fila.
+
+| Paso | Aplicación al modelo lógico |
+|---|---|
+| 1FN | Cada cría se representa en una fila de `CriaParto`, con una condición de nacimiento individual. La lista de crías del formulario se descompone al persistirla |
+| 2FN | La clave alternativa `(birth_id, client_ref)` identifica la participación de una cría. La fecha, la madre y el rancho dependen solo de `birth_id`, por lo que se guardan en `Parto`. La condición de nacimiento pertenece a la participación |
+| 3FN | `Parto.ranch_id` referencia a `Rancho`, cuyo nombre depende de `Rancho.id`. La raza y el sexo dependen de `Animal.id`, referenciado desde `CriaParto.animal_id`. El reporte consulta esos datos por relación; los conteos se derivan de las filas de crías |
+
+La demostración del ejemplo consiste en registrar dos crías en un mismo parto y mostrar que un cambio al nombre del rancho se realiza en una sola entidad. Para defender 3FN en el esquema completo se requiere revisar todas las claves candidatas, dependencias funcionales y tablas de relación de la versión que se presente. Los campos de listas en el contrato de API, las proyecciones y los registros de auditoría deben distinguirse del esquema relacional normalizado.
+
 <a id="estados-doc003"></a>
 
 ### 1.7.15 Dimensiones de estado y significado
@@ -416,16 +416,8 @@ Las transiciones siguientes son del modelo lógico y reutilizan las acciones/per
 
 **Ejemplo de trámite cerrado.** El mapa expresa la solicitud de corrección; no confunde APPROVED con un estado editable libre de la ficha.
 
-```mermaid
-stateDiagram-v2
-    [*] --> PENDING
-    PENDING --> APPROVED: resolver y aplicar
-    PENDING --> REJECTED: rechazar con motivo
-    PENDING --> CANCELLED: cancelar solicitante
-    APPROVED --> [*]
-    REJECTED --> [*]
-    CANCELLED --> [*]
-```
+
+[Estados de la solicitud de corrección](../diagramas/07_estados.md#estado-correccion) y [catálogo UML de estados](../diagramas/07_estados.md). Para leer una captura de parto, consultar por separado el [acuse de la operación](../diagramas/07_estados.md#estado-operacion), la [calidad de la ficha](../diagramas/07_estados.md#estado-calidad-ficha) y el [inventario](../diagramas/07_estados.md#estado-inventario).
 
 Los permisos y versiones se vuelven a comprobar dentro de la operación que confirma el cambio. Caducidades y retiros automáticos registran la regla y el actor de sistema responsable; no se atribuyen a un usuario que no hizo la acción. El estado de sanidad se deriva de hechos/alertas concurrentes, de modo que una reintegración no elimina un retiro sanitario o tratamiento vigente.
 
