@@ -341,7 +341,7 @@ La arquitectura de 1.3 es la misma previamente elegida. La justificación de dec
 
 ### 13.3 DOC-008 — Coordinación de operación y condiciones de G-01
 
-**Corte:** 19 de noviembre de 2026. **Tarea:** [OviDocs #24](https://github.com/OviApp-UAG/OviDocs/issues/24). **Versión:** v1.0 de coordinación documental de demo. **Estado documental: cerrado para la preparación de la demo**, con decisiones y pendientes posteriores registrados. Presentación confirmada para el **03/12/2026** en la **laptop personal de Ivan**, quien la preparará y probará; se mostrarán las funcionalidades que estén resueltas y funcionales. Se conservan presupuesto 0, principal/suplente y cuenta UAG con accesos/MFA reportados. El cierre documental no acredita pruebas ejecutadas, recuperación comprobada, fondos concedidos, autorización de gasto AWS ni aceptación integral G-01 del servicio.
+**Actualización:** 24 de noviembre de 2026. **Tarea:** [OviDocs #24](https://github.com/OviApp-UAG/OviDocs/issues/24). La demo del **03/12/2026 a la 1:00 p. m.** usa **Render para OviWeb** y **AWS para OviAPI y PostgreSQL**. Ivan prepara y prueba el entorno con datos ficticios. El jurado accede por QR o URL. Quedan pendientes los recursos AWS, la publicación, el costo, las pruebas y la aceptación integral G-01.
 
 | Decisión | Definición o pendiente | Evidencia necesaria para cerrar |
 |---|---|---|
@@ -349,16 +349,16 @@ La arquitectura de 1.3 es la misma previamente elegida. La justificación de dec
 | Suplente | **Juan Marco Gosselin Gamboa; aceptación del rol reportada** | Ya no queda pendiente su designación/aceptación. Registrar el ejercicio de continuidad y la evidencia operativa correspondiente, sin anticipar un simulacro realizado |
 | Cuenta AWS y continuidad | **Cuenta perteneciente a UAG, según información reportada**. Administra Ivan. **Ivan y Juan Marco cuentan con usuarios propios y MFA, según confirmación recibida. UAG puede recuperar la cuenta** | No se ha consultado AWS ni probado recuperación. Identificar por canal del equipo el contacto/procedimiento de recuperación UAG y conservar evidencia de acceso/continuidad, sin guardar secretos aquí |
 | Región elegida | **US West (Oregon), `us-west-2`** | Registrar que los recursos y estimación corresponden a esa región; no acredita recursos creados. Código contrastado con [regiones oficiales AWS](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html) |
-| Presupuesto de demo | **0: sin presupuesto asignado para gasto de la demo** | No autoriza gasto AWS ni supone que una cuenta existente, créditos o capa gratuita cubran recursos. Ajustar el entorno de demo a ausencia de gasto nuevo |
-| Entorno y responsable de demo | **Laptop personal de Ivan Ramos de la Torre; API y PostgreSQL locales**, con datos ficticios. **Ivan preparará y probará el entorno** | Arranque y conexión de clientes pendientes de ejecución por Ivan. No requiere desplegar EC2/S3 pagados ni modifica la arquitectura prevista del servicio futuro |
+| Presupuesto de demo | Costo y recursos AWS por confirmar. El presupuesto 0 previo deja pendiente cualquier autorización de gasto | Verificar inventario, créditos o precios aplicables y obtener autorización antes de generar cargos |
+| Entorno y responsable de demo | **OviWeb en Render Static Site, OviAPI y PostgreSQL en AWS**, con datos ficticios y acceso HTTPS. **Ivan** prepara y prueba | Seleccionar recursos AWS, publicar y verificar QR o URL desde otro dispositivo |
 | Alcance de presentación | **Todo lo que esté resuelto y funcional al preparar la demo** | Ivan registrará la lista real de funcionalidades y su resultado de prueba antes de presentar. No se promete que toda la versión del SRS esté implementada ni se etiqueta como funcional un flujo incompleto |
 | Financiamiento posterior | **Previsto de origen gubernamental si el proyecto resulta seleccionado**; nivel estatal/federal u otro, dependencia, monto, otorgamiento, fechas y condiciones **por confirmar** | No registrar fondos como concedidos. Exigir constancia de asignación y presupuesto/moneda/impuestos/periodo/autorizador antes de comprometer servicios pagados |
-| Capacidad inicial | **Pendiente de dimensionar y medir**. Perfil EC2 futuro: [Gunicorn gthread, ensayo propuesto 2 procesos × 2 threads](REQUERIMIENTOS.md#threads-api-ec2) | Conservar EC2/Compose/PostgreSQL y S3 para despliegue previsto; medir RNF-05/06 y recursos compartidos antes de aceptar capacidad. La demo sin presupuesto no acredita este despliegue |
+| Capacidad inicial | Pendiente de medir. Referencia de servicio: [Gunicorn gthread, 2 procesos × 2 threads](REQUERIMIENTOS.md#threads-api-ec2) | Dimensionar la demo y comprobar el recorrido desde otros dispositivos. Los RNF de carga y disponibilidad del servicio requieren sus ensayos |
 | Alertas de gasto y operación | Para demo, vigilar ausencia de cargos y facturación pendiente si hay recursos existentes, **sin asumir una configuración ya hecha**. Plan 50/80/100% para un presupuesto futuro positivo autorizado | Principal y suplente reciben y comprueban alertas cuando corresponda. Con presupuesto 0 no usar 0/0/0 como umbrales útiles ni considerar una alerta un bloqueo de facturación |
-| Hito académico/demo | **Entrega/presentación confirmada: 3 de diciembre de 2026**, con datos ficticios | El 27/11 queda como referencia anterior. La fecha confirmada de demo no equivale a fecha comercial o aprobación de funciones aún no probadas |
+| Hitos académicos | **27/11/2026** revisión de BD y evidencias de Git. **03/12/2026, 1:00 p. m.** demo con datos ficticios. **07/12/2026** límite del video técnico | La [evaluación académica](#evaluacion-academica) precisa qué se demuestra y cómo accede el jurado |
 | Calendario de entrega comercial | **Pendiente de estimar con el equipo** | Disponibilidad, estimaciones y dependencias de desarrollo/QA/operación; fecha y responsables realmente aceptados, sin deducirlos del hito académico |
 
-**Preparación asignada.** Ivan preparará y probará su laptop con API/PostgreSQL locales, datos ficticios y sin gasto nuevo, para presentar el 03/12/2026 todo lo resuelto y funcional. Antes de presentar registrará versión, funciones realmente disponibles, pasos de demostración y resultados; una función sin comprobar no se anuncia como completada. Ejecutar API/DB localmente no acredita S3, verificación externa o despliegue EC2 con gthread. La aceptación de Juan Marco y los usuarios propios/MFA de ambos ya están reportados; contacto/procedimiento de recuperación UAG y ensayo de continuidad siguen para la verificación operativa. Oregon, configuración EC2, financiación y calendario comercial se conservan como etapa posterior.
+**Preparación asignada.** Ivan prepara OviWeb como [sitio estático de Render](https://render.com/docs/static-sites) y el backend en AWS Oregon. La arquitectura conserva EC2/Compose para API y PostgreSQL, base de datos interna y S3 cuando el recorrido utilice evidencias. Quedan pendientes las URLs, recursos concretos, prueba de `/api/` en el mismo origen del portal conforme a ADR-004 y validación desde el dispositivo del jurado. Registrar versión, funciones comprobadas y recorrido. [Diagrama de despliegue](../diagramas/01_arquitectura.md#despliegue-demo).
 
 La evidencia G-01 debe vincular versión revisada, responsables reales, decisiones de presupuesto/cuenta, calendario aceptado y fecha efectiva de aprobación. Las casillas del issue no se dan por cumplidas con este cuadro parcial. No se inventan suplente, firmas, autorizaciones, costos, disponibilidad o fecha de producción. Las propuestas de una guía privada de despliegue no sustituyen estas decisiones.
 
@@ -366,7 +366,7 @@ La evidencia G-01 debe vincular versión revisada, responsables reales, decision
 
 #### 13.3.1 Propuesta concreta de ensayo y presupuesto
 
-**Plan económico de referencia para una etapa posterior; no es el presupuesto de la demo.** La demo tiene presupuesto **0**. El escenario pagado de ensayo continuo pequeño en Oregon conserva una estimación de 26.73 USD/mes y una propuesta previa de discusión de **35 USD por mes calendario antes de impuestos**, con margen modelado de 8.27 USD. La financiación gubernamental está condicionada a selección y no está acreditada como otorgada. Los recursos/volúmenes siguientes permanecen como hipótesis: no crear, ampliar o mantener recursos pagados basándose en esta estimación. Importe con impuestos, moneda de pago/conversión, periodo autorizado, entidad que financia y autorizador siguen pendientes para esa etapa.
+**Plan económico de referencia para una etapa posterior.** La estimación de ensayo continuo pequeño en Oregon de 26.73 USD/mes y la propuesta de 35 USD/mes antes de impuestos conservan sus hipótesis. La demo AWS requiere estimación propia por recursos y duración. La financiación gubernamental está condicionada a selección. Cualquier costo requiere recotización y autorización.
 
 | Componente de ensayo | Hipótesis de cálculo/preparación | Condición de aceptación o decisión |
 |---|---|---|
@@ -375,7 +375,7 @@ La evidencia G-01 debe vincular versión revisada, responsables reales, decision
 | S3 | 5 GB medios de evidencias/versiones y 42 GB de respaldos en retención completa | Hipótesis: 35 respaldos diarios de 1 GB + 35 días de 0.20 GB WAL/día. Conservar respaldo diario, WAL externo y rotación de 35 días del SRS; medir tamaños reales |
 | Consumo pequeño | 6000 solicitudes S3 PUT/COPY/POST/LIST, 20000 GET/otras y 10 GB facturables de salida a internet | Sin depender de créditos/promociones; franquicias elegibles pueden reducir la factura. No son límites implementados |
 | Observabilidad | Cuatro series personalizadas, cuatro alarmas estándar, 1 GB de logs ingeridos y 1 GB medio almacenado; SNS con 1000 solicitudes/100 notificaciones email | Previsión económica, no cobertura completa de OPS-006. Destinatarios y recepción por verificar al implementar |
-| DNS/alojamiento del portal | Hipótesis económica opcional: una zona Route 53 y 100000 consultas estándar; sin servicio separado de portal en el cálculo | Alojamiento/DNS aún por decidir. Esta estimación no aprueba alojar el portal ni incluye dominio anual |
+| DNS/alojamiento del portal | Hipótesis económica opcional para el ensayo continuo: una zona Route 53 y 100000 consultas estándar | Para la demo se usará el sitio estático de Render. La estimación del ensayo continuo excluye dominio anual |
 
 **Alternativas con las mismas hipótesis restantes:** laboratorio t3.small de 176 horas/mes (8 horas × 22 días), **15.20 USD/mes**; ensayo continuo t3.medium de 4 GiB, **41.91 USD/mes**. El laboratorio conserva disco, S3 e IPv4 retenida todo el mes y no ofrece servicio 24/7. La alternativa de más memoria requiere recalcular el presupuesto; ninguna demuestra los RNF por estar cotizada.
 
@@ -393,7 +393,7 @@ El total pequeño exacto antes de redondear es 26.7255 USD con las hipótesis de
 
 La ficha de cuenta deberá contener identificador/titular institucional en el medio restringido del equipo, responsable administrativo y de facturación, principal y suplente con acceso nominal, alcance de privilegios, método de recuperación y referencia al lugar seguro de los secretos. Este documento solo registra la ubicación/función y el estado de comprobación; no almacena contraseñas, llaves, códigos MFA, códigos de recuperación o datos de tarjeta. El correo de contacto no acredita propiedad de la cuenta ni continuidad institucional.
 
-**Demo con presupuesto 0:** API/PostgreSQL se ejecutarán en la laptop personal de Ivan, quien preparará y probará equipo, conexiones y funciones antes de la presentación confirmada del 03/12/2026. No se han ejecutado esas pruebas por completar el documento. No se ha autorizado desplegar o mantener infraestructura pagada. Si existen recursos AWS, Ivan y Juan Marco revisan inventario/facturación/cargos antes de decidir utilizarlos; esta documentación no los ha consultado ni afirma que estén cubiertos. La cuenta UAG y MFA se han reportado, sin inspección técnica. No se exige despliegue pagado ni se ordena apagar o borrar recursos existentes.
+**Demo en AWS.** Ivan y Juan Marco revisarán los recursos utilizables, la facturación y los accesos. Registrar publicación, permisos, vigencia y manejo del entorno al finalizar. Costo y autorización de gasto siguen pendientes. La continuidad y recuperación de la cuenta UAG requieren prueba operativa.
 
 **Plan de alertas para presupuesto futuro positivo:** periodo mensual y alcance de recursos del proyecto, con costo real al 50/80/100% del importe que efectivamente se apruebe. **Solo como ejemplo de la propuesta anterior de 35 USD**, umbrales 17.50 / 28.00 / 35.00 USD. No aplican como presupuesto actual de demo. Registrar impuestos/créditos y base de medición; no comparar bases distintas. Destinatarios: Ivan y Juan Marco, con canales y recepción pendientes de confirmar.
 
@@ -409,11 +409,11 @@ DOC-008 documenta responsables, alcance, decisiones y evidencias de recepción. 
 
 #### 13.3.3 Calendario de coordinación y dependencia de entregas
 
-La **entrega/presentación de demo está confirmada para el 03/12/2026**, con datos ficticios y presupuesto 0, en la laptop de Ivan, quien prepara y prueba. Sustituye la referencia anterior del 27/11. El alcance es lo resuelto y funcional al preparar la demostración. La siguiente secuencia conserva dependencias posteriores, sin inventar duración ni fecha comercial; una fecha firme de demo no acredita ejecución de pruebas ni financiación para AWS.
+La **presentación del prototipo es el 03/12/2026 a la 1:00 p. m.**, con datos ficticios en AWS. Ivan prepara el entorno y comprueba las funciones que se mostrarán. La revisión del 27/11 y el video del 07/12 son [hitos distintos](#evaluacion-academica).
 
 | Entrega | Entrada necesaria | Función que debe estimar/aceptar | Salida verificable |
 |---|---|---|---|
-| Preparación de la demo | Presupuesto 0, datos ficticios y API/PostgreSQL locales en la laptop personal de Ivan | **Ivan Ramos de la Torre** aporta la laptop y prepara/prueba | Lista y guion de todo lo resuelto y funcional, versión y pruebas registradas antes de la presentación **confirmada del 03/12/2026**. Ejecución pendiente, sin promesa de versión comercial completa |
+| Preparación de la demo | OviWeb en Render, backend en AWS y datos ficticios | **Ivan Ramos de la Torre** prepara y prueba | Versión, guion de cinco minutos y QR o URL HTTPS comprobados desde otro dispositivo antes del 03/12/2026 |
 | Decisiones DOC-008 | Revisión de esta propuesta, disponibilidad del equipo y titular de cuenta | Producto, titular/autorizador de gasto y principal/suplente | Modalidad de ensayo, presupuesto/base/periodo, configuración, accesos, suplencia y alertas aceptados; G-01 en su alcance |
 | Preparación OPS-001 | Decisiones autorizadas de DOC-008 | Operador principal y suplente designado | Accesos propios/MFA y alertas recibidas, con continuidad y recuperación verificadas |
 | Despliegue de ensayo OPS-002 | OPS-001 y API-004 disponible/validada | Backend y operación | API/DB de ensayo según arquitectura, configuración registrada y arranque comprobado |
@@ -425,9 +425,39 @@ Para las entregas posteriores se completará **persona real, alcance/versión, e
 
 #### 13.3.4 Ficha de decisión y cierre de DOC-008
 
-Ficha de decisiones: `versión: DOC-008 v1.0 de coordinación de demo`; `estado documental: CERRADO PARA PREPARACIÓN DE DEMO`; `principal/administrador: Ivan Ramos de la Torre`; `suplente: Juan Marco Gosselin Gamboa, aceptación reportada`; `accesos: usuarios propios y MFA de ambos reportados`; `cuenta: UAG, recuperación por UAG reportada`; `contacto/procedimiento y prueba de continuidad: PENDIENTES OPERATIVOS`; `entorno demo: laptop personal de Ivan con API/PostgreSQL locales`; `prepara/prueba: Ivan`; `alcance: todo lo resuelto y funcional, listado real al preparar`; `presupuesto demo: 0`; `presentación: 03/12/2026 CONFIRMADA`; `ejecución de pruebas: PENDIENTE`; `región EC2 futura: Oregon/us-west-2`; `financiación/autorización/calendario comercial: PENDIENTES DE ETAPA POSTERIOR`; `evidencia G-01 integral: NO OBTENIDA`.
+**Ficha vigente para la demo.** Ivan Ramos de la Torre prepara y prueba. Juan Marco Gosselin Gamboa conserva la suplencia. Cuenta UAG y accesos nominales/MFA reportados. AWS en Oregon (`us-west-2`) forma parte de la demo del 03/12/2026 a la 1:00 p. m. Recursos, publicación, costos, autorización cuando aplique, prueba externa y continuidad están pendientes.
 
-**Cierre documental de coordinación de demo registrado el 19/11/2026.** Las decisiones de equipo, responsable, presupuesto, fecha y alcance quedan completas para preparar la presentación. La aceptación integral del [issue #24](https://github.com/OviApp-UAG/OviDocs/issues/24) y G-01 de servicio conserva sus criterios de acceso/continuidad, presupuesto/capacidad/alertas y calendario/evidencias; no se marcan cumplidos por cerrar esta preparación. No se adjuntan secretos ni se declara gasto aprobado, financiamiento concedido o pruebas realizadas.
+El cierre de preparación registrado el 19/11 queda actualizado en cuanto al entorno de la demo. La aceptación integral del [issue #24](https://github.com/OviApp-UAG/OviDocs/issues/24) y G-01 de servicio conserva sus criterios de acceso, continuidad, presupuesto, capacidad, alertas y calendario.
+
+<a id="evaluacion-academica"></a>
+
+#### 13.3.5 Evidencias para la evaluación académica
+
+La [guía formal F-13](../fuentes/AgroTech_Challenge_2027_Criterios_de_Evaluacion_Final.docx) separa la evaluación técnica de los profesores y la presentación ante los ovinocultores. Los [apuntes F-14](../fuentes/Guia%20Evaluacion%20Zaira.jpeg) añaden preparar POO, redes y sistemas operativos como apoyo y que cada integrante pueda responder preguntas. La guía formal indica examen ordinario cuando falte evidencia verificable de participación.
+
+| Aspecto técnico solicitado | Evidencia base de OviApp | Comprobación o material pendiente |
+|---|---|---|
+| Colaboración y Git | Repositorios del proyecto listados en el [README](../README.md#repositorios-del-proyecto) | Por integrante, reunir enlaces verificables a commits y a PR o entregables, con una explicación breve de su aporte. Presentar el 27/11 |
+| Arquitectura | [Diagrama, stack y operación](../proyecto/GUIA_OVIAPP.md#4-arquitectura-y-organización-de-la-api) | Exponer la justificación, ventajas y límites. Distinguir el entorno local de la topología AWS propuesta |
+| Patrones de diseño | [Patrones y ejemplos de código](../proyecto/GUIA_OVIAPP.md#patrones-evaluacion) | Mostrar los archivos en la revisión y explicar qué problema resuelve cada patrón |
+| BD y 3FN | [Modelo lógico, claves y ejemplo de normalización](../arquitectura/MODELO_DE_DATOS.md#normalizacion-3fn) | Contrastar las claves, restricciones y migraciones disponibles con el modelo completo |
+| Calidad | [RNF medibles](REQUERIMIENTOS.md#calidad) y escenarios A-01 a A-30 | Mostrar resultados de pruebas ejecutadas y dejar identificadas las pendientes |
+| Seguridad | ADR-004 en [contratos comunes](../arquitectura/CONTRATOS_API.md#contratos-api), [protección de datos](REGLAS_DE_NEGOCIO.md#privacidad-doc007) y [arquitectura](../README.md#arquitectura-conservada) | Mostrar evidencias de controles aplicables, incluido cifrado. Identificar qué controles están implementados y cuáles corresponden al diseño |
+| Diagramas | [Inventario de diagramas](../diagramas/README.md), con casos de uso, actividades, clases, secuencias, estados, componentes, despliegue y ER | Seleccionar las vistas que pide cada profesor y comprobar su coherencia con la versión que se presente |
+| Requisitos y tecnologías | [SRS y alcance](REQUERIMIENTOS.md#alcance), [casos de aceptación](#aceptacion) y el caso de uso de esta sección | Explicar las tecnologías del caso elegido y cómo permiten comprobar el requisito |
+
+El **7 de diciembre de 2026** vence el video técnico que recorre los ocho aspectos anteriores. La documentación describe la preparación y las evidencias esperadas.
+
+La exposición del **3 de diciembre a la 1:00 p. m.** dura **cinco minutos por equipo**. La rúbrica de las asociaciones asigna **20 puntos** a facilidad de uso, **30** a utilidad y funcionalidades, **15** a indicadores y reportes, **30** a presentación y demostración y **5** a innovación y diferenciación.
+
+El equipo debe mostrar **un QR o una URL** del portal de Render. Antes de la presentación, abrirlo en un teléfono distinto al equipo de preparación, comprobar que carga por HTTPS y completar el recorrido habilitado para el jurado, con datos ficticios. Guardar fecha, versión, URL comprobada y resultado. El QR de acceso a la demo es independiente del alcance de RF-12.
+
+**Caso de uso de referencia: registrar un parto con dos crías.** Un trabajador con permiso en el rancho selecciona a la madre, captura el parto y sus dos crías, y confirma. Con la autorización offline vigente, OviMobile muestra la captura como pendiente hasta que OviAPI devuelve un acuse. El resultado esperado es un parto y dos identidades de cría, también si se pierde la respuesta y se reintenta la misma operación. Si una cría es inválida, se rechaza el conjunto. Trazabilidad: [RF-06](REQUERIMIENTOS.md#rf-06), [RF-14](REQUERIMIENTOS.md#rf-14) y A-06.
+
+Flutter y SQLite permiten conservar la captura en campo hasta recuperar conexión. La API aplica los permisos y reglas del rancho. PostgreSQL confirma parto, crías y acuse en una transacción. El siguiente diagrama de secuencia representa el diseño previsto; la evidencia de ejecución se obtiene al correr A-06.
+
+
+[Secuencia de registro de parto](../diagramas/06_secuencias.md#secuencia-parto) · [Recuperación de acuse](../diagramas/06_secuencias.md#secuencia-reintento).
 
 <a id="coordinacion-doc007"></a>
 

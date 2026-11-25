@@ -14,7 +14,7 @@ Productores y asociaciones necesitan reunir la información que hoy distribuyen 
 
 La versión definida incluye cuentas, ranchos independientes y afiliación, invitaciones/permisos, ficha e inventario, nacimientos/correcciones, sanidad y destete, nutrición, indicadores, finanzas, Excel, bajas, ventas, transferencias y publicación básica de ofertas. Se conservan RF-01 a RF-20 y el adicional RF-21. QR queda fuera de esta versión; pagos electrónicos, subastas, emisión fiscal, certificación gubernamental e integración directa con SINIIGA no se incluyen.
 
-La demo académica para la UAG está **confirmada para el 3 de diciembre de 2026**, con asociación inventada y datos de prueba; sustituye la referencia previa del 27/11. Su presupuesto es **0** y se ejecutará con **API/PostgreSQL locales en la laptop personal de Ivan**, quien prepara y prueba; mostrará **todo lo resuelto y funcional** al preparar la presentación, con lista real y resultados por registrar. La arquitectura AWS posterior se conserva sin gasto autorizado para la demo. Un posible financiamiento gubernamental depende de selección; entidad, monto y otorgamiento siguen por confirmar. La fecha comercial requiere aceptación real. Véanse [DOC-008](../requerimientos/ACEPTACION.md#operacion-doc008) y las evidencias de la sección 5.
+La demo académica ante las asociaciones está programada para el **3 de diciembre de 2026 a la 1:00 p. m.**, con datos ficticios. El jurado abre OviWeb en **Render** mediante QR o URL, con API y PostgreSQL en **AWS**. Ivan prepara y prueba el entorno. La revisión de Bases de Datos es el **27 de noviembre** y el video técnico vence el **7 de diciembre**. Véanse [DOC-008](../requerimientos/ACEPTACION.md#operacion-doc008) y los [criterios académicos](../requerimientos/ACEPTACION.md#evaluacion-academica).
 
 ### Organizaciones y condiciones de campo
 
@@ -124,7 +124,7 @@ API y PostgreSQL comparten una instancia Amazon EC2 Linux en contenedores separa
 | OviWeb | React + TypeScript + Vite; portal/PWA |
 | OviAPI | Python + Django REST Framework + Gunicorn; API REST única |
 | Datos centrales | PostgreSQL en contenedor distinto de API sobre la misma EC2 |
-| Alojamiento | AWS, EC2 Linux y Docker Compose |
+| Alojamiento | OviWeb en Render Static Site para la demo. OviAPI y PostgreSQL en AWS EC2 Linux y Docker Compose |
 | Evidencias | Amazon S3 separado, privado y autorizado por la API |
 | Acceso | Autenticación centralizada; RBAC y ámbito por rancho/asociación |
 | Comunicación | REST sobre HTTPS |
@@ -132,32 +132,10 @@ API y PostgreSQL comparten una instancia Amazon EC2 Linux en contenedores separa
 
 ### Diagrama de arquitectura y alojamiento
 
-```mermaid
-flowchart TB
-    subgraph MOVIL["OviMobile · dueños, trabajadores y veterinarios"]
-        APP["Flutter + Dart"]
-        LOCAL["SQLite · datos locales y capturas pendientes"]
-        APP <--> LOCAL
-    end
-    WEB["OviWeb · React + TypeScript + Vite<br/>Portal de la asociación"]
+La API compartida concentra las reglas y los permisos, y permite que cada cliente se adapte a su contexto. SQLite conserva las capturas de campo mientras falta señal, a cambio de gestionar acuses, reintentos y conflictos al sincronizar. Una EC2 con Docker Compose simplifica la operación inicial, pero comparte CPU, memoria y disponibilidad entre la API y PostgreSQL. S3 separa las evidencias del almacenamiento transaccional, por lo que la API debe coordinar sus estados y reintentos.
 
-    subgraph AWS["AWS Cloud"]
-        subgraph EC2["Amazon EC2 · una máquina virtual Linux"]
-            subgraph COMPOSE["Docker Compose"]
-                API["Contenedor API<br/>Django REST Framework + Gunicorn<br/>Autenticación · RBAC · permisos por rancho"]
-                DB["Contenedor DB<br/>PostgreSQL · sin acceso público"]
-                VOL[("Volumen persistente de PostgreSQL")]
-                API <-->|Conexión interna privada| DB
-                DB <--> VOL
-            end
-        end
-        S3["Amazon S3<br/>Imágenes y evidencias"]
-        API <-->|Subida y consulta de objetos| S3
-    end
 
-    APP <-->|REST / HTTPS · sincronización| API
-    WEB <-->|REST / HTTPS| API
-```
+[Componentes de OviApp](../diagramas/01_arquitectura.md#componentes) · [Despliegue de la demo en Render y AWS](../diagramas/01_arquitectura.md#despliegue-demo).
 
 El diagrama describe diseño previsto, no infraestructura desplegada. API y DB comparten recursos y disponibilidad de EC2; no se promete alta disponibilidad automática. El volumen persistente no sustituye respaldo.
 
@@ -167,7 +145,7 @@ PostgreSQL conserva hechos, relaciones, versiones y referencias de evidencia; S3
 
 La [ejecución concurrente de la API en EC2](../requerimientos/REQUERIMIENTOS.md#threads-api-ec2) utiliza Gunicorn WSGI con `gthread`. OPS-002 prepara la configuración versionada de procesos/threads en OviAPI y la activa en el despliegue; backend comprueba permisos e integridad concurrentes mediante API-004 y sus tareas de dominio. OPS-006/OPS-010 miden recursos y capacidad. El perfil inicial y criterios se mantienen en el SRS; no representan una configuración desplegada. Los threads son de atención HTTP, no un sistema de trabajos durables en segundo plano.
 
-La región, tamaño de instancia, versiones concretas y alojamiento/entrada HTTPS del portal se registrarán en la documentación de despliegue. No son decisiones arquitectónicas nuevas de esta integración ni condiciones ya implementadas. Deben cumplir capacidad, continuidad, privacidad y respaldo del SRS. No se presupone gratuidad de AWS o autorización de gasto.
+Para la demo se eligió Render Static Site para OviWeb y Oregon para AWS. Quedan por registrar tamaño de instancia, versiones, URLs HTTPS y enrutamiento del portal hacia OviAPI. Capacidad, continuidad, privacidad y respaldo se evalúan conforme al SRS. El gasto AWS requiere autorización.
 
 ### Estructura conceptual de la API
 
@@ -234,6 +212,17 @@ Los [estados y transiciones](../arquitectura/MODELO_DE_DATOS.md#estados-doc003) 
 
 DOC-003 v1.0 integra la [correspondencia con aceptación del SRS](../arquitectura/MODELO_DE_DATOS.md#aceptacion-doc003): folios por rancho, parto atómico/idempotente, cálculos y cortes, genealogía y auditoría. Distingue periodo de origen de un compromiso y periodo de su pago para conservar correctamente caja e informes cerrados. La cobertura es documental; la implementación y los ensayos reales se comprobarán conforme a los escenarios y RNF del SRS.
 
+<a id="patrones-evaluacion"></a>
+
+### Patrones de diseño para la revisión técnica
+
+| Patrón | Ejemplo en OviMobile | Justificación y límite |
+|---|---|---|
+| Repository | `lib/storage/draft_repository.dart`, clase `DraftRepository` | Encapsula la persistencia y consulta de borradores por rancho. Las pantallas pueden pedir un borrador sin construir SQL |
+| Observer | `lib/session/session_controller.dart`, clases `SessionController` y `SessionScope` | Los widgets suscritos se actualizan cuando cambia la sesión o el rancho activo. La notificación de UI es independiente de la autorización central que aplica OviAPI |
+
+Estos ejemplos sirven para mostrar en código encapsulamiento, composición y delegación. Véanse las vistas UML de [sesión y cambio de rancho](../diagramas/05_clases.md#poo-movil) y [almacenamiento móvil por cuenta](../diagramas/05_clases.md#poo-almacenamiento).
+
 ## 5. Estado de definición y condiciones de producción
 
 El SRS integra las definiciones correspondientes a P-01 a P-25. La [matriz de cierre](../requerimientos/ACEPTACION.md#cierre) distingue funciones definidas, exclusiones y evidencias externas; no mantiene esas preguntas como decisiones de producto vacías.
@@ -247,7 +236,7 @@ El SRS integra las definiciones correspondientes a P-01 a P-25. La [matriz de ci
 
 La [preparación de privacidad DOC-007](../requerimientos/REGLAS_DE_NEGOCIO.md#privacidad-doc007) está cerrada documentalmente con inventario, [borradores de avisos](../requerimientos/REGLAS_DE_NEGOCIO.md#avisos-doc007), plazos y procedimiento de derechos/restauración. F-12 identifica a SADER Jalisco, AGLOT y la asociación Pelifolk como participantes del levantamiento. La entidad operadora, las funciones legales de las organizaciones, los domicilios, canales y la revisión jurídica quedan por definir en [G-03](../requerimientos/ACEPTACION.md#coordinacion-doc007). Los convenios y la aprobación de los avisos siguen pendientes.
 
-La [coordinación documental DOC-008](../requerimientos/ACEPTACION.md#operacion-doc008) queda cerrada para preparar la demo del **03/12/2026 confirmado**, en la laptop de Ivan, quien prepara y prueba, con presupuesto 0 y alcance de lo resuelto y funcional. Juan Marco aceptó la suplencia; usuarios propios/MFA, cuenta UAG y recuperación por UAG están reportados, con ejercicio/evidencia de continuidad pendiente. La [propuesta pagada](../requerimientos/ACEPTACION.md#propuesta-operacion-doc008) y el [calendario posterior](../requerimientos/ACEPTACION.md#calendario-doc008) requieren financiación/autorización y acuerdos reales; G-01 integral no se acredita con el cierre documental.
+La [coordinación DOC-008](../requerimientos/ACEPTACION.md#operacion-doc008) incorpora AWS para la demo. Ivan prepara el entorno y Juan Marco conserva la suplencia. Quedan pendientes los recursos y el costo de la demo, la publicación HTTPS, la prueba desde un dispositivo del jurado y la evidencia de continuidad. La [propuesta económica de ensayo continuo](../requerimientos/ACEPTACION.md#propuesta-operacion-doc008) corresponde a una etapa posterior.
 
 El SRS contiene 21 identificadores RF, con RF-12 excluido de esta versión, 10 RNF y 30 escenarios A-01 a A-30. Especificar un objetivo no acredita haberlo alcanzado. Los responsables, firmas o resultados se incorporan cuando exista evidencia; no se simulan.
 
@@ -270,6 +259,8 @@ Cambios posteriores registran versión, impacto y aprobación responsable en los
 | F-10 | [Definición de producto de OviApp, corte 2026-11-15](../fuentes/DEFINICION_PRODUCTO_2026-11-15.md): definición de alcance, reglas, objetivos y ejemplos integrada en el SRS |
 | F-11 | [Proyeccion_Produccion_Ovinos.xlsx](../fuentes/Proyeccion_Produccion_Ovinos.xlsx): escenario determinista de ocho ciclos, alimentación, reemplazos y comparación agregada; valores orientativos y fila de ejemplo. Cotejo de diferencias en SRS §9.3 |
 | F-12 | [Generalidades de la aplicación de gestión ovina](../fuentes/Generalidades_app_gestion_ovina_completado.docx). Organizaciones participantes, condiciones de campo y [propuestas pendientes de validación](../requerimientos/REQUERIMIENTOS.md#propuestas-f12). |
+| F-13 | [AgroTech Challenge 2027 — Criterios de evaluación final](../fuentes/AgroTech_Challenge_2027_Criterios_de_Evaluacion_Final.docx). Calendario, evidencia técnica y rúbrica ante las asociaciones. |
+| F-14 | [Apuntes de evaluación de Zaira](../fuentes/Guia%20Evaluacion%20Zaira.jpeg). Preparación por asignatura y preguntas individuales. |
 
 F-02, F-06 y F-12 documentan el levantamiento. F-10 documenta la definición posterior de producto. Ninguna fuente constituye por sí sola una aprobación formal, validación clínica, certificación o evidencia de software funcionando.
 
@@ -300,6 +291,7 @@ Las fuentes externas de ingeniería, privacidad y dominio se documentan en las r
 | Aceptación y trazabilidad RF/RNF | [SRS §11](../requerimientos/ACEPTACION.md#aceptacion) |
 | Datos sintéticos, ámbitos y escenarios compartidos | [DOC-004 §11.4](../requerimientos/ACEPTACION.md#datos-prueba-doc004); preparación documental, sin pruebas de aplicación acreditadas |
 | Plantilla XLSX v1 y libros de prueba | [DOC-005 §9.4](../requerimientos/REGLAS_DE_NEGOCIO.md#plantilla-doc005); archivos propios y resultados esperados, con integración pendiente |
-| Operador, suplencia, presupuesto y calendario | [DOC-008 §13.3](../requerimientos/ACEPTACION.md#operacion-doc008); coordinación documental de demo cerrada: 03/12/2026 confirmado, laptop de Ivan, él prepara/prueba y muestra lo funcional, presupuesto 0. Ejecución, continuidad y condiciones de servicio posterior pendientes |
+| Operador, suplencia, presupuesto y calendario | [DOC-008 §13.3](../requerimientos/ACEPTACION.md#operacion-doc008). AWS para la demo, Ivan prepara y prueba, ejecución y autorizaciones de gasto pendientes |
+| Evaluación académica, evidencias y criterios | [DOC-008 §13.3.5](../requerimientos/ACEPTACION.md#evaluacion-academica) |
 | Oferta comercial | [SRS §12](../requerimientos/REGLAS_DE_NEGOCIO.md#comercial) |
 | Cierre y condiciones de liberación | [SRS §13](../requerimientos/ACEPTACION.md#cierre) |

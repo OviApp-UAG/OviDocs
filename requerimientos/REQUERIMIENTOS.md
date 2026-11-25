@@ -164,7 +164,9 @@ Los siguientes enlaces conservan los destinos de consulta del SRS y conducen al 
 
 OviApp permite administrar inventario, reproducción, genealogía, sanidad, alimentación, ingresos, gastos, movimientos e información de asociaciones. Cada persona utiliza una cuenta y cambia entre los ámbitos autorizados sin memorizar identificadores largos.
 
-La entrega/presentación de la demo académica ante profesores UAG está **confirmada para el 3 de diciembre de 2026**, con datos ficticios; sustituye la referencia previa del 27/11. Se ejecutará con **API y PostgreSQL locales en la laptop personal de Ivan Ramos de la Torre**, quien preparará y probará el entorno. El presupuesto es **0** y se mostrará **todo lo resuelto y funcional** al preparar la demo, con lista real, versión y resultados por registrar; no se afirma que toda la versión del SRS esté implementada para esa fecha. La coordinación documental de demo queda cerrada en [DOC-008](ACEPTACION.md#operacion-doc008), con ejecución de pruebas y aceptación integral del servicio pendientes. La financiación gubernamental posterior depende de selección del proyecto, sin entidad/monto/otorgamiento/condiciones confirmados ni gasto AWS autorizado. La liberación comercial requiere las aceptaciones funcionales, operativas, profesionales y de privacidad y su calendario real. No existe una rúbrica UAG aportada. El prototipo es el entregable académico obligatorio; la documentación apoya ingeniería y mantenimiento.
+La [evaluación académica](ACEPTACION.md#evaluacion-academica) fija tres hitos: revisión de avances con profesores de Bases de Datos el **27 de noviembre de 2026**, presentación del prototipo ante representantes de las asociaciones el **3 de diciembre de 2026 a la 1:00 p. m.** y entrega del video técnico a más tardar el **7 de diciembre de 2026**. La revisión de noviembre exige evidencia de contribución individual en Git. En diciembre, el equipo dispone de cinco minutos para presentar y demostrar el prototipo, y debe proporcionar un QR o una URL accesible desde los dispositivos del jurado.
+
+El plan de [DOC-008](ACEPTACION.md#operacion-doc008) usa **OviWeb en Render y OviAPI con PostgreSQL en AWS**, con datos ficticios. Ivan prepara y prueba el entorno. Quedan por definir la URL pública, los recursos AWS y su costo, y por comprobar el acceso desde otro dispositivo. Consultar el [despliegue](../diagramas/01_arquitectura.md#despliegue-demo) y los [casos de uso](../diagramas/03_casos_de_uso.md).
 
 **Límite del prototipo académico — actualización del 17 de noviembre de 2026.** La verificación de teléfono mediante OTP/SMS y el segundo factor TOTP quedan pendientes para una etapa posterior al prototipo. La demostración utiliza cuentas y teléfonos ficticios preparados por el equipo, sin envíos reales, enrolamiento MFA ni afirmación de identidad verificada. No se incorpora un código maestro, OTP fijo o mecanismo de omisión utilizable en producción. Las invitaciones internas pueden demostrarse con esas cuentas de prueba, sin habilitar aceptación real por un teléfono no verificado. Se conservan como requisitos de la versión real la verificación de identidad, MFA, recuperación y demás controles de 2.5; esta excepción académica no autoriza uso con datos reales ni operación institucional.
 
@@ -224,7 +226,7 @@ Dos clientes consumen una única API REST sobre HTTPS:
 | Portal de asociación | React + TypeScript + Vite; PWA offline de consulta |
 | API | Python + Django REST Framework y Gunicorn |
 | Base central | PostgreSQL |
-| Alojamiento | AWS, una EC2 Linux con Docker Compose |
+| Alojamiento | OviAPI y PostgreSQL en AWS EC2 Linux con Docker Compose. OviWeb como sitio estático en Render para la demo |
 | Separación dentro de EC2 | API y PostgreSQL en contenedores diferentes; DB en red privada y volumen persistente, sin exposición pública |
 | Imágenes y evidencias | Amazon S3 separado de EC2 |
 | Identidad y autorización | Autenticación centralizada; RBAC y permisos por ámbito |
@@ -260,7 +262,7 @@ gunicorn config.wsgi:application --bind 0.0.0.0:8000 --worker-class gthread --wo
 
 Antes de aceptar OPS-002/OPS-010, comprobar la configuración efectiva de Gunicorn en el contenedor y el reparto procesos/threads; ejecutar peticiones solapadas con usuarios/ranchos A/B y variantes de idempotencia/versiones/parto completo de A-03/A-06/A-24; medir RSS/memoria, CPU, errores, latencias y conexiones junto con PostgreSQL. Ensayar reinicio controlado y reintento sin confirmar a medias ni duplicar hechos. Relacionar resultados con los RNF existentes y registrar configuración, carga, versión, esperado/observado y defectos. Un chequeo de salud o lectura del comando no sustituye estos ensayos. **Pendientes de implementación y ejecución.**
 
-La demo con presupuesto 0 de [DOC-008](ACEPTACION.md#operacion-doc008) no autoriza encender servicios pagados para ensayar este perfil; la decisión de concurrencia se prepara para el despliegue EC2 cuando existan condiciones de gasto y acceso verificadas.
+La demo utilizará AWS conforme a [DOC-008](ACEPTACION.md#operacion-doc008). El perfil de concurrencia se comprobará según la capacidad del entorno disponible. Cualquier costo requiere autorización.
 
 
 <a id="requisitos-funcionales"></a>
@@ -726,6 +728,8 @@ Las referencias de proyecto disponibles son las fuentes documentales originales 
 | F-10 | [Definición de producto, corte 2026-11-15](../fuentes/DEFINICION_PRODUCTO_2026-11-15.md): reglas, alcance ampliado, objetivos y ejemplos de cálculo integrados en este SRS |
 | F-11 | [Proyeccion_Produccion_Ovinos.xlsx](../fuentes/Proyeccion_Produccion_Ovinos.xlsx): fuente de proyección agregada por ciclos y registro demostrativo; recibida y revisada el 17 de noviembre de 2026. Cotejo y diferencias en 9.3; no reemplaza F-10 ni acredita Sábana individual o validación profesional |
 | F-12 | [Generalidades de la aplicación de gestión ovina](../fuentes/Generalidades_app_gestion_ovina_completado.docx). Describe las organizaciones del levantamiento, el contexto de campo y las [propuestas pendientes de validación](#propuestas-f12). |
+| F-13 | [AgroTech Challenge 2027 — Criterios de evaluación final](../fuentes/AgroTech_Challenge_2027_Criterios_de_Evaluacion_Final.docx). Fechas, evidencias de profesores y rúbrica de las asociaciones. |
+| F-14 | [Apuntes de evaluación de Zaira](../fuentes/Guia%20Evaluacion%20Zaira.jpeg). Complemento de clase, con notas de POO y preparación individual. |
 | Referencia de contexto | [Guía de OviApp](../proyecto/GUIA_OVIAPP.md): lectura del proyecto y arquitectura conservada; no sustituye los requisitos verificables |
 
 F-02, F-06 y F-12 son fuentes de levantamiento. F-10 documenta la definición vigente de producto. Sus referencias no equivalen a firmas de aprobación o validación profesional. Los antiguos identificadores de notas sin un documento disponible no se utilizan como evidencia.

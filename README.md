@@ -11,6 +11,7 @@ Documentación de ingeniería de software de **OviApp**, también denominado Agr
 | [Aceptación y trazabilidad](requerimientos/ACEPTACION.md) | Escenarios A-01 a A-30, datos sintéticos DOC-004, cobertura RF/RNF, aprobación y condiciones G-01 a G-04 |
 | [Contratos API — DOC-002](arquitectura/CONTRATOS_API.md) | ADR-001 a ADR-008, endpoints, diccionario de datos y ejemplos |
 | [Modelo de datos — DOC-003](arquitectura/MODELO_DE_DATOS.md) | Entidades, relaciones, restricciones, estados, versiones, auditoría y conservación |
+| [Inventario de diagramas](diagramas/README.md) | Vistas ER, UML, flujos, componentes y despliegue en Render y AWS |
 | [Plantilla XLSX y libros de prueba — DOC-005](requerimientos/REGLAS_DE_NEGOCIO.md#plantilla-doc005) | Plantilla propia v1, ejemplos válido/repetido y negativos de folio, fecha, ámbito, fórmula y parto indivisible |
 | [Privacidad — DOC-007](requerimientos/REGLAS_DE_NEGOCIO.md#privacidad-doc007) | Inventario, borradores de avisos, atención de derechos, disposición y restauración; revisión/aprobación G-03 pendiente |
 | [Propuesta de operación — DOC-008](requerimientos/ACEPTACION.md#propuesta-operacion-doc008) | Ensayo en Oregon, costo de referencia, propuesta de presupuesto/alertas, calendario por entregables y ficha de decisión; aceptación pendiente |
@@ -20,6 +21,8 @@ Documentación de ingeniería de software de **OviApp**, también denominado Agr
 | [Resumen Reunion.pdf](fuentes/Resumen%20Reunion.pdf) | Reunión de levantamiento del 10 de noviembre de 2026 |
 | [Proyección de producción ovina F-11](fuentes/Proyeccion_Produccion_Ovinos.xlsx) | Libro fuente de escenarios y registro agregado; cotejo en SRS §9.3, sin modificar el original |
 | [Generalidades de la aplicación de gestión ovina F-12](fuentes/Generalidades_app_gestion_ovina_completado.docx) | Organizaciones, condiciones de campo y [propuestas pendientes de validación](requerimientos/REQUERIMIENTOS.md#propuestas-f12) |
+| [Criterios de evaluación final F-13](fuentes/AgroTech_Challenge_2027_Criterios_de_Evaluacion_Final.docx) | Calendario, evidencias técnicas y rúbrica de las asociaciones |
+| [Apuntes de evaluación F-14](fuentes/Guia%20Evaluacion%20Zaira.jpeg) | Complemento de la evaluación por asignatura |
 
 Para conocer el proyecto, comienza por la guía. Para implementar o comprobar una función, utiliza su ficha RF y las reglas vinculadas del SRS. El SRS se organiza en cinco documentos temáticos con una sola definición por tema. Se conservan los números de sección y todos los identificadores; el [mapa del SRS](requerimientos/REQUERIMIENTOS.md#mapa-del-srs) permite localizar las referencias numéricas. La guía resume el proyecto y las fuentes conservan su origen documental.
 
@@ -37,7 +40,7 @@ Los [datos sintéticos y escenarios compartidos — DOC-004 v1.0](requerimientos
 
 [DOC-005 v1.0](requerimientos/REGLAS_DE_NEGOCIO.md#plantilla-doc005) materializa la [plantilla XLSX](intercambio/outputs/doc005-v1/Plantilla_OviApp_v1.xlsx) y siete libros de ensayo en `intercambio/outputs/doc005-v1/`. Metadatos queda oculta y protegida y el libro abre en Animales, con capturas editables. La base técnica debe personalizarse automáticamente antes de entregarla al productor; la descarga y la validación de procedencia/permiso en servidor quedan por implementar. Ocultar/proteger no proporciona confidencialidad del contenido. El catálogo de §9.4 define preparación, tipos, referencias y resultados esperados. Su revisión estructural no sustituye las pruebas del importador/exportador ni la aceptación A-21/A-30.
 
-La [coordinación documental DOC-008 v1.0](requerimientos/ACEPTACION.md#operacion-doc008) queda **cerrada para preparar la demo**: presentación **confirmada el 03/12/2026**, **laptop personal de Ivan**, API/PostgreSQL locales, presupuesto **0**; Ivan prepara y prueba, y se muestra **todo lo resuelto y funcional**. Se conservan Juan Marco como suplente aceptado y cuenta UAG con accesos propios/MFA y recuperación reportados. Las pruebas, continuidad y aceptación integral G-01 no se declaran ejecutadas/aprobadas. La [configuración EC2](requerimientos/ACEPTACION.md#propuesta-operacion-doc008), financiación y calendario comercial quedan para la etapa posterior.
+La [coordinación DOC-008](requerimientos/ACEPTACION.md#operacion-doc008) define **Render para OviWeb y AWS para OviAPI y PostgreSQL** en la demo del **3 de diciembre de 2026 a la 1:00 p. m.** Ivan prepara y prueba, y Juan Marco conserva la suplencia. Siguen pendientes la publicación, la prueba externa y los costos de AWS.
 
 La [preparación DOC-007 v1.0 documental](requerimientos/REGLAS_DE_NEGOCIO.md#privacidad-doc007) queda **cerrada con pendientes institucionales explícitos**. Conserva inventario, [borradores de avisos](requerimientos/REGLAS_DE_NEGOCIO.md#avisos-doc007), plazos y procedimiento de derechos/restauración. Se prevé participación de Jalisco y asociaciones ovinas; dependencia/asociaciones concretas, roles legales, domicilios, contactos y revisión jurídica quedan **por definir** en [G-03](requerimientos/ACEPTACION.md#coordinacion-doc007). El cierre documental no aprueba avisos, ensayos ni uso con datos reales.
 
@@ -53,7 +56,7 @@ La versión de producto incluye cuentas y permisos, ranchos y afiliación, anima
 
 Los [30 escenarios de aceptación](requerimientos/ACEPTACION.md#aceptacion) permiten comprobar los requisitos. Las [condiciones G-01 a G-04](requerimientos/ACEPTACION.md#cierre) separan aprobación de producto/operación, validación profesional, privacidad y pruebas reales.
 
-La presentación de la demo ante profesores UAG está **confirmada para el 3 de diciembre de 2026**, con asociación de prueba y datos ficticios; sustituye la referencia anterior del 27/11. Se ejecutará en la laptop de Ivan y mostrará lo resuelto y funcional; no equivale a una fecha de lanzamiento comercial de toda la versión.
+El [calendario académico](requerimientos/ACEPTACION.md#evaluacion-academica) distingue la revisión de Bases de Datos del 27 de noviembre, la presentación de cinco minutos ante las asociaciones el 3 de diciembre y el video técnico con entrega límite el 7 de diciembre. El jurado debe poder abrir el portal de Render por QR o URL.
 
 ## Organización
 
@@ -70,6 +73,8 @@ OviDocs/
 ├── arquitectura/
 │   ├── CONTRATOS_API.md
 │   └── MODELO_DE_DATOS.md
+├── diagramas/
+│   └── README.md                 Inventario y vistas por tipo
 ├── intercambio/
 │   └── outputs/doc005-v1/  Plantilla XLSX y siete libros de prueba
 └── fuentes/
@@ -77,7 +82,9 @@ OviDocs/
     ├── Resumen Reunion.pdf
     ├── DEFINICION_PRODUCTO_2026-11-15.md
     ├── Proyeccion_Produccion_Ovinos.xlsx
-    └── Generalidades_app_gestion_ovina_completado.docx
+    ├── Generalidades_app_gestion_ovina_completado.docx
+    ├── AgroTech_Challenge_2027_Criterios_de_Evaluacion_Final.docx
+    └── Guia Evaluacion Zaira.jpeg
 ```
 
 Cada documento temático conserva su parte normativa del SRS; la guía conserva contexto y arquitectura; las fuentes conservan el origen documental. No se mantienen cuestionarios paralelos como especificaciones vigentes. La estructura conceptual de módulos de API se consulta en la [guía](proyecto/GUIA_OVIAPP.md#estructura-conceptual-de-la-api).
@@ -93,34 +100,16 @@ Cada documento temático conserva su parte normativa del SRS; la guía conserva 
 
 ## Arquitectura conservada
 
-```mermaid
-flowchart LR
-    MOBILE["OviMobile · Flutter + Dart"] <--> LOCAL["SQLite · datos locales y capturas pendientes"]
-    WEB["OviWeb · React + TypeScript + Vite"]
-    subgraph AWS["AWS Cloud"]
-        subgraph EC2["Amazon EC2 · Linux"]
-            subgraph COMPOSE["Docker Compose"]
-                API["Contenedor API<br/>Django REST Framework + Gunicorn<br/>Autenticación · RBAC · permisos por rancho"]
-                DB["Contenedor DB<br/>PostgreSQL · conexión interna privada"]
-                VOL[("Volumen persistente")]
-                API <--> DB
-                DB <--> VOL
-            end
-        end
-        FILES["Amazon S3 · fotos y evidencias"]
-        API <--> FILES
-    end
-    MOBILE <-->|REST / HTTPS · sincronización| API
-    WEB <-->|REST / HTTPS| API
-```
+
+[Componentes de OviApp](diagramas/01_arquitectura.md#componentes) · [Despliegue de la demo en Render y AWS](diagramas/01_arquitectura.md#despliegue-demo).
 
 Una única API REST sobre HTTPS y PostgreSQL comparten una EC2 Linux en contenedores distintos gestionados con Docker Compose. PostgreSQL utiliza red interna privada y volumen persistente, sin acceso público. Amazon S3 permanece separado para fotos y evidencias. La API utiliza Gunicorn.
 
-El [SRS §1.3.1](requerimientos/REQUERIMIENTOS.md#threads-api-ec2) define threads de atención HTTP con Gunicorn `gthread`; propone un perfil inicial de dos procesos por dos threads, sujeto a medición. La configuración de despliegue corresponde a OPS-002, la seguridad/integridad concurrente al backend y su ajuste a OPS-006/OPS-010. Está documentado, pendiente de implementar y comprobar en EC2; no autoriza gasto para la demo de presupuesto 0.
+El [SRS §1.3.1](requerimientos/REQUERIMIENTOS.md#threads-api-ec2) documenta el perfil inicial de Gunicorn `gthread` con dos procesos y dos threads, sujeto a medición. OPS-002 cubre su configuración y OPS-006/OPS-010, la comprobación de recursos y capacidad.
 
 El móvil captura offline y sincroniza; la PWA consulta solo información descargada. Las reglas de permiso, tiempo, reserva y conflicto están definidas en el [SRS](requerimientos/REGLAS_DE_NEGOCIO.md#offline). Respaldo y recuperación están en los [RNF y operación](requerimientos/REQUERIMIENTOS.md#calidad).
 
-Se conservan las elecciones de arquitectura. Versiones, región, instancia, alojamiento del portal y configuración concreta se registrarán al desplegar y se comprobarán contra los requisitos; no se afirman configuradas o financiadas.
+Para la demo, el portal se alojará en Render y el backend en AWS Oregon. Las URLs, la configuración HTTPS, la ruta de integración `/api/` y los recursos concretos se comprobarán al desplegar.
 
 ## Mantenimiento y trazabilidad
 
